@@ -1,0 +1,17 @@
+{
+  "name": "11100010.github.io",
+  "version": "1.0.0",
+  "description": "Personal developer website and interactive terminal portfolio hosted on GitHub Pages (https://11100010.github.io).",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "test": "node --test tests/terminal.test.mjs",
+    "verify": "node scripts/sync.mjs && node --test tests/terminal.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/11100010/11100010.github.io.git"
+  },
+  "license": "MIT"
+}
