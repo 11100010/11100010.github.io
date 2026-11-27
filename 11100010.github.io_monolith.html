@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-scanlines="on">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11100010 — aLaunf | Personal Terminal &amp; Portfolio</title>
+  <meta name="description" content="Personal developer site and interactive terminal portfolio for aLaunf (11100010) on GitHub Pages.">
+  <meta property="og:title" content="11100010 — aLaunf | Personal Terminal">
+  <meta property="og:description" content="Systems, CLI tools, crypto market dashboards, and wearable mini apps.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://11100010.github.io/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23070b09'/%3E%3Ctext x='12' y='42' font-family='monospace' font-size='28' font-weight='bold' fill='%2338f28c'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <style>
+:root {
+  --font-mono: "JetBrains Mono", "SF Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --bg: #070b09;
+  --bg-elevated: #0d1411;
+  --bg-terminal: #060a08;
+  --bg-chip: #121d18;
+  --border: #1b2d24;
+  --border-strong: #2b4739;
+
+  --text: #dff5e8;
+  --text-muted: #82a392;
+  --accent: #38f28c;
+  --accent-dim: rgba(56, 242, 140, 0.14);
+  --amber: #ffb454;
+  --danger: #ff6b6b;
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="light"] {
+  --bg: #f3f5f1;
+  --bg-elevated: #ffffff;
+  --bg-terminal: #fafbf8;
+  --bg-chip: #e8eee9;
+  --border: #cdd8d0;
+  --border-strong: #9ab3a3;
+
+  --text: #132119;
+  --text-muted: #4b6356;
+  --accent: #0c7a43;
+  --accent-dim: rgba(12, 122, 67, 0.11);
+  --amber: #9e5600;
+  --danger: #c62828;
+  --shadow: 0 14px 36px rgba(19, 33, 25, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Subtle optional CRT scanlines */
+[data-scanlines="on"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.09) 3px,
+    rgba(0, 0, 0, 0.09) 4px
+  );
+}
+
+[data-theme="light"][data-scanlines="on"] body::after {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(19, 33, 25, 0.03) 3px,
+    rgba(19, 33, 25, 0.03) 4px
+  );
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  font-family: var(--font-mono);
+  cursor: pointer;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Top Status Bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 56px;
+  flex-wrap: wrap;
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.btn-pill {
+  background: var(--bg-chip);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.32rem 0.65rem;
+  font-size: 0.78rem;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-pill:hover,
+.btn-pill[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-version {
+  color: var(--accent);
+  background: var(--accent-dim);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+}
+
+/* Main Layout */
+main {
+  padding: 2rem 0 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.hero-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.hero-kicker {
+  color: var(--accent);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.hero-sub {
+  margin: 0;
+  max-width: 72ch;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+}
+
+/* Terminal Window */
+.terminal-window {
+  background: var(--bg-terminal);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.terminal-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.chrome-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.dot-red { background: #ff5f56; }
+.dot-yellow { background: #ffbd2e; }
+.dot-green { background: #27c93f; }
+
+.quick-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-elevated) 60%, var(--bg-terminal));
+  flex-wrap: wrap;
+}
+
+.quick-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-right: 0.25rem;
+}
+
+.chip-cmd {
+  background: var(--bg-chip);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.76rem;
+}
+
+.chip-cmd:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.terminal-body {
+  padding: 1rem 1.15rem;
+  min-height: 290px;
+  max-height: 430px;
+  overflow-y: auto;
+  font-size: 0.87rem;
+  cursor: text;
+}
+
+.term-line {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0.12rem 0;
+}
+
+.term-line.tone-accent { color: var(--accent); }
+.term-line.tone-muted { color: var(--text-muted); }
+.term-line.tone-amber { color: var(--amber); }
+.term-line.tone-error { color: var(--danger); }
+.term-line.tone-cmd {
+  color: var(--text);
+  margin-top: 0.55rem;
+  font-weight: 600;
+}
+
+.terminal-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.15rem;
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-elevated) 40%, var(--bg-terminal));
+}
+
+.prompt-label {
+  color: var(--accent);
+  font-size: 0.87rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.terminal-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+}
+
+.terminal-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+/* Section Headers */
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.15rem;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.section-prefix {
+  color: var(--accent);
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+
+/* Project Cards Grid */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1rem;
+}
+
+.project-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.project-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.card-source {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  color: var(--amber);
+}
+
+.card-source.is-github {
+  color: var(--accent);
+}
+
+.card-lang {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.card-title {
+  margin: 0.45rem 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.card-summary {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.tag {
+  font-size: 0.72rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  background: var(--bg-chip);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.card-link {
+  font-size: 0.8rem;
+}
+
+/* Skills Grid */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.skill-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.skill-box h3 {
+  margin: 0 0 0.65rem;
+  font-size: 0.92rem;
+  color: var(--accent);
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 1.75rem 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Modals */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 640px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.modal-head h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+
+.modal-body {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+}
+
+.modal-body ul {
+  padding-left: 1.25rem;
+}
+
+.modal-body li {
+  margin: 0.35rem 0;
+}
+
+.config-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.status-banner {
+  margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--accent);
+}
+
+.status-banner.is-error {
+  color: var(--danger);
+}
+
+@media (max-width: 640px) {
+  .terminal-body {
+    min-height: 240px;
+    font-size: 0.82rem;
+  }
+  .prompt-label {
+    font-size: 0.8rem;
+  }
+}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>11100010@github.io:~</span>
+      </div>
+      <nav class="nav-actions" aria-label="Site Controls">
+        <a class="btn-pill" href="#projects">Projects</a>
+        <a class="btn-pill" href="#skills">Stack</a>
+        <a class="btn-pill" href="https://github.com/11100010" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <button id="btn-version" class="btn-pill btn-version" type="button" title="View release changelog">v...</button>
+        <button id="btn-theme" class="btn-pill" type="button" aria-pressed="false">Theme: Dark</button>
+        <button id="btn-scanlines" class="btn-pill" type="button" aria-pressed="true">CRT: On</button>
+        <button id="btn-config" class="btn-pill" type="button">Backup</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-header" aria-label="Introduction">
+      <span class="hero-kicker">$ whoami &amp;&amp; uptime --domain 11100010.github.io</span>
+      <h1 class="hero-title">aLaunf (11100010)</h1>
+      <p class="hero-sub">
+        Building terminal applications, low-latency crypto dashboards, macOS utilities, and Amazfit wearable mini apps. Explore via the interactive shell below or browse the project matrix.
+      </p>
+    </section>
+
+    <section class="terminal-window" aria-label="Interactive Terminal">
+      <div class="terminal-chrome">
+        <div class="chrome-dots" aria-hidden="true">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+        </div>
+        <span>zsh — 11100010.github.io</span>
+        <span>Press / to focus • Tab to complete</span>
+      </div>
+
+      <div class="quick-bar" aria-label="Quick Commands">
+        <span class="quick-label">Quick run:</span>
+        <button class="chip-cmd" type="button" data-quick-cmd="help">help</button>
+        <button class="chip-cmd" type="button" data-quick-cmd="whoami">whoami</button>
+        <button class="chip-cmd" type="button" data-quick-cmd="ls">ls</button>
+        <button class="chip-cmd" type="button" data-quick-cmd="projects">projects</button>
+        <button class="chip-cmd" type="button" data-quick-cmd="skills">skills</button>
+        <button class="chip-cmd" type="button" data-quick-cmd="changelog">changelog</button>
+        <button class="chip-cmd" type="button" data-quick-cmd="clear">clear</button>
+      </div>
+
+      <div id="terminal-body" class="terminal-body">
+        <div id="terminal-output" aria-live="polite"></div>
+      </div>
+
+      <div class="terminal-input-row">
+        <label for="terminal-input" class="prompt-label">11100010@github.io:~$</label>
+        <input
+          id="terminal-input"
+          class="terminal-input"
+          type="text"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder="Type 'help', 'cat about.txt', 'filter crypto', or 'open xiangqi_terminal'..."
+        >
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-heading">
+      <div class="section-head">
+        <h2 id="projects-heading" class="section-title">
+          <span class="section-prefix">#</span> Projects &amp; Repositories
+        </h2>
+        <div id="filter-tabs" class="filter-tabs" role="group" aria-label="Project category filters"></div>
+      </div>
+      <div id="projects-grid" class="projects-grid"></div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-heading">
+      <div class="section-head">
+        <h2 id="skills-heading" class="section-title">
+          <span class="section-prefix">#</span> Stack &amp; Platforms
+        </h2>
+      </div>
+      <div id="skills-grid" class="skills-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span id="footer-meta">aLaunf (11100010) • 11100010.github.io</span>
+      <span>Hosted free on <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages</a></span>
+    </div>
+  </footer>
+
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h2 id="modal-title">Details</h2>
+        <button id="modal-close" class="btn-pill" type="button">Close (Esc)</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+  <script>
+// Single-file monolith bundle generated from src/data.js, src/terminal.js, src/app.js
+
+(() => {
+
+"use strict";
+
+/* GENERATED_META_START */
+const APP_META = {
+  "name": "11100010.github.io",
+  "version": "1.0.0",
+  "repository": "https://github.com/11100010/11100010.github.io",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-11-27",
+      "sections": [
+        {
+          "heading": "Added",
+          "items": [
+            "Initial release of the interactive terminal & hacker-aesthetic personal website for `https://11100010.github.io`.",
+            "Interactive command shell supporting `help` (`?`), `whoami`, `ls`, `cat`, `projects`, `filter`, `skills`, `contact`, `theme`, `scanlines`, `changelog`, `export`, `open`, and `clear`, with command history (`↑`/`↓`) and `Tab` autocompletion.",
+            "Filterable showcase featuring curated GitHub repositories (`lrcdl`, `clunarc`, `Braille-ASCII-Art`, `kawa`, `dotfiles`) and local engineering projects (`xiangqi_terminal`, `multicoin_charts`, `trex3_football_miniapp`, `shsat_exam_tui`, `binance_live_volume`, `coinglass_liquidation_map`).",
+            "Light/Dark phosphor terminal themes, optional subtle CRT scanline toggle, project inspection modal, in-app Changelog / What's New dialog, and JSON configuration backup/restore.",
+            "Standalone single-file monolith (`11100010.github.io_monolith.html`) synced with the modular codebase via `scripts/sync.mjs`.",
+            "Automated Node.js unit test suite (`tests/terminal.test.mjs`)."
+          ]
+        }
+      ]
+    }
+  ]
+};
+/* GENERATED_META_END */
+
+const PROFILE = {
+  handle: "11100010",
+  displayName: "aLaunf",
+  domain: "11100010.github.io",
+  siteUrl: "https://11100010.github.io",
+  githubUrl: "https://github.com/11100010",
+  headline: "Systems, CLI & Real-Time Tooling Builder",
+  bio: "Building terminal applications, crypto market dashboards, macOS utilities, and wearable mini apps — with a focus on low-latency interfaces and clean, self-contained tooling.",
+  promptHost: "11100010@github.io"
+};
+
+const CATEGORIES = [
+  { id: "all", label: "All Projects" },
+  { id: "github", label: "GitHub Repos" },
+  { id: "terminal", label: "Terminal & TUI" },
+  { id: "crypto", label: "Crypto & Markets" },
+  { id: "wearables", label: "Wearables & Apps" }
+];
+
+const PROJECTS = [
+  {
+    slug: "xiangqi_terminal",
+    title: "Xiangqi Terminal",
+    category: "terminal",
+    source: "workspace",
+    language: "C++",
+    summary: "Native C++ Chinese Chess in the terminal using the Kitty Graphics Protocol with automatic ANSI TrueColor Unicode fallback.",
+    highlights: [
+      "Uploads board and 14 piece textures once into terminal GPU memory for zero-flicker frame updates.",
+      "Complete 9x10 Xiangqi rules engine including Flying General, horse leg / elephant eye blocking, and cannon screen jumps.",
+      "Supports mouse tracking (SGR 1006), keyboard navigation, local PvP, and PvAI gameplay."
+    ],
+    tags: ["C++", "Kitty Graphics", "TUI", "Game Engine"]
+  },
+  {
+    slug: "multicoin_charts",
+    title: "MasterCharts Pro",
+    category: "crypto",
+    source: "workspace",
+    language: "JavaScript / Python",
+    summary: "Multi-exchange real-time cryptocurrency charting dashboard built with TradingView widgets and dynamic Flexbox grids.",
+    highlights: [
+      "Supports Binance, Coinbase, Kraken, OKX, Bybit, KuCoin, and Bitstamp feeds in configurable 1–6 column layouts.",
+      "Per-chart ticker search, exchange scope filter, 20 timeframe intervals, fullscreen zoom, and left/right reordering.",
+      "Client-side URL state synchronization alongside a local storage helper and standalone monolith build."
+    ],
+    tags: ["JavaScript", "TradingView", "Crypto", "Dashboard"]
+  },
+  {
+    slug: "trex3_football_miniapp",
+    title: "T-Rex 3 Football Tracker",
+    category: "wearables",
+    source: "workspace",
+    language: "JavaScript (Zepp OS)",
+    summary: "Standalone smartwatch mini app for Amazfit T-Rex 3 (480x480 AMOLED) to track football match scores from the watch app drawer.",
+    highlights: [
+      "Built for Zepp OS 3.0+ / 4.0 round displays without needing to start a workout session.",
+      "Tracks live HOME and AWAY scores cleanly with high-contrast outdoor-readable typography.",
+      "Paired with companion/extension variants for full match logging workflows."
+    ],
+    tags: ["Zepp OS", "Amazfit T-Rex 3", "Wearable", "JavaScript"]
+  },
+  {
+    slug: "shsat_exam_tui",
+    title: "SHSAT Exam Simulator TUI",
+    category: "terminal",
+    source: "workspace",
+    language: "Python",
+    summary: "High-fidelity terminal practice exam simulator reproducing the 180-minute, 114-question NYC SHSAT testing environment.",
+    highlights: [
+      "Drift-free monotonic 180-minute timer with pacing alerts at 30, 15, and 5 minutes remaining.",
+      "Split-pane side-by-side reading comprehension passages, question flagging, and distractor strikethrough.",
+      "Post-submission diagnostic scoring across ELA and Mathematics subtopics."
+    ],
+    tags: ["Python", "TUI", "Monotonic Timer", "Diagnostics"]
+  },
+  {
+    slug: "binance_live_volume",
+    title: "Binance Live Volume CLI",
+    category: "crypto",
+    source: "workspace",
+    language: "Python",
+    summary: "Command-line market monitor tracking live Binance trading volume with configurable alert rules and clipboard integration.",
+    highlights: [
+      "Streams and polls market volume metrics with terminal-formatted output.",
+      "Includes modular alert triggers, formatting helpers, and a synced single-file monolith."
+    ],
+    tags: ["Python", "Binance API", "CLI", "Alerts"]
+  },
+  {
+    slug: "coinglass_liquidation_map",
+    title: "Coinglass Liquidation Map",
+    category: "crypto",
+    source: "workspace",
+    language: "JavaScript",
+    summary: "Aggregated liquidation map processor and visualization toolkit with CSV/JSON exports and test suite.",
+    highlights: [
+      "Processes aggregated liquidation level datasets into structured CSV and JSON outputs.",
+      "Includes automated tests and a dedicated monolith build pipeline."
+    ],
+    tags: ["JavaScript", "Data Processing", "Crypto", "Testing"]
+  },
+  {
+    slug: "lrcdl",
+    title: "lrcdl",
+    category: "github",
+    source: "github",
+    url: "https://github.com/11100010/lrcdl",
+    language: "Python",
+    summary: "A command-line tool for fetching synchronized lyrics directly from audio files.",
+    highlights: [
+      "Public GitHub repository hosted at github.com/11100010/lrcdl.",
+      "Designed for fast terminal-first lyric lookup and audio library workflows."
+    ],
+    tags: ["Python", "CLI", "Audio", "Lyrics"]
+  },
+  {
+    slug: "Braille-ASCII-Art",
+    title: "Braille-ASCII-Art",
+    category: "github",
+    source: "github",
+    url: "https://github.com/11100010/Braille-ASCII-Art",
+    language: "TypeScript",
+    summary: "Convert images into high-detail terminal ASCII art rendered with Unicode Braille patterns.",
+    highlights: [
+      "Maps pixel grids onto 2x4 Unicode Braille dot matrices for crisp terminal resolution.",
+      "Public TypeScript repository at github.com/11100010/Braille-ASCII-Art."
+    ],
+    tags: ["TypeScript", "Unicode Braille", "ASCII Art", "CLI"]
+  },
+  {
+    slug: "clunarc",
+    title: "clunarc",
+    category: "github",
+    source: "github",
+    url: "https://github.com/11100010/clunarc",
+    language: "JavaScript",
+    summary: "Chinese lunar calendar CLI for quick terminal date lookups and conversions.",
+    highlights: [
+      "Lightweight JavaScript CLI tool for lunar calendar inspection in the terminal.",
+      "Public repository at github.com/11100010/clunarc."
+    ],
+    tags: ["JavaScript", "CLI", "Calendar"]
+  },
+  {
+    slug: "kawa",
+    title: "kawa",
+    category: "github",
+    source: "github",
+    url: "https://github.com/11100010/kawa",
+    language: "Swift",
+    summary: "A macOS input source switcher controlled with user-defined global keyboard shortcuts.",
+    highlights: [
+      "Native Swift macOS utility for instant keyboard layout / IME switching.",
+      "Public repository at github.com/11100010/kawa."
+    ],
+    tags: ["Swift", "macOS", "Productivity", "Shortcuts"]
+  },
+  {
+    slug: "dotfiles",
+    title: "dotfiles",
+    category: "github",
+    source: "github",
+    url: "https://github.com/11100010/dotfiles",
+    language: "Shell",
+    summary: "Sensible macOS defaults and shell configuration dotfiles for reproducible terminal environments.",
+    highlights: [
+      "Captures zsh, macOS system defaults, and developer environment preferences.",
+      "Public repository at github.com/11100010/dotfiles."
+    ],
+    tags: ["Shell", "macOS", "Zsh", "Dotfiles"]
+  },
+  {
+    slug: "mapscii",
+    title: "mapscii",
+    category: "github",
+    source: "github",
+    url: "https://github.com/11100010/mapscii",
+    language: "JavaScript",
+    summary: "Braille & ASCII world map renderer for the console.",
+    highlights: [
+      "Interactive vector-tile world map rendered directly in terminal emulators.",
+      "Public repository at github.com/11100010/mapscii."
+    ],
+    tags: ["JavaScript", "Terminal", "Braille", "Maps"]
+  }
+];
+
+const SKILL_GROUPS = [
+  {
+    group: "Systems & Terminal",
+    items: ["C++", "Python", "Shell / Zsh", "Swift (macOS)", "Kitty Graphics Protocol", "ANSI / TUI"]
+  },
+  {
+    group: "Web & Data",
+    items: ["JavaScript (ES Modules)", "TypeScript", "HTML5 / CSS3", "Node.js", "TradingView Widgets"]
+  },
+  {
+    group: "Wearables & Mobile",
+    items: ["Zepp OS Mini Apps", "Amazfit T-Rex 3", "Android / Kotlin", "Companion Bridge"]
+  },
+  {
+    group: "Workflow & Tooling",
+    items: ["Git & GitHub Pages", "Automated Testing", "Monolith Sync Pipelines", "macOS Automation"]
+  }
+];
+
+
+const COMMANDS = [
+  {
+    name: "help",
+    aliases: ["?", "man"],
+    usage: "help [command]",
+    description: "List all available commands or show detailed usage for one command.",
+    examples: ["help", "help cat", "? projects"]
+  },
+  {
+    name: "whoami",
+    aliases: ["id", "about"],
+    usage: "whoami",
+    description: "Display developer identity, bio, and active GitHub Pages domain.",
+    examples: ["whoami"]
+  },
+  {
+    name: "ls",
+    aliases: ["dir"],
+    usage: "ls [path]",
+    description: "List virtual files and directories (~ or projects).",
+    examples: ["ls", "ls projects"]
+  },
+  {
+    name: "cat",
+    aliases: ["read", "less"],
+    usage: "cat <file>",
+    description: "Print the contents of a virtual file (e.g. about.txt, projects/xiangqi_terminal.md).",
+    examples: ["cat about.txt", "cat contact.txt", "cat projects/xiangqi_terminal.md"]
+  },
+  {
+    name: "projects",
+    aliases: ["work", "ls-projects"],
+    usage: "projects [category]",
+    description: "Print featured projects, optionally filtered by category (all, github, terminal, crypto, wearables).",
+    examples: ["projects", "projects github", "projects crypto"]
+  },
+  {
+    name: "filter",
+    aliases: ["tag"],
+    usage: "filter <category>",
+    description: "Filter the visual project grid below (all, github, terminal, crypto, wearables).",
+    examples: ["filter all", "filter terminal", "filter wearables"]
+  },
+  {
+    name: "skills",
+    aliases: ["stack"],
+    usage: "skills",
+    description: "Print technical stack across systems, web, wearables, and tooling.",
+    examples: ["skills"]
+  },
+  {
+    name: "contact",
+    aliases: ["links", "social"],
+    usage: "contact",
+    description: "Show GitHub profile and live personal domain links.",
+    examples: ["contact"]
+  },
+  {
+    name: "theme",
+    aliases: ["mode"],
+    usage: "theme [dark|light|toggle]",
+    description: "Switch or toggle between Dark phosphor and Light paper terminal themes.",
+    examples: ["theme dark", "theme light", "theme toggle"]
+  },
+  {
+    name: "scanlines",
+    aliases: ["crt"],
+    usage: "scanlines [on|off|toggle]",
+    description: "Toggle the subtle CRT scanline overlay.",
+    examples: ["scanlines on", "scanlines off", "scanlines toggle"]
+  },
+  {
+    name: "changelog",
+    aliases: ["version", "whatsnew"],
+    usage: "changelog",
+    description: "Display release version and open the What's New dialog.",
+    examples: ["changelog", "version"]
+  },
+  {
+    name: "open",
+    aliases: ["visit", "inspect"],
+    usage: "open <slug|github>",
+    description: "Open a project inspector modal by slug, or open GitHub profile.",
+    examples: ["open xiangqi_terminal", "open lrcdl", "open github"]
+  },
+  {
+    name: "export",
+    aliases: ["backup"],
+    usage: "export",
+    description: "Download current terminal preferences as a JSON config backup.",
+    examples: ["export"]
+  },
+  {
+    name: "clear",
+    aliases: ["cls"],
+    usage: "clear",
+    description: "Clear the terminal output history.",
+    examples: ["clear"]
+  }
+];
+
+function formatProjectMarkdown(project) {
+  const lines = [
+    `# ${project.title}`,
+    `Slug: ${project.slug}`,
+    `Category: ${project.category} | Language: ${project.language} | Source: ${project.source}`,
+    project.url ? `URL: ${project.url}` : `Workspace: ~/AGY0/${project.slug}`,
+    "",
+    project.summary,
+    "",
+    "Highlights:"
+  ];
+  for (const item of project.highlights) {
+    lines.push(`- ${item}`);
+  }
+  lines.push("", `Tags: ${project.tags.join(", ")}`);
+  return lines.join("\n");
+}
+
+function buildVirtualFs(data) {
+  const { appMeta, profile, projects, skillGroups } = data;
+
+  const files = {
+    "about.txt": [
+      `${profile.displayName} (${profile.handle}) — ${profile.headline}`,
+      `Domain: https://${profile.domain}`,
+      `GitHub: ${profile.githubUrl}`,
+      `Site Version: v${appMeta.version}`,
+      "",
+      profile.bio
+    ].join("\n"),
+
+    "contact.txt": [
+      `GitHub : ${profile.githubUrl}`,
+      `Website: ${profile.siteUrl}`,
+      `Handle : ${profile.handle} (${profile.displayName})`
+    ].join("\n"),
+
+    "skills.json": JSON.stringify(
+      Object.fromEntries(skillGroups.map((g) => [g.group, g.items])),
+      null,
+      2
+    ),
+
+    "CHANGELOG.md": appMeta.releases
+      .map((rel) => {
+        const body = rel.sections
+          .map((sec) => `### ${sec.heading}\n` + sec.items.map((i) => `- ${i}`).join("\n"))
+          .join("\n\n");
+        return `## [${rel.version}] - ${rel.date}\n\n${body}`;
+      })
+      .join("\n\n")
+  };
+
+  for (const project of projects) {
+    files[`projects/${project.slug}.md`] = formatProjectMarkdown(project);
+  }
+
+  return {
+    rootEntries: [
+      { name: "about.txt", type: "file" },
+      { name: "contact.txt", type: "file" },
+      { name: "skills.json", type: "file" },
+      { name: "CHANGELOG.md", type: "file" },
+      { name: "projects/", type: "dir" }
+    ],
+    projectEntries: projects.map((p) => ({ name: `${p.slug}.md`, type: "file" })),
+    files
+  };
+}
+
+function findCommandSpec(token) {
+  const key = token.toLowerCase();
+  return COMMANDS.find(
+    (cmd) => cmd.name === key || cmd.aliases.includes(key)
+  ) || null;
+}
+
+function normalizePath(rawPath) {
+  return rawPath
+    .trim()
+    .replace(/^~\//, "")
+    .replace(/^\.\//, "")
+    .replace(/\/+$/, "");
+}
+
+function line(text, tone = "normal") {
+  return { text, tone };
+}
+
+function getCompletions(rawInput, data) {
+  const trimmedStart = rawInput.trimStart();
+  if (!trimmedStart) {
+    return COMMANDS.map((c) => c.name);
+  }
+
+  const parts = trimmedStart.split(/\s+/);
+  const trailingSpace = /\s$/.test(rawInput);
+
+  if (parts.length === 1 && !trailingSpace) {
+    const prefix = parts[0].toLowerCase();
+    return COMMANDS.map((c) => c.name).filter((name) => name.startsWith(prefix));
+  }
+
+  const spec = findCommandSpec(parts[0]);
+  if (!spec) return [];
+
+  const argPrefix = trailingSpace ? "" : parts[parts.length - 1];
+
+  if (spec.name === "help") {
+    return COMMANDS.map((c) => c.name).filter((n) => n.startsWith(argPrefix.toLowerCase()));
+  }
+  if (spec.name === "cat") {
+    const vfs = buildVirtualFs(data);
+    return Object.keys(vfs.files).filter((f) => f.startsWith(normalizePath(argPrefix)));
+  }
+  if (spec.name === "ls") {
+    return ["~", "projects"].filter((p) => p.startsWith(argPrefix));
+  }
+  if (spec.name === "projects" || spec.name === "filter") {
+    return data.categories.map((c) => c.id).filter((id) => id.startsWith(argPrefix.toLowerCase()));
+  }
+  if (spec.name === "theme") {
+    return ["dark", "light", "toggle"].filter((m) => m.startsWith(argPrefix.toLowerCase()));
+  }
+  if (spec.name === "scanlines") {
+    return ["on", "off", "toggle"].filter((m) => m.startsWith(argPrefix.toLowerCase()));
+  }
+  if (spec.name === "open") {
+    const targets = ["github", ...data.projects.map((p) => p.slug)];
+    return targets.filter((t) => t.toLowerCase().startsWith(argPrefix.toLowerCase()));
+  }
+
+  return [];
+}
+
+function executeCommand(rawInput, context) {
+  const input = (rawInput || "").trim();
+  if (!input) {
+    return { lines: [], effects: [] };
+  }
+
+  const tokens = input.split(/\s+/);
+  const cmdToken = tokens[0];
+  const args = tokens.slice(1);
+  const spec = findCommandSpec(cmdToken);
+
+  if (!spec) {
+    return {
+      lines: [
+        line(`command not found: ${cmdToken}`, "error"),
+        line(`Type "help" to list available commands.`, "muted")
+      ],
+      effects: []
+    };
+  }
+
+  const { data, state } = context;
+  const vfs = buildVirtualFs(data);
+
+  switch (spec.name) {
+    case "clear":
+      return { lines: [], effects: [{ type: "clear" }] };
+
+    case "help": {
+      if (args.length > 0) {
+        const target = findCommandSpec(args[0]);
+        if (!target) {
+          return {
+            lines: [line(`help: unknown command "${args[0]}"`, "error")],
+            effects: []
+          };
+        }
+        return {
+          lines: [
+            line(`${target.name} — ${target.description}`, "accent"),
+            line(`Usage   : ${target.usage}`),
+            line(`Aliases : ${target.aliases.length ? target.aliases.join(", ") : "none"}`, "muted"),
+            line(`Examples: ${target.examples.join("  |  ")}`, "muted")
+          ],
+          effects: []
+        };
+      }
+
+      const out = [
+        line(`Interactive Shell v${data.appMeta.version} — Available Commands:`, "accent"),
+        line("")
+      ];
+      for (const cmd of COMMANDS) {
+        const padded = cmd.usage.padEnd(28, " ");
+        out.push(line(`  ${padded} ${cmd.description}`));
+      }
+      out.push(
+        line(""),
+        line("Tips: Use ↑/↓ for history, Tab to autocomplete, Ctrl+L to clear, or 'help <cmd>' for examples.", "muted")
+      );
+      return { lines: out, effects: [] };
+    }
+
+    case "whoami":
+      return {
+        lines: [
+          line(`${data.profile.displayName} (${data.profile.handle})`, "accent"),
+          line(data.profile.headline),
+          line(data.profile.bio, "muted"),
+          line(`Domain: ${data.profile.siteUrl}  |  GitHub: ${data.profile.githubUrl}`, "muted")
+        ],
+        effects: []
+      };
+
+    case "ls": {
+      const target = normalizePath(args[0] || "");
+      if (!target || target === "~") {
+        return {
+          lines: [
+            line(
+              vfs.rootEntries
+                .map((e) => (e.type === "dir" ? `${e.name}` : e.name))
+                .join("   "),
+              "accent"
+            )
+          ],
+          effects: []
+        };
+      }
+      if (target === "projects") {
+        return {
+          lines: vfs.projectEntries.map((e) => line(`projects/${e.name}`)),
+          effects: []
+        };
+      }
+      return {
+        lines: [line(`ls: cannot access '${args[0]}': No such file or directory`, "error")],
+        effects: []
+      };
+    }
+
+    case "cat": {
+      if (args.length === 0) {
+        return {
+          lines: [line("cat: missing file operand. Try 'cat about.txt' or 'ls projects'.", "error")],
+          effects: []
+        };
+      }
+      const key = normalizePath(args[0]);
+      if (Object.prototype.hasOwnProperty.call(vfs.files, key)) {
+        return {
+          lines: vfs.files[key].split("\n").map((text) => line(text)),
+          effects: []
+        };
+      }
+      return {
+        lines: [line(`cat: ${args[0]}: No such file in virtual filesystem`, "error")],
+        effects: []
+      };
+    }
+
+    case "projects": {
+      const cat = (args[0] || "all").toLowerCase();
+      const validIds = data.categories.map((c) => c.id);
+      if (!validIds.includes(cat)) {
+        return {
+          lines: [
+            line(`projects: unknown category "${cat}". Valid: ${validIds.join(", ")}`, "error")
+          ],
+          effects: []
+        };
+      }
+      const list = cat === "all"
+        ? data.projects
+        : data.projects.filter((p) => p.category === cat);
+      const out = [
+        line(`Showing ${list.length} project(s) [category=${cat}]:`, "accent")
+      ];
+      for (const p of list) {
+        const badge = p.source === "github" ? "GH" : "LOCAL";
+        out.push(line(`  • ${p.slug.padEnd(26, " ")} [${badge}] (${p.language}) — ${p.summary}`));
+      }
+      out.push(line("Run 'open <slug>' or 'cat projects/<slug>.md' to inspect details.", "muted"));
+      return { lines: out, effects: [] };
+    }
+
+    case "filter": {
+      const cat = (args[0] || "").toLowerCase();
+      const validIds = data.categories.map((c) => c.id);
+      if (!validIds.includes(cat)) {
+        return {
+          lines: [line(`filter: expected one of (${validIds.join(", ")})`, "error")],
+          effects: []
+        };
+      }
+      return {
+        lines: [line(`Project grid filtered to "${cat}".`, "accent")],
+        effects: [{ type: "filter", value: cat }]
+      };
+    }
+
+    case "skills": {
+      const out = [line("Technical Stack & Platforms:", "accent")];
+      for (const group of data.skillGroups) {
+        out.push(line(`  ${group.group.padEnd(20, " ")} : ${group.items.join(", ")}`));
+      }
+      return { lines: out, effects: [] };
+    }
+
+    case "contact":
+      return {
+        lines: [
+          line(`GitHub : ${data.profile.githubUrl}`, "accent"),
+          line(`Website: ${data.profile.siteUrl}`, "accent"),
+          line(`Repo   : ${data.appMeta.repository}`, "muted")
+        ],
+        effects: []
+      };
+
+    case "theme": {
+      const arg = (args[0] || "toggle").toLowerCase();
+      if (!["dark", "light", "toggle"].includes(arg)) {
+        return {
+          lines: [line(`theme: invalid mode "${arg}". Use dark, light, or toggle.`, "error")],
+          effects: []
+        };
+      }
+      const next = arg === "toggle"
+        ? (state.theme === "dark" ? "light" : "dark")
+        : arg;
+      return {
+        lines: [line(`Theme set to "${next}".`, "accent")],
+        effects: [{ type: "theme", value: next }]
+      };
+    }
+
+    case "scanlines": {
+      const arg = (args[0] || "toggle").toLowerCase();
+      if (!["on", "off", "toggle"].includes(arg)) {
+        return {
+          lines: [line(`scanlines: invalid option "${arg}". Use on, off, or toggle.`, "error")],
+          effects: []
+        };
+      }
+      const next = arg === "toggle"
+        ? (state.scanlines === "on" ? "off" : "on")
+        : arg;
+      return {
+        lines: [line(`CRT scanlines turned ${next}.`, "accent")],
+        effects: [{ type: "scanlines", value: next }]
+      };
+    }
+
+    case "changelog": {
+      const latest = data.appMeta.releases[0];
+      const out = [
+        line(`${data.appMeta.name} v${data.appMeta.version}`, "accent")
+      ];
+      if (latest) {
+        out.push(line(`Latest release (${latest.date}):`, "muted"));
+        for (const sec of latest.sections) {
+          for (const item of sec.items) {
+            out.push(line(`  • ${item}`));
+          }
+        }
+      }
+      return {
+        lines: out,
+        effects: [{ type: "openModal", target: "changelog" }]
+      };
+    }
+
+    case "open": {
+      if (args.length === 0) {
+        return {
+          lines: [line("open: specify a project slug or 'github'. Example: open xiangqi_terminal", "error")],
+          effects: []
+        };
+      }
+      const target = args[0].toLowerCase();
+      if (target === "github") {
+        return {
+          lines: [line(`Opening ${data.profile.githubUrl} ...`, "accent")],
+          effects: [{ type: "openUrl", url: data.profile.githubUrl }]
+        };
+      }
+      const project = data.projects.find((p) => p.slug.toLowerCase() === target);
+      if (!project) {
+        return {
+          lines: [line(`open: project "${args[0]}" not found. Run 'projects' to list slugs.`, "error")],
+          effects: []
+        };
+      }
+      return {
+        lines: [line(`Inspecting ${project.title} (${project.slug})...`, "accent")],
+        effects: [{ type: "openModal", target: "project", slug: project.slug }]
+      };
+    }
+
+    case "export":
+      return {
+        lines: [line("Exporting terminal preferences JSON backup...", "accent")],
+        effects: [{ type: "exportConfig" }]
+      };
+
+    default:
+      return {
+        lines: [line(`Unhandled command: ${spec.name}`, "error")],
+        effects: []
+      };
+  }
+}
+
+function validateConfig(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    throw new Error("Configuration must be a JSON object.");
+  }
+  const theme = raw.theme === "light" ? "light" : "dark";
+  const scanlines = raw.scanlines === "off" ? "off" : "on";
+  const history = Array.isArray(raw.history)
+    ? raw.history.filter((item) => typeof item === "string").slice(-50)
+    : [];
+  const activeCategory = typeof raw.activeCategory === "string" ? raw.activeCategory : "all";
+  return { theme, scanlines, history, activeCategory };
+}
+
+
+const STORAGE_KEY = "11100010_terminal_prefs_v1";
+
+const siteData = {
+  appMeta: APP_META,
+  profile: PROFILE,
+  categories: CATEGORIES,
+  projects: PROJECTS,
+  skillGroups: SKILL_GROUPS
+};
+
+const state = {
+  theme: "dark",
+  scanlines: "on",
+  activeCategory: "all",
+  history: [],
+  historyIndex: -1
+};
+
+function loadPreferences() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const parsed = validateConfig(JSON.parse(raw));
+    state.theme = parsed.theme;
+    state.scanlines = parsed.scanlines;
+    state.history = parsed.history;
+    state.historyIndex = state.history.length;
+    if (CATEGORIES.some((c) => c.id === parsed.activeCategory)) {
+      state.activeCategory = parsed.activeCategory;
+    }
+  } catch {
+    // Fall back safely to defaults when storage is unavailable or corrupted.
+  }
+}
+
+function savePreferences() {
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        theme: state.theme,
+        scanlines: state.scanlines,
+        history: state.history.slice(-50),
+        activeCategory: state.activeCategory
+      })
+    );
+  } catch {
+    // Ignore storage quota / privacy mode failures.
+  }
+}
+
+function applyAppearance() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.documentElement.setAttribute("data-scanlines", state.scanlines);
+
+  const themeBtn = document.getElementById("btn-theme");
+  if (themeBtn) {
+    themeBtn.textContent = state.theme === "dark" ? "Theme: Dark" : "Theme: Light";
+    themeBtn.setAttribute("aria-pressed", String(state.theme === "light"));
+  }
+
+  const crtBtn = document.getElementById("btn-scanlines");
+  if (crtBtn) {
+    crtBtn.textContent = state.scanlines === "on" ? "CRT: On" : "CRT: Off";
+    crtBtn.setAttribute("aria-pressed", String(state.scanlines === "on"));
+  }
+}
+
+function appendTerminalLines(lines) {
+  const output = document.getElementById("terminal-output");
+  if (!output) return;
+  for (const entry of lines) {
+    const div = document.createElement("div");
+    div.className = `term-line tone-${entry.tone || "normal"}`;
+    div.textContent = entry.text;
+    output.appendChild(div);
+  }
+  output.scrollTop = output.scrollHeight;
+}
+
+function printWelcomeBanner() {
+  appendTerminalLines([
+    { text: `${PROFILE.promptHost} — Personal Site & Terminal Shell v${APP_META.version}`, tone: "accent" },
+    { text: `Hosted at ${PROFILE.siteUrl} | GitHub: ${PROFILE.githubUrl}`, tone: "muted" },
+    { text: `Type "help" for commands, "projects" to browse builds, or click any quick command above.`, tone: "muted" },
+    { text: "" }
+  ]);
+}
+
+function exportConfigFile() {
+  const payload = {
+    app: APP_META.name,
+    version: APP_META.version,
+    theme: state.theme,
+    scanlines: state.scanlines,
+    activeCategory: state.activeCategory,
+    history: state.history.slice(-50)
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `11100010-terminal-config-v${APP_META.version}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function runShellCommand(rawCommand) {
+  const trimmed = rawCommand.trim();
+  if (!trimmed) return;
+
+  appendTerminalLines([{ text: `${PROFILE.promptHost}:~$ ${trimmed}`, tone: "cmd" }]);
+  if (state.history[state.history.length - 1] !== trimmed) {
+    state.history.push(trimmed);
+    if (state.history.length > 50) state.history.shift();
+  }
+  state.historyIndex = state.history.length;
+  savePreferences();
+
+  const result = executeCommand(trimmed, { data: siteData, state });
+  if (result.lines.length > 0) {
+    appendTerminalLines(result.lines);
+  }
+
+  for (const effect of result.effects) {
+    if (effect.type === "clear") {
+      const output = document.getElementById("terminal-output");
+      if (output) output.innerHTML = "";
+    } else if (effect.type === "theme") {
+      state.theme = effect.value;
+      applyAppearance();
+      savePreferences();
+    } else if (effect.type === "scanlines") {
+      state.scanlines = effect.value;
+      applyAppearance();
+      savePreferences();
+    } else if (effect.type === "filter") {
+      state.activeCategory = effect.value;
+      renderFilters();
+      renderProjects();
+      savePreferences();
+    } else if (effect.type === "openModal") {
+      if (effect.target === "changelog") {
+        openChangelogModal();
+      } else if (effect.target === "project") {
+        openProjectModal(effect.slug);
+      }
+    } else if (effect.type === "openUrl") {
+      window.open(effect.url, "_blank", "noopener,noreferrer");
+    } else if (effect.type === "exportConfig") {
+      exportConfigFile();
+    }
+  }
+}
+
+function renderFilters() {
+  const container = document.getElementById("filter-tabs");
+  if (!container) return;
+  container.innerHTML = "";
+  for (const cat of CATEGORIES) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `filter-btn${state.activeCategory === cat.id ? " active" : ""}`;
+    btn.textContent = cat.label;
+    btn.addEventListener("click", () => {
+      state.activeCategory = cat.id;
+      renderFilters();
+      renderProjects();
+      savePreferences();
+    });
+    container.appendChild(btn);
+  }
+}
+
+function renderProjects() {
+  const grid = document.getElementById("projects-grid");
+  if (!grid) return;
+  grid.innerHTML = "";
+
+  const list = state.activeCategory === "all"
+    ? PROJECTS
+    : PROJECTS.filter((p) => p.category === state.activeCategory);
+
+  for (const project of list) {
+    const card = document.createElement("article");
+    card.className = "project-card";
+
+    const top = document.createElement("div");
+    const metaRow = document.createElement("div");
+    metaRow.className = "card-top";
+
+    const badge = document.createElement("span");
+    badge.className = `card-source${project.source === "github" ? " is-github" : ""}`;
+    badge.textContent = project.source === "github" ? "GitHub" : "Workspace";
+
+    const lang = document.createElement("span");
+    lang.className = "card-lang";
+    lang.textContent = project.language;
+
+    metaRow.append(badge, lang);
+
+    const title = document.createElement("h3");
+    title.className = "card-title";
+    title.textContent = project.title;
+
+    const summary = document.createElement("p");
+    summary.className = "card-summary";
+    summary.textContent = project.summary;
+
+    top.append(metaRow, title, summary);
+
+    const bottom = document.createElement("div");
+    const tags = document.createElement("div");
+    tags.className = "tag-row";
+    for (const tagText of project.tags) {
+      const span = document.createElement("span");
+      span.className = "tag";
+      span.textContent = tagText;
+      tags.appendChild(span);
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+
+    const inspectBtn = document.createElement("button");
+    inspectBtn.type = "button";
+    inspectBtn.className = "btn-pill";
+    inspectBtn.textContent = "Inspect";
+    inspectBtn.addEventListener("click", () => openProjectModal(project.slug));
+    actions.appendChild(inspectBtn);
+
+    if (project.url) {
+      const link = document.createElement("a");
+      link.className = "card-link";
+      link.href = project.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Repo ↗";
+      actions.appendChild(link);
+    } else {
+      const slugHint = document.createElement("span");
+      slugHint.className = "card-lang";
+      slugHint.textContent = `cat projects/${project.slug}.md`;
+      actions.appendChild(slugHint);
+    }
+
+    bottom.append(tags, actions);
+    card.append(top, bottom);
+    grid.appendChild(card);
+  }
+}
+
+function renderSkills() {
+  const grid = document.getElementById("skills-grid");
+  if (!grid) return;
+  grid.innerHTML = "";
+
+  for (const group of SKILL_GROUPS) {
+    const box = document.createElement("div");
+    box.className = "skill-box";
+
+    const heading = document.createElement("h3");
+    heading.textContent = group.group;
+
+    const list = document.createElement("div");
+    list.className = "skill-list";
+    for (const item of group.items) {
+      const span = document.createElement("span");
+      span.className = "tag";
+      span.textContent = item;
+      list.appendChild(span);
+    }
+
+    box.append(heading, list);
+    grid.appendChild(box);
+  }
+}
+
+function openModal(titleText, buildBodyFn) {
+  const backdrop = document.getElementById("modal-backdrop");
+  const titleEl = document.getElementById("modal-title");
+  const bodyEl = document.getElementById("modal-body");
+  if (!backdrop || !titleEl || !bodyEl) return;
+
+  titleEl.textContent = titleText;
+  bodyEl.innerHTML = "";
+  buildBodyFn(bodyEl);
+  backdrop.hidden = false;
+  document.getElementById("modal-close")?.focus();
+}
+
+function closeModal() {
+  const backdrop = document.getElementById("modal-backdrop");
+  if (backdrop) backdrop.hidden = true;
+}
+
+function openProjectModal(slug) {
+  const project = PROJECTS.find((p) => p.slug === slug);
+  if (!project) return;
+
+  openModal(project.title, (body) => {
+    const meta = document.createElement("p");
+    meta.style.fontFamily = "var(--font-mono)";
+    meta.style.fontSize = "0.82rem";
+    meta.style.color = "var(--text-muted)";
+    meta.textContent = `${project.language} • ${project.source === "github" ? "Public GitHub Repository" : "Local Workspace Project"}`;
+
+    const summary = document.createElement("p");
+    summary.textContent = project.summary;
+
+    const ul = document.createElement("ul");
+    for (const item of project.highlights) {
+      const li = document.createElement("li");
+      li.textContent = item;
+      ul.appendChild(li);
+    }
+
+    body.append(meta, summary, ul);
+
+    if (project.url) {
+      const linkWrap = document.createElement("p");
+      const a = document.createElement("a");
+      a.href = project.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = `Open ${project.url} ↗`;
+      linkWrap.appendChild(a);
+      body.appendChild(linkWrap);
+    }
+  });
+}
+
+function openChangelogModal() {
+  openModal(`What's New — v${APP_META.version}`, (body) => {
+    for (const rel of APP_META.releases) {
+      const heading = document.createElement("h3");
+      heading.style.fontFamily = "var(--font-mono)";
+      heading.style.fontSize = "0.95rem";
+      heading.textContent = `v${rel.version} (${rel.date})`;
+      body.appendChild(heading);
+
+      for (const sec of rel.sections) {
+        const sub = document.createElement("strong");
+        sub.textContent = sec.heading;
+        const ul = document.createElement("ul");
+        for (const item of sec.items) {
+          const li = document.createElement("li");
+          li.textContent = item;
+          ul.appendChild(li);
+        }
+        body.append(sub, ul);
+      }
+    }
+  });
+}
+
+function openConfigModal() {
+  openModal("Preferences & Backup", (body) => {
+    const desc = document.createElement("p");
+    desc.textContent = "Export your theme, CRT scanline setting, active filter, and command history as JSON, or restore from a saved backup file.";
+
+    const actions = document.createElement("div");
+    actions.className = "config-actions";
+
+    const exportBtn = document.createElement("button");
+    exportBtn.type = "button";
+    exportBtn.className = "btn-pill btn-version";
+    exportBtn.textContent = "Export Config JSON";
+    exportBtn.addEventListener("click", () => {
+      exportConfigFile();
+      status.textContent = "Exported configuration JSON.";
+      status.className = "status-banner";
+    });
+
+    const importLabel = document.createElement("label");
+    importLabel.className = "btn-pill";
+    importLabel.textContent = "Import Config JSON";
+
+    const fileInput = document.createElement("input");
+    fileInput.type = "file";
+    fileInput.accept = "application/json,.json";
+    fileInput.hidden = true;
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const validated = validateConfig(JSON.parse(String(reader.result || "")));
+          state.theme = validated.theme;
+          state.scanlines = validated.scanlines;
+          state.history = validated.history;
+          state.historyIndex = state.history.length;
+          if (CATEGORIES.some((c) => c.id === validated.activeCategory)) {
+            state.activeCategory = validated.activeCategory;
+          }
+          applyAppearance();
+          renderFilters();
+          renderProjects();
+          savePreferences();
+          status.textContent = "Preferences restored successfully.";
+          status.className = "status-banner";
+        } catch (err) {
+          status.textContent = `Import failed: ${err instanceof Error ? err.message : "Invalid JSON"}`;
+          status.className = "status-banner is-error";
+        }
+      };
+      reader.onerror = () => {
+        status.textContent = "Unable to read selected file.";
+        status.className = "status-banner is-error";
+      };
+      reader.readAsText(file);
+    });
+
+    importLabel.appendChild(fileInput);
+
+    const status = document.createElement("div");
+    status.className = "status-banner";
+
+    actions.append(exportBtn, importLabel);
+    body.append(desc, actions, status);
+  });
+}
+
+function hydrateDynamicMetadata() {
+  const versionBtn = document.getElementById("btn-version");
+  if (versionBtn) {
+    versionBtn.textContent = `v${APP_META.version}`;
+  }
+  const footerMeta = document.getElementById("footer-meta");
+  if (footerMeta) {
+    footerMeta.textContent = `${PROFILE.displayName} (${PROFILE.handle}) • ${PROFILE.domain} • v${APP_META.version}`;
+  }
+}
+
+function bindEvents() {
+  const input = document.getElementById("terminal-input");
+  const termWindow = document.getElementById("terminal-body");
+
+  termWindow?.addEventListener("click", () => input?.focus());
+
+  input?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      const val = input.value;
+      input.value = "";
+      runShellCommand(val);
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      if (state.historyIndex > 0) {
+        state.historyIndex -= 1;
+        input.value = state.history[state.historyIndex] || "";
+      }
+    } else if (event.key === "ArrowDown") {
+      event.preventDefault();
+      if (state.historyIndex < state.history.length - 1) {
+        state.historyIndex += 1;
+        input.value = state.history[state.historyIndex] || "";
+      } else {
+        state.historyIndex = state.history.length;
+        input.value = "";
+      }
+    } else if (event.key === "Tab") {
+      event.preventDefault();
+      const matches = getCompletions(input.value, siteData);
+      if (matches.length === 1) {
+        const parts = input.value.trimStart().split(/\s+/);
+        if (parts.length <= 1 && !/\s$/.test(input.value)) {
+          input.value = `${matches[0]} `;
+        } else if (/\s$/.test(input.value)) {
+          input.value = `${input.value}${matches[0]}`;
+        } else {
+          parts[parts.length - 1] = matches[0];
+          input.value = parts.join(" ");
+        }
+      } else if (matches.length > 1) {
+        appendTerminalLines([{ text: matches.join("   "), tone: "muted" }]);
+      }
+    } else if (event.ctrlKey && event.key.toLowerCase() === "l") {
+      event.preventDefault();
+      runShellCommand("clear");
+    }
+  });
+
+  document.querySelectorAll("[data-quick-cmd]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const cmd = btn.getAttribute("data-quick-cmd") || "";
+      runShellCommand(cmd);
+      input?.focus();
+    });
+  });
+
+  document.getElementById("btn-theme")?.addEventListener("click", () => {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    applyAppearance();
+    savePreferences();
+  });
+
+  document.getElementById("btn-scanlines")?.addEventListener("click", () => {
+    state.scanlines = state.scanlines === "on" ? "off" : "on";
+    applyAppearance();
+    savePreferences();
+  });
+
+  document.getElementById("btn-version")?.addEventListener("click", openChangelogModal);
+  document.getElementById("btn-config")?.addEventListener("click", openConfigModal);
+  document.getElementById("modal-close")?.addEventListener("click", closeModal);
+
+  document.getElementById("modal-backdrop")?.addEventListener("click", (event) => {
+    if (event.target === event.currentTarget) closeModal();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeModal();
+    if (event.key === "/" && document.activeElement !== input) {
+      const backdrop = document.getElementById("modal-backdrop");
+      if (backdrop?.hidden) {
+        event.preventDefault();
+        input?.focus();
+      }
+    }
+  });
+}
+
+function init() {
+  loadPreferences();
+  applyAppearance();
+  hydrateDynamicMetadata();
+  renderFilters();
+  renderProjects();
+  renderSkills();
+  printWelcomeBanner();
+  bindEvents();
+}
+
+init();
+
+
+})();
+  </script>
+</body>
+</html>
