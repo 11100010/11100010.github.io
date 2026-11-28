@@ -1,9 +1,24 @@
 /* GENERATED_META_START */
 export const APP_META = {
   "name": "11100010.github.io",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "repository": "https://github.com/11100010/11100010.github.io",
   "releases": [
+    {
+      "version": "1.1.0",
+      "date": "2026-11-28",
+      "sections": [
+        {
+          "heading": "Added",
+          "items": [
+            "**10 Randomly Served UIs Engine**: Every fresh visit now randomly selects one of 10 distinct UI designs (`terminal`, `bento`, `editorial`, `cyberpunk`, `retro95`, `brutalist`, `minimal`, `amber`, `glass`, `blueprint`), avoiding repeating the previous skin across refreshes.",
+            "**UI Switcher & Shuffle Controls**: Added a live UI selector and `Shuffle UI` button in the top navigation bar, plus `?ui=<id>` URL query parameter support for sharing or previewing any specific design.",
+            "**New `ui` Terminal Command**: Added `ui [id|1-10|list|random|pin|unpin]` (aliases: `style`, `layout`, `skin`) to inspect, shuffle, switch, or pin UI styles directly from the shell.",
+            "**Full Light/Dark Parity & Config Backup**: Updated all 10 UIs to support Light and Dark modes and added optional `pinnedUi` persistence in JSON config export/import."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.0.0",
       "date": "2026-11-27",
@@ -35,6 +50,79 @@ export const PROFILE = {
   bio: "Building terminal applications, crypto market dashboards, macOS utilities, and wearable mini apps — with a focus on low-latency interfaces and clean, self-contained tooling.",
   promptHost: "11100010@github.io"
 };
+
+export const UI_SKINS = [
+  {
+    id: "terminal",
+    number: 1,
+    name: "Phosphor Terminal",
+    tagline: "Classic emerald monospace shell & tmux chrome",
+    chromeTitle: "zsh — 11100010.github.io"
+  },
+  {
+    id: "bento",
+    number: 2,
+    name: "Bento Grid Studio",
+    tagline: "Asymmetric bento dashboard with split hero & console",
+    chromeTitle: "studio.console — bento"
+  },
+  {
+    id: "editorial",
+    number: 3,
+    name: "Swiss Editorial",
+    tagline: "High-contrast serif print layout & sharp rules",
+    chromeTitle: "Edition 11100010 // Archive"
+  },
+  {
+    id: "cyberpunk",
+    number: 4,
+    name: "Neon Cyberdeck",
+    tagline: "Chamfered HUD frames, cyan-magenta glow & grid",
+    chromeTitle: "CYBERDECK://11100010.IO"
+  },
+  {
+    id: "retro95",
+    number: 5,
+    name: "Retro OS 95",
+    tagline: "Beveled 1995 desktop windows & classic titlebars",
+    chromeTitle: "C:\\USERS\\11100010\\COMMAND.COM"
+  },
+  {
+    id: "brutalist",
+    number: 6,
+    name: "Neo-Brutalist Zine",
+    tagline: "Thick ink borders, hard offset shadows & high contrast",
+    chromeTitle: "ZINE_SHELL_V1.1"
+  },
+  {
+    id: "minimal",
+    number: 7,
+    name: "Zen Monochrome",
+    tagline: "Whisper-quiet architectural column & hairline grid",
+    chromeTitle: "11100010 — shell"
+  },
+  {
+    id: "amber",
+    number: 8,
+    name: "Amber Mainframe",
+    tagline: "1982 phosphor-amber CRT bloom & double-line frames",
+    chromeTitle: "VT220 // 11100010.GITHUB.IO"
+  },
+  {
+    id: "glass",
+    number: 9,
+    name: "Aurora Glass",
+    tagline: "Frosted translucent panels over ambient aurora mesh",
+    chromeTitle: "aurora-session — zsh"
+  },
+  {
+    id: "blueprint",
+    number: 10,
+    name: "CAD Blueprint",
+    tagline: "Technical drafting grid, dashed specs & cyan ink",
+    chromeTitle: "SPEC SHEET // 11100010-GH-IO"
+  }
+];
 
 export const CATEGORIES = [
   { id: "all", label: "All Projects" },

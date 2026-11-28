@@ -1,11 +1,20 @@
-import { APP_META, PROFILE, CATEGORIES, PROJECTS, SKILL_GROUPS } from "./data.js";
-import { executeCommand, getCompletions, validateConfig } from "./terminal.js";
+import { APP_META, PROFILE, UI_SKINS, CATEGORIES, PROJECTS, SKILL_GROUPS } from "./data.js";
+import {
+  executeCommand,
+  findUiSkin,
+  getCompletions,
+  pickRandomUi,
+  resolveInitialUi,
+  validateConfig
+} from "./terminal.js";
 
 const STORAGE_KEY = "11100010_terminal_prefs_v1";
+const LAST_UI_KEY = "11100010_last_ui_v1";
 
 const siteData = {
   appMeta: APP_META,
   profile: PROFILE,
+  uiSkins: UI_SKINS,
   categories: CATEGORIES,
   projects: PROJECTS,
   skillGroups: SKILL_GROUPS
@@ -15,19 +24,41 @@ const state = {
   theme: "dark",
   scanlines: "on",
   activeCategory: "all",
+  activeUi: "terminal",
+  pinnedUi: null,
+  uiSelectionReason: "random",
   history: [],
   historyIndex: -1
 };
 
+const validUiIds = UI_SKINS.map((s) => s.id);
+
+function readStorage(storage, key) {
+  try {
+    return storage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function writeStorage(storage, key, value) {
+  try {
+    storage.setItem(key, value);
+  } catch {
+    // Ignore storage quota / privacy mode failures.
+  }
+}
+
 function loadPreferences() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = readStorage(localStorage, STORAGE_KEY);
     if (!raw) return;
-    const parsed = validateConfig(JSON.parse(raw));
+    const parsed = validateConfig(JSON.parse(raw), validUiIds);
     state.theme = parsed.theme;
     state.scanlines = parsed.scanlines;
     state.history = parsed.history;
     state.historyIndex = state.history.length;
+    state.pinnedUi = parsed.pinnedUi;
     if (CATEGORIES.some((c) => c.id === parsed.activeCategory)) {
       state.activeCategory = parsed.activeCategory;
     }
@@ -37,24 +68,64 @@ function loadPreferences() {
 }
 
 function savePreferences() {
-  try {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify({
-        theme: state.theme,
-        scanlines: state.scanlines,
-        history: state.history.slice(-50),
-        activeCategory: state.activeCategory
-      })
-    );
-  } catch {
-    // Ignore storage quota / privacy mode failures.
-  }
+  writeStorage(
+    localStorage,
+    STORAGE_KEY,
+    JSON.stringify({
+      theme: state.theme,
+      scanlines: state.scanlines,
+      history: state.history.slice(-50),
+      activeCategory: state.activeCategory,
+      pinnedUi: state.pinnedUi
+    })
+  );
+}
+
+function initializeUiSelection() {
+  const params = new URLSearchParams(window.location.search);
+  const queryUi = params.get("ui");
+  const lastUi = readStorage(localStorage, LAST_UI_KEY);
+  const resolved = resolveInitialUi({
+    skins: UI_SKINS,
+    queryUi,
+    pinnedUi: state.pinnedUi,
+    lastUi
+  });
+  state.activeUi = resolved.skin.id;
+  state.uiSelectionReason = resolved.reason;
+  writeStorage(localStorage, LAST_UI_KEY, state.activeUi);
 }
 
 function applyAppearance() {
+  const skin = findUiSkin(UI_SKINS, state.activeUi) || UI_SKINS[0];
+  document.documentElement.setAttribute("data-ui", skin.id);
   document.documentElement.setAttribute("data-theme", state.theme);
   document.documentElement.setAttribute("data-scanlines", state.scanlines);
+
+  const uiSelect = document.getElementById("ui-select");
+  if (uiSelect) {
+    uiSelect.value = skin.id;
+  }
+
+  const uiBadge = document.getElementById("ui-badge");
+  if (uiBadge) {
+    uiBadge.textContent = `${skin.number}/${UI_SKINS.length} ${skin.name}`;
+  }
+
+  const chromeTitle = document.getElementById("terminal-chrome-title");
+  if (chromeTitle) {
+    chromeTitle.textContent = skin.chromeTitle;
+  }
+
+  const heroUiNote = document.getElementById("hero-ui-note");
+  if (heroUiNote) {
+    const modeLabel = state.uiSelectionReason === "query"
+      ? "selected via ?ui= URL parameter"
+      : state.pinnedUi
+        ? "pinned in preferences"
+        : "randomly served on visit (refresh or Shuffle for another)";
+    heroUiNote.textContent = `Active UI [${skin.number}/${UI_SKINS.length}]: ${skin.name} — ${skin.tagline} (${modeLabel}).`;
+  }
 
   const themeBtn = document.getElementById("btn-theme");
   if (themeBtn) {
@@ -66,6 +137,18 @@ function applyAppearance() {
   if (crtBtn) {
     crtBtn.textContent = state.scanlines === "on" ? "CRT: On" : "CRT: Off";
     crtBtn.setAttribute("aria-pressed", String(state.scanlines === "on"));
+  }
+}
+
+function populateUiSelect() {
+  const uiSelect = document.getElementById("ui-select");
+  if (!uiSelect) return;
+  uiSelect.innerHTML = "";
+  for (const skin of UI_SKINS) {
+    const opt = document.createElement("option");
+    opt.value = skin.id;
+    opt.textContent = `${skin.number}/10 ${skin.name}`;
+    uiSelect.appendChild(opt);
   }
 }
 
@@ -82,10 +165,12 @@ function appendTerminalLines(lines) {
 }
 
 function printWelcomeBanner() {
+  const skin = findUiSkin(UI_SKINS, state.activeUi) || UI_SKINS[0];
   appendTerminalLines([
     { text: `${PROFILE.promptHost} — Personal Site & Terminal Shell v${APP_META.version}`, tone: "accent" },
+    { text: `Active UI [${skin.number}/${UI_SKINS.length}]: ${skin.name} (${skin.id}) — ${skin.tagline}`, tone: "amber" },
     { text: `Hosted at ${PROFILE.siteUrl} | GitHub: ${PROFILE.githubUrl}`, tone: "muted" },
-    { text: `Type "help" for commands, "projects" to browse builds, or click any quick command above.`, tone: "muted" },
+    { text: `Type "help" for commands, "ui list" to see all 10 UIs, or "ui random" to shuffle.`, tone: "muted" },
     { text: "" }
   ]);
 }
@@ -97,6 +182,7 @@ function exportConfigFile() {
     theme: state.theme,
     scanlines: state.scanlines,
     activeCategory: state.activeCategory,
+    pinnedUi: state.pinnedUi,
     history: state.history.slice(-50)
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
@@ -108,6 +194,15 @@ function exportConfigFile() {
   a.click();
   a.remove();
   URL.revokeObjectURL(url);
+}
+
+function switchUi(nextId, reason = "manual") {
+  const skin = findUiSkin(UI_SKINS, nextId);
+  if (!skin) return;
+  state.activeUi = skin.id;
+  state.uiSelectionReason = reason;
+  writeStorage(localStorage, LAST_UI_KEY, skin.id);
+  applyAppearance();
 }
 
 function runShellCommand(rawCommand) {
@@ -131,6 +226,13 @@ function runShellCommand(rawCommand) {
     if (effect.type === "clear") {
       const output = document.getElementById("terminal-output");
       if (output) output.innerHTML = "";
+    } else if (effect.type === "ui") {
+      switchUi(effect.value, "manual");
+    } else if (effect.type === "pinUi") {
+      state.pinnedUi = effect.value;
+      state.uiSelectionReason = effect.value ? "pinned" : "random";
+      applyAppearance();
+      savePreferences();
     } else if (effect.type === "theme") {
       state.theme = effect.value;
       applyAppearance();
@@ -360,12 +462,40 @@ function openChangelogModal() {
 }
 
 function openConfigModal() {
-  openModal("Preferences & Backup", (body) => {
+  openModal("Preferences, UI Pinning & Backup", (body) => {
     const desc = document.createElement("p");
-    desc.textContent = "Export your theme, CRT scanline setting, active filter, and command history as JSON, or restore from a saved backup file.";
+    desc.textContent = "By default, each visit randomly serves one of the 10 UIs. You can pin the active UI here, return to random-on-visit mode, or export/import preferences as JSON.";
 
-    const actions = document.createElement("div");
-    actions.className = "config-actions";
+    const pinActions = document.createElement("div");
+    pinActions.className = "config-actions";
+
+    const status = document.createElement("div");
+    status.className = "status-banner";
+
+    const pinBtn = document.createElement("button");
+    pinBtn.type = "button";
+    pinBtn.className = "btn-pill";
+    const updatePinLabel = () => {
+      pinBtn.textContent = state.pinnedUi === state.activeUi
+        ? `Unpin "${state.activeUi}" (Enable Random)`
+        : `Pin Current UI (${state.activeUi})`;
+    };
+    updatePinLabel();
+    pinBtn.addEventListener("click", () => {
+      if (state.pinnedUi === state.activeUi) {
+        state.pinnedUi = null;
+        state.uiSelectionReason = "random";
+        status.textContent = "Random-on-visit mode restored.";
+      } else {
+        state.pinnedUi = state.activeUi;
+        state.uiSelectionReason = "pinned";
+        status.textContent = `Pinned UI to "${state.activeUi}".`;
+      }
+      status.className = "status-banner";
+      updatePinLabel();
+      applyAppearance();
+      savePreferences();
+    });
 
     const exportBtn = document.createElement("button");
     exportBtn.type = "button";
@@ -391,14 +521,20 @@ function openConfigModal() {
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const validated = validateConfig(JSON.parse(String(reader.result || "")));
+          const validated = validateConfig(JSON.parse(String(reader.result || "")), validUiIds);
           state.theme = validated.theme;
           state.scanlines = validated.scanlines;
           state.history = validated.history;
           state.historyIndex = state.history.length;
+          state.pinnedUi = validated.pinnedUi;
+          if (validated.pinnedUi) {
+            state.activeUi = validated.pinnedUi;
+            state.uiSelectionReason = "pinned";
+          }
           if (CATEGORIES.some((c) => c.id === validated.activeCategory)) {
             state.activeCategory = validated.activeCategory;
           }
+          updatePinLabel();
           applyAppearance();
           renderFilters();
           renderProjects();
@@ -418,12 +554,8 @@ function openConfigModal() {
     });
 
     importLabel.appendChild(fileInput);
-
-    const status = document.createElement("div");
-    status.className = "status-banner";
-
-    actions.append(exportBtn, importLabel);
-    body.append(desc, actions, status);
+    pinActions.append(pinBtn, exportBtn, importLabel);
+    body.append(desc, pinActions, status);
   });
 }
 
@@ -434,7 +566,7 @@ function hydrateDynamicMetadata() {
   }
   const footerMeta = document.getElementById("footer-meta");
   if (footerMeta) {
-    footerMeta.textContent = `${PROFILE.displayName} (${PROFILE.handle}) • ${PROFILE.domain} • v${APP_META.version}`;
+    footerMeta.textContent = `${PROFILE.displayName} (${PROFILE.handle}) • ${PROFILE.domain} • v${APP_META.version} • ${UI_SKINS.length} UIs`;
   }
 }
 
@@ -495,6 +627,19 @@ function bindEvents() {
     });
   });
 
+  document.getElementById("ui-select")?.addEventListener("change", (event) => {
+    const val = event.target?.value;
+    if (val) switchUi(val, "manual");
+  });
+
+  document.getElementById("btn-shuffle-ui")?.addEventListener("click", () => {
+    const picked = pickRandomUi(UI_SKINS, { excludeId: state.activeUi });
+    switchUi(picked.id, "random");
+    appendTerminalLines([
+      { text: `Shuffled UI -> [${picked.number}/${UI_SKINS.length}] ${picked.name} (${picked.id})`, tone: "accent" }
+    ]);
+  });
+
   document.getElementById("btn-theme")?.addEventListener("click", () => {
     state.theme = state.theme === "dark" ? "light" : "dark";
     applyAppearance();
@@ -529,6 +674,8 @@ function bindEvents() {
 
 function init() {
   loadPreferences();
+  initializeUiSelection();
+  populateUiSelect();
   applyAppearance();
   hydrateDynamicMetadata();
   renderFilters();

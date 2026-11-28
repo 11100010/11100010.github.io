@@ -4,7 +4,14 @@ export const COMMANDS = [
     aliases: ["?", "man"],
     usage: "help [command]",
     description: "List all available commands or show detailed usage for one command.",
-    examples: ["help", "help cat", "? projects"]
+    examples: ["help", "help ui", "? cat"]
+  },
+  {
+    name: "ui",
+    aliases: ["style", "layout", "skin"],
+    usage: "ui [id|1-10|list|random|pin|unpin]",
+    description: "List all 10 UI skins, roll a random UI, switch to a specific UI, or pin/unpin a default.",
+    examples: ["ui list", "ui random", "ui cyberpunk", "ui 6", "ui pin bento", "ui unpin"]
   },
   {
     name: "whoami",
@@ -59,7 +66,7 @@ export const COMMANDS = [
     name: "theme",
     aliases: ["mode"],
     usage: "theme [dark|light|toggle]",
-    description: "Switch or toggle between Dark phosphor and Light paper terminal themes.",
+    description: "Switch or toggle between Dark and Light modes across the active UI.",
     examples: ["theme dark", "theme light", "theme toggle"]
   },
   {
@@ -87,7 +94,7 @@ export const COMMANDS = [
     name: "export",
     aliases: ["backup"],
     usage: "export",
-    description: "Download current terminal preferences as a JSON config backup.",
+    description: "Download current preferences as a JSON config backup.",
     examples: ["export"]
   },
   {
@@ -98,6 +105,48 @@ export const COMMANDS = [
     examples: ["clear"]
   }
 ];
+
+export function findUiSkin(skins, token) {
+  if (!token) return null;
+  const raw = String(token).trim().toLowerCase();
+  const num = Number(raw);
+  if (Number.isInteger(num) && num >= 1 && num <= skins.length) {
+    return skins[num - 1];
+  }
+  return skins.find((s) => s.id.toLowerCase() === raw) || null;
+}
+
+export function pickRandomUi(skins, { excludeId = null, rng = Math.random } = {}) {
+  if (!Array.isArray(skins) || skins.length === 0) {
+    throw new Error("UI skins list must not be empty.");
+  }
+  const pool = excludeId && skins.length > 1
+    ? skins.filter((s) => s.id !== excludeId)
+    : skins;
+  const idx = Math.min(pool.length - 1, Math.max(0, Math.floor(rng() * pool.length)));
+  return pool[idx];
+}
+
+export function resolveInitialUi({
+  skins,
+  queryUi = null,
+  pinnedUi = null,
+  lastUi = null,
+  rng = Math.random
+}) {
+  const fromQuery = findUiSkin(skins, queryUi);
+  if (fromQuery) {
+    return { skin: fromQuery, reason: "query" };
+  }
+  const fromPin = findUiSkin(skins, pinnedUi);
+  if (fromPin) {
+    return { skin: fromPin, reason: "pinned" };
+  }
+  return {
+    skin: pickRandomUi(skins, { excludeId: lastUi, rng }),
+    reason: "random"
+  };
+}
 
 function formatProjectMarkdown(project) {
   const lines = [
@@ -126,6 +175,7 @@ export function buildVirtualFs(data) {
       `Domain: https://${profile.domain}`,
       `GitHub: ${profile.githubUrl}`,
       `Site Version: v${appMeta.version}`,
+      `UI Engine: ${(data.uiSkins || []).length} randomly served UI skins`,
       "",
       profile.bio
     ].join("\n"),
@@ -210,6 +260,10 @@ export function getCompletions(rawInput, data) {
   if (spec.name === "help") {
     return COMMANDS.map((c) => c.name).filter((n) => n.startsWith(argPrefix.toLowerCase()));
   }
+  if (spec.name === "ui") {
+    const sub = ["list", "random", "pin", "unpin", ...(data.uiSkins || []).map((s) => s.id)];
+    return sub.filter((item) => item.startsWith(argPrefix.toLowerCase()));
+  }
   if (spec.name === "cat") {
     const vfs = buildVirtualFs(data);
     return Object.keys(vfs.files).filter((f) => f.startsWith(normalizePath(argPrefix)));
@@ -256,6 +310,7 @@ export function executeCommand(rawInput, context) {
   }
 
   const { data, state } = context;
+  const skins = data.uiSkins || [];
   const vfs = buildVirtualFs(data);
 
   switch (spec.name) {
@@ -287,7 +342,7 @@ export function executeCommand(rawInput, context) {
         line("")
       ];
       for (const cmd of COMMANDS) {
-        const padded = cmd.usage.padEnd(28, " ");
+        const padded = cmd.usage.padEnd(36, " ");
         out.push(line(`  ${padded} ${cmd.description}`));
       }
       out.push(
@@ -295,6 +350,73 @@ export function executeCommand(rawInput, context) {
         line("Tips: Use ↑/↓ for history, Tab to autocomplete, Ctrl+L to clear, or 'help <cmd>' for examples.", "muted")
       );
       return { lines: out, effects: [] };
+    }
+
+    case "ui": {
+      const sub = (args[0] || "list").toLowerCase();
+      if (sub === "list") {
+        const currentSkin = findUiSkin(skins, state.activeUi) || skins[0];
+        const out = [
+          line(`Active UI: [${currentSkin.number}/10] ${currentSkin.name} (${currentSkin.id}) — mode: ${state.pinnedUi ? `pinned (${state.pinnedUi})` : "random on visit"}`, "accent"),
+          line("")
+        ];
+        for (const s of skins) {
+          const marker = s.id === currentSkin.id ? "*" : " ";
+          out.push(line(`  ${marker} ${String(s.number).padStart(2, " ")}. ${s.id.padEnd(11, " ")} — ${s.name} (${s.tagline})`));
+        }
+        out.push(
+          line(""),
+          line("Run 'ui random', 'ui <id|1-10>', 'ui pin [id]', or 'ui unpin'.", "muted")
+        );
+        return { lines: out, effects: [] };
+      }
+
+      if (sub === "random") {
+        const picked = pickRandomUi(skins, {
+          excludeId: state.activeUi,
+          rng: context.rng || Math.random
+        });
+        return {
+          lines: [line(`Shuffled UI -> [${picked.number}/10] ${picked.name} (${picked.id})`, "accent")],
+          effects: [{ type: "ui", value: picked.id }]
+        };
+      }
+
+      if (sub === "pin") {
+        const target = args[1] ? findUiSkin(skins, args[1]) : findUiSkin(skins, state.activeUi);
+        if (!target) {
+          return {
+            lines: [line(`ui pin: unknown UI "${args[1]}". Run 'ui list' to see all 10.`, "error")],
+            effects: []
+          };
+        }
+        return {
+          lines: [line(`Pinned UI to "${target.id}" (${target.name}) for future visits.`, "accent")],
+          effects: [
+            { type: "ui", value: target.id },
+            { type: "pinUi", value: target.id }
+          ]
+        };
+      }
+
+      if (sub === "unpin") {
+        return {
+          lines: [line("Unpinned UI. Each fresh visit will randomly serve one of the 10 UIs.", "accent")],
+          effects: [{ type: "pinUi", value: null }]
+        };
+      }
+
+      const selected = findUiSkin(skins, sub);
+      if (!selected) {
+        return {
+          lines: [line(`ui: unknown skin "${args[0]}". Try 'ui list' or 'ui random'.`, "error")],
+          effects: []
+        };
+      }
+      return {
+        lines: [line(`Switched UI -> [${selected.number}/10] ${selected.name} (${selected.id})`, "accent")],
+        effects: [{ type: "ui", value: selected.id }]
+      };
     }
 
     case "whoami":
@@ -315,7 +437,7 @@ export function executeCommand(rawInput, context) {
           lines: [
             line(
               vfs.rootEntries
-                .map((e) => (e.type === "dir" ? `${e.name}` : e.name))
+                .map((e) => e.name)
                 .join("   "),
               "accent"
             )
@@ -495,7 +617,7 @@ export function executeCommand(rawInput, context) {
 
     case "export":
       return {
-        lines: [line("Exporting terminal preferences JSON backup...", "accent")],
+        lines: [line("Exporting preferences JSON backup...", "accent")],
         effects: [{ type: "exportConfig" }]
       };
 
@@ -507,7 +629,7 @@ export function executeCommand(rawInput, context) {
   }
 }
 
-export function validateConfig(raw) {
+export function validateConfig(raw, validUiIds = null) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
     throw new Error("Configuration must be a JSON object.");
   }
@@ -517,5 +639,12 @@ export function validateConfig(raw) {
     ? raw.history.filter((item) => typeof item === "string").slice(-50)
     : [];
   const activeCategory = typeof raw.activeCategory === "string" ? raw.activeCategory : "all";
-  return { theme, scanlines, history, activeCategory };
+  let pinnedUi = null;
+  if (typeof raw.pinnedUi === "string" && raw.pinnedUi.trim()) {
+    const candidate = raw.pinnedUi.trim().toLowerCase();
+    if (!validUiIds || validUiIds.includes(candidate)) {
+      pinnedUi = candidate;
+    }
+  }
+  return { theme, scanlines, history, activeCategory, pinnedUi };
 }
