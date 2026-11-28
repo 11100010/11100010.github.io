@@ -7,6 +7,7 @@ import {
   resolveInitialUi,
   validateConfig
 } from "./terminal.js";
+import { renderDesignLayout } from "./designs.js";
 
 const STORAGE_KEY = "11100010_terminal_prefs_v1";
 const LAST_UI_KEY = "11100010_last_ui_v1";
@@ -28,7 +29,15 @@ const state = {
   pinnedUi: null,
   uiSelectionReason: "random",
   history: [],
-  historyIndex: -1
+  historyIndex: -1,
+  terminalBuffer: [],
+  selectedSlug: PROJECTS[0].slug,
+  ideFile: "about.md",
+  slideIndex: 0,
+  osActiveWindow: "projects",
+  osStartOpen: false,
+  kanbanQuery: "",
+  kanbanDrawerOpen: true
 };
 
 const validUiIds = UI_SKINS.map((s) => s.id);
@@ -45,7 +54,7 @@ function writeStorage(storage, key, value) {
   try {
     storage.setItem(key, value);
   } catch {
-    // Ignore storage quota / privacy mode failures.
+    // Ignore storage quota or private mode restrictions.
   }
 }
 
@@ -96,66 +105,22 @@ function initializeUiSelection() {
   writeStorage(localStorage, LAST_UI_KEY, state.activeUi);
 }
 
-function applyAppearance() {
+function seedWelcomeBanner() {
   const skin = findUiSkin(UI_SKINS, state.activeUi) || UI_SKINS[0];
-  document.documentElement.setAttribute("data-ui", skin.id);
-  document.documentElement.setAttribute("data-theme", state.theme);
-  document.documentElement.setAttribute("data-scanlines", state.scanlines);
-
-  const uiSelect = document.getElementById("ui-select");
-  if (uiSelect) {
-    uiSelect.value = skin.id;
-  }
-
-  const uiBadge = document.getElementById("ui-badge");
-  if (uiBadge) {
-    uiBadge.textContent = `${skin.number}/${UI_SKINS.length} ${skin.name}`;
-  }
-
-  const chromeTitle = document.getElementById("terminal-chrome-title");
-  if (chromeTitle) {
-    chromeTitle.textContent = skin.chromeTitle;
-  }
-
-  const heroUiNote = document.getElementById("hero-ui-note");
-  if (heroUiNote) {
-    const modeLabel = state.uiSelectionReason === "query"
-      ? "selected via ?ui= URL parameter"
-      : state.pinnedUi
-        ? "pinned in preferences"
-        : "randomly served on visit (refresh or Shuffle for another)";
-    heroUiNote.textContent = `Active UI [${skin.number}/${UI_SKINS.length}]: ${skin.name} — ${skin.tagline} (${modeLabel}).`;
-  }
-
-  const themeBtn = document.getElementById("btn-theme");
-  if (themeBtn) {
-    themeBtn.textContent = state.theme === "dark" ? "Theme: Dark" : "Theme: Light";
-    themeBtn.setAttribute("aria-pressed", String(state.theme === "light"));
-  }
-
-  const crtBtn = document.getElementById("btn-scanlines");
-  if (crtBtn) {
-    crtBtn.textContent = state.scanlines === "on" ? "CRT: On" : "CRT: Off";
-    crtBtn.setAttribute("aria-pressed", String(state.scanlines === "on"));
-  }
+  state.terminalBuffer = [
+    { text: `${PROFILE.promptHost} — Personal Site & Shell v${APP_META.version}`, tone: "accent" },
+    { text: `Serving Design [${skin.number}/${UI_SKINS.length}]: ${skin.name} (${skin.id}) — ${skin.tagline}`, tone: "amber" },
+    { text: `Domain: ${PROFILE.siteUrl} | GitHub: ${PROFILE.githubUrl}`, tone: "muted" },
+    { text: `Type "help" for commands, "ui list" to inspect all 10 designs, or "ui random" to shuffle.`, tone: "muted" },
+    { text: "" }
+  ];
 }
 
-function populateUiSelect() {
-  const uiSelect = document.getElementById("ui-select");
-  if (!uiSelect) return;
-  uiSelect.innerHTML = "";
-  for (const skin of UI_SKINS) {
-    const opt = document.createElement("option");
-    opt.value = skin.id;
-    opt.textContent = `${skin.number}/10 ${skin.name}`;
-    uiSelect.appendChild(opt);
-  }
-}
-
-function appendTerminalLines(lines) {
+function flushTerminalBuffer() {
   const output = document.getElementById("terminal-output");
   if (!output) return;
-  for (const entry of lines) {
+  output.innerHTML = "";
+  for (const entry of state.terminalBuffer) {
     const div = document.createElement("div");
     div.className = `term-line tone-${entry.tone || "normal"}`;
     div.textContent = entry.text;
@@ -164,15 +129,12 @@ function appendTerminalLines(lines) {
   output.scrollTop = output.scrollHeight;
 }
 
-function printWelcomeBanner() {
-  const skin = findUiSkin(UI_SKINS, state.activeUi) || UI_SKINS[0];
-  appendTerminalLines([
-    { text: `${PROFILE.promptHost} — Personal Site & Terminal Shell v${APP_META.version}`, tone: "accent" },
-    { text: `Active UI [${skin.number}/${UI_SKINS.length}]: ${skin.name} (${skin.id}) — ${skin.tagline}`, tone: "amber" },
-    { text: `Hosted at ${PROFILE.siteUrl} | GitHub: ${PROFILE.githubUrl}`, tone: "muted" },
-    { text: `Type "help" for commands, "ui list" to see all 10 UIs, or "ui random" to shuffle.`, tone: "muted" },
-    { text: "" }
-  ]);
+function appendTerminalLines(lines) {
+  state.terminalBuffer.push(...lines);
+  if (state.terminalBuffer.length > 300) {
+    state.terminalBuffer = state.terminalBuffer.slice(-300);
+  }
+  flushTerminalBuffer();
 }
 
 function exportConfigFile() {
@@ -189,394 +151,18 @@ function exportConfigFile() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `11100010-terminal-config-v${APP_META.version}.json`;
+  a.download = `11100010-config-v${APP_META.version}.json`;
   document.body.appendChild(a);
   a.click();
   a.remove();
   URL.revokeObjectURL(url);
 }
 
-function switchUi(nextId, reason = "manual") {
-  const skin = findUiSkin(UI_SKINS, nextId);
-  if (!skin) return;
-  state.activeUi = skin.id;
-  state.uiSelectionReason = reason;
-  writeStorage(localStorage, LAST_UI_KEY, skin.id);
-  applyAppearance();
-}
-
-function runShellCommand(rawCommand) {
-  const trimmed = rawCommand.trim();
-  if (!trimmed) return;
-
-  appendTerminalLines([{ text: `${PROFILE.promptHost}:~$ ${trimmed}`, tone: "cmd" }]);
-  if (state.history[state.history.length - 1] !== trimmed) {
-    state.history.push(trimmed);
-    if (state.history.length > 50) state.history.shift();
-  }
-  state.historyIndex = state.history.length;
-  savePreferences();
-
-  const result = executeCommand(trimmed, { data: siteData, state });
-  if (result.lines.length > 0) {
-    appendTerminalLines(result.lines);
-  }
-
-  for (const effect of result.effects) {
-    if (effect.type === "clear") {
-      const output = document.getElementById("terminal-output");
-      if (output) output.innerHTML = "";
-    } else if (effect.type === "ui") {
-      switchUi(effect.value, "manual");
-    } else if (effect.type === "pinUi") {
-      state.pinnedUi = effect.value;
-      state.uiSelectionReason = effect.value ? "pinned" : "random";
-      applyAppearance();
-      savePreferences();
-    } else if (effect.type === "theme") {
-      state.theme = effect.value;
-      applyAppearance();
-      savePreferences();
-    } else if (effect.type === "scanlines") {
-      state.scanlines = effect.value;
-      applyAppearance();
-      savePreferences();
-    } else if (effect.type === "filter") {
-      state.activeCategory = effect.value;
-      renderFilters();
-      renderProjects();
-      savePreferences();
-    } else if (effect.type === "openModal") {
-      if (effect.target === "changelog") {
-        openChangelogModal();
-      } else if (effect.target === "project") {
-        openProjectModal(effect.slug);
-      }
-    } else if (effect.type === "openUrl") {
-      window.open(effect.url, "_blank", "noopener,noreferrer");
-    } else if (effect.type === "exportConfig") {
-      exportConfigFile();
-    }
-  }
-}
-
-function renderFilters() {
-  const container = document.getElementById("filter-tabs");
-  if (!container) return;
-  container.innerHTML = "";
-  for (const cat of CATEGORIES) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = `filter-btn${state.activeCategory === cat.id ? " active" : ""}`;
-    btn.textContent = cat.label;
-    btn.addEventListener("click", () => {
-      state.activeCategory = cat.id;
-      renderFilters();
-      renderProjects();
-      savePreferences();
-    });
-    container.appendChild(btn);
-  }
-}
-
-function renderProjects() {
-  const grid = document.getElementById("projects-grid");
-  if (!grid) return;
-  grid.innerHTML = "";
-
-  const list = state.activeCategory === "all"
-    ? PROJECTS
-    : PROJECTS.filter((p) => p.category === state.activeCategory);
-
-  for (const project of list) {
-    const card = document.createElement("article");
-    card.className = "project-card";
-
-    const top = document.createElement("div");
-    const metaRow = document.createElement("div");
-    metaRow.className = "card-top";
-
-    const badge = document.createElement("span");
-    badge.className = `card-source${project.source === "github" ? " is-github" : ""}`;
-    badge.textContent = project.source === "github" ? "GitHub" : "Workspace";
-
-    const lang = document.createElement("span");
-    lang.className = "card-lang";
-    lang.textContent = project.language;
-
-    metaRow.append(badge, lang);
-
-    const title = document.createElement("h3");
-    title.className = "card-title";
-    title.textContent = project.title;
-
-    const summary = document.createElement("p");
-    summary.className = "card-summary";
-    summary.textContent = project.summary;
-
-    top.append(metaRow, title, summary);
-
-    const bottom = document.createElement("div");
-    const tags = document.createElement("div");
-    tags.className = "tag-row";
-    for (const tagText of project.tags) {
-      const span = document.createElement("span");
-      span.className = "tag";
-      span.textContent = tagText;
-      tags.appendChild(span);
-    }
-
-    const actions = document.createElement("div");
-    actions.className = "card-actions";
-
-    const inspectBtn = document.createElement("button");
-    inspectBtn.type = "button";
-    inspectBtn.className = "btn-pill";
-    inspectBtn.textContent = "Inspect";
-    inspectBtn.addEventListener("click", () => openProjectModal(project.slug));
-    actions.appendChild(inspectBtn);
-
-    if (project.url) {
-      const link = document.createElement("a");
-      link.className = "card-link";
-      link.href = project.url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "Repo ↗";
-      actions.appendChild(link);
-    } else {
-      const slugHint = document.createElement("span");
-      slugHint.className = "card-lang";
-      slugHint.textContent = `cat projects/${project.slug}.md`;
-      actions.appendChild(slugHint);
-    }
-
-    bottom.append(tags, actions);
-    card.append(top, bottom);
-    grid.appendChild(card);
-  }
-}
-
-function renderSkills() {
-  const grid = document.getElementById("skills-grid");
-  if (!grid) return;
-  grid.innerHTML = "";
-
-  for (const group of SKILL_GROUPS) {
-    const box = document.createElement("div");
-    box.className = "skill-box";
-
-    const heading = document.createElement("h3");
-    heading.textContent = group.group;
-
-    const list = document.createElement("div");
-    list.className = "skill-list";
-    for (const item of group.items) {
-      const span = document.createElement("span");
-      span.className = "tag";
-      span.textContent = item;
-      list.appendChild(span);
-    }
-
-    box.append(heading, list);
-    grid.appendChild(box);
-  }
-}
-
-function openModal(titleText, buildBodyFn) {
-  const backdrop = document.getElementById("modal-backdrop");
-  const titleEl = document.getElementById("modal-title");
-  const bodyEl = document.getElementById("modal-body");
-  if (!backdrop || !titleEl || !bodyEl) return;
-
-  titleEl.textContent = titleText;
-  bodyEl.innerHTML = "";
-  buildBodyFn(bodyEl);
-  backdrop.hidden = false;
-  document.getElementById("modal-close")?.focus();
-}
-
-function closeModal() {
-  const backdrop = document.getElementById("modal-backdrop");
-  if (backdrop) backdrop.hidden = true;
-}
-
-function openProjectModal(slug) {
-  const project = PROJECTS.find((p) => p.slug === slug);
-  if (!project) return;
-
-  openModal(project.title, (body) => {
-    const meta = document.createElement("p");
-    meta.style.fontFamily = "var(--font-mono)";
-    meta.style.fontSize = "0.82rem";
-    meta.style.color = "var(--text-muted)";
-    meta.textContent = `${project.language} • ${project.source === "github" ? "Public GitHub Repository" : "Local Workspace Project"}`;
-
-    const summary = document.createElement("p");
-    summary.textContent = project.summary;
-
-    const ul = document.createElement("ul");
-    for (const item of project.highlights) {
-      const li = document.createElement("li");
-      li.textContent = item;
-      ul.appendChild(li);
-    }
-
-    body.append(meta, summary, ul);
-
-    if (project.url) {
-      const linkWrap = document.createElement("p");
-      const a = document.createElement("a");
-      a.href = project.url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.textContent = `Open ${project.url} ↗`;
-      linkWrap.appendChild(a);
-      body.appendChild(linkWrap);
-    }
-  });
-}
-
-function openChangelogModal() {
-  openModal(`What's New — v${APP_META.version}`, (body) => {
-    for (const rel of APP_META.releases) {
-      const heading = document.createElement("h3");
-      heading.style.fontFamily = "var(--font-mono)";
-      heading.style.fontSize = "0.95rem";
-      heading.textContent = `v${rel.version} (${rel.date})`;
-      body.appendChild(heading);
-
-      for (const sec of rel.sections) {
-        const sub = document.createElement("strong");
-        sub.textContent = sec.heading;
-        const ul = document.createElement("ul");
-        for (const item of sec.items) {
-          const li = document.createElement("li");
-          li.textContent = item;
-          ul.appendChild(li);
-        }
-        body.append(sub, ul);
-      }
-    }
-  });
-}
-
-function openConfigModal() {
-  openModal("Preferences, UI Pinning & Backup", (body) => {
-    const desc = document.createElement("p");
-    desc.textContent = "By default, each visit randomly serves one of the 10 UIs. You can pin the active UI here, return to random-on-visit mode, or export/import preferences as JSON.";
-
-    const pinActions = document.createElement("div");
-    pinActions.className = "config-actions";
-
-    const status = document.createElement("div");
-    status.className = "status-banner";
-
-    const pinBtn = document.createElement("button");
-    pinBtn.type = "button";
-    pinBtn.className = "btn-pill";
-    const updatePinLabel = () => {
-      pinBtn.textContent = state.pinnedUi === state.activeUi
-        ? `Unpin "${state.activeUi}" (Enable Random)`
-        : `Pin Current UI (${state.activeUi})`;
-    };
-    updatePinLabel();
-    pinBtn.addEventListener("click", () => {
-      if (state.pinnedUi === state.activeUi) {
-        state.pinnedUi = null;
-        state.uiSelectionReason = "random";
-        status.textContent = "Random-on-visit mode restored.";
-      } else {
-        state.pinnedUi = state.activeUi;
-        state.uiSelectionReason = "pinned";
-        status.textContent = `Pinned UI to "${state.activeUi}".`;
-      }
-      status.className = "status-banner";
-      updatePinLabel();
-      applyAppearance();
-      savePreferences();
-    });
-
-    const exportBtn = document.createElement("button");
-    exportBtn.type = "button";
-    exportBtn.className = "btn-pill btn-version";
-    exportBtn.textContent = "Export Config JSON";
-    exportBtn.addEventListener("click", () => {
-      exportConfigFile();
-      status.textContent = "Exported configuration JSON.";
-      status.className = "status-banner";
-    });
-
-    const importLabel = document.createElement("label");
-    importLabel.className = "btn-pill";
-    importLabel.textContent = "Import Config JSON";
-
-    const fileInput = document.createElement("input");
-    fileInput.type = "file";
-    fileInput.accept = "application/json,.json";
-    fileInput.hidden = true;
-    fileInput.addEventListener("change", () => {
-      const file = fileInput.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const validated = validateConfig(JSON.parse(String(reader.result || "")), validUiIds);
-          state.theme = validated.theme;
-          state.scanlines = validated.scanlines;
-          state.history = validated.history;
-          state.historyIndex = state.history.length;
-          state.pinnedUi = validated.pinnedUi;
-          if (validated.pinnedUi) {
-            state.activeUi = validated.pinnedUi;
-            state.uiSelectionReason = "pinned";
-          }
-          if (CATEGORIES.some((c) => c.id === validated.activeCategory)) {
-            state.activeCategory = validated.activeCategory;
-          }
-          updatePinLabel();
-          applyAppearance();
-          renderFilters();
-          renderProjects();
-          savePreferences();
-          status.textContent = "Preferences restored successfully.";
-          status.className = "status-banner";
-        } catch (err) {
-          status.textContent = `Import failed: ${err instanceof Error ? err.message : "Invalid JSON"}`;
-          status.className = "status-banner is-error";
-        }
-      };
-      reader.onerror = () => {
-        status.textContent = "Unable to read selected file.";
-        status.className = "status-banner is-error";
-      };
-      reader.readAsText(file);
-    });
-
-    importLabel.appendChild(fileInput);
-    pinActions.append(pinBtn, exportBtn, importLabel);
-    body.append(desc, pinActions, status);
-  });
-}
-
-function hydrateDynamicMetadata() {
-  const versionBtn = document.getElementById("btn-version");
-  if (versionBtn) {
-    versionBtn.textContent = `v${APP_META.version}`;
-  }
-  const footerMeta = document.getElementById("footer-meta");
-  if (footerMeta) {
-    footerMeta.textContent = `${PROFILE.displayName} (${PROFILE.handle}) • ${PROFILE.domain} • v${APP_META.version} • ${UI_SKINS.length} UIs`;
-  }
-}
-
-function bindEvents() {
+function bindTerminalInput({ focusAfter = false } = {}) {
   const input = document.getElementById("terminal-input");
-  const termWindow = document.getElementById("terminal-body");
+  if (!input) return;
 
-  termWindow?.addEventListener("click", () => input?.focus());
-
-  input?.addEventListener("keydown", (event) => {
+  input.addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
       event.preventDefault();
       const val = input.value;
@@ -619,54 +205,365 @@ function bindEvents() {
     }
   });
 
-  document.querySelectorAll("[data-quick-cmd]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const cmd = btn.getAttribute("data-quick-cmd") || "";
-      runShellCommand(cmd);
-      input?.focus();
+  if (focusAfter) input.focus();
+}
+
+function renderApp({ preserveInputFocus = false } = {}) {
+  const skin = findUiSkin(UI_SKINS, state.activeUi) || UI_SKINS[0];
+  document.documentElement.setAttribute("data-ui", skin.id);
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.documentElement.setAttribute("data-scanlines", state.scanlines);
+
+  const root = document.getElementById("app-root");
+  if (!root) return;
+
+  const actions = {
+    switchUi: (nextId, reason = "manual") => {
+      const nextSkin = findUiSkin(UI_SKINS, nextId);
+      if (!nextSkin) return;
+      state.activeUi = nextSkin.id;
+      state.uiSelectionReason = reason;
+      writeStorage(localStorage, LAST_UI_KEY, nextSkin.id);
+      renderApp();
+    },
+    shuffleUi: () => {
+      const picked = pickRandomUi(UI_SKINS, { excludeId: state.activeUi });
+      state.activeUi = picked.id;
+      state.uiSelectionReason = "random";
+      writeStorage(localStorage, LAST_UI_KEY, picked.id);
+      state.terminalBuffer.push({
+        text: `Shuffled Design -> [${picked.number}/${UI_SKINS.length}] ${picked.name} (${picked.id})`,
+        tone: "accent"
+      });
+      renderApp();
+    },
+    toggleTheme: () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      savePreferences();
+      renderApp();
+    },
+    setCategory: (catId) => {
+      state.activeCategory = catId;
+      savePreferences();
+      renderApp();
+    },
+    selectSlug: (slug) => {
+      state.selectedSlug = slug;
+      renderApp();
+    },
+    setIdeFile: (fileKey) => {
+      state.ideFile = fileKey;
+      renderApp();
+    },
+    setSlide: (idx) => {
+      state.slideIndex = idx;
+      renderApp();
+    },
+    setOsWindow: (winId) => {
+      state.osActiveWindow = winId;
+      state.osStartOpen = false;
+      renderApp();
+    },
+    toggleOsStart: (forceVal) => {
+      state.osStartOpen = typeof forceVal === "boolean" ? forceVal : !state.osStartOpen;
+      renderApp();
+    },
+    setKanbanQuery: (q) => {
+      state.kanbanQuery = q;
+      const activeEl = document.activeElement;
+      const caret = activeEl && activeEl.classList.contains("d-kanban-search")
+        ? activeEl.selectionStart
+        : null;
+      renderApp();
+      if (caret !== null) {
+        const search = document.querySelector(".d-kanban-search");
+        search?.focus();
+        search?.setSelectionRange(caret, caret);
+      }
+    },
+    toggleKanbanDrawer: () => {
+      state.kanbanDrawerOpen = !state.kanbanDrawerOpen;
+      renderApp();
+    },
+    openProject: (slug) => openProjectModal(slug),
+    openChangelog: () => openChangelogModal(),
+    openConfig: () => openConfigModal(),
+    runCommand: (cmd) => runShellCommand(cmd)
+  };
+
+  root.innerHTML = "";
+  root.appendChild(renderDesignLayout(skin.id, { data: siteData, state, skin, actions }));
+  flushTerminalBuffer();
+  bindTerminalInput({ focusAfter: preserveInputFocus });
+}
+
+function runShellCommand(rawCommand) {
+  const trimmed = rawCommand.trim();
+  if (!trimmed) return;
+
+  appendTerminalLines([{ text: `${PROFILE.promptHost}:~$ ${trimmed}`, tone: "cmd" }]);
+  if (state.history[state.history.length - 1] !== trimmed) {
+    state.history.push(trimmed);
+    if (state.history.length > 50) state.history.shift();
+  }
+  state.historyIndex = state.history.length;
+  savePreferences();
+
+  const result = executeCommand(trimmed, { data: siteData, state });
+  if (result.lines.length > 0) {
+    appendTerminalLines(result.lines);
+  }
+
+  let needsRender = false;
+
+  for (const effect of result.effects) {
+    if (effect.type === "clear") {
+      state.terminalBuffer = [];
+      flushTerminalBuffer();
+    } else if (effect.type === "ui") {
+      const nextSkin = findUiSkin(UI_SKINS, effect.value);
+      if (nextSkin) {
+        state.activeUi = nextSkin.id;
+        state.uiSelectionReason = "manual";
+        writeStorage(localStorage, LAST_UI_KEY, nextSkin.id);
+        needsRender = true;
+      }
+    } else if (effect.type === "pinUi") {
+      state.pinnedUi = effect.value;
+      state.uiSelectionReason = effect.value ? "pinned" : "random";
+      savePreferences();
+      needsRender = true;
+    } else if (effect.type === "theme") {
+      state.theme = effect.value;
+      savePreferences();
+      needsRender = true;
+    } else if (effect.type === "scanlines") {
+      state.scanlines = effect.value;
+      document.documentElement.setAttribute("data-scanlines", state.scanlines);
+      savePreferences();
+    } else if (effect.type === "filter") {
+      state.activeCategory = effect.value;
+      savePreferences();
+      needsRender = true;
+    } else if (effect.type === "openModal") {
+      if (effect.target === "changelog") openChangelogModal();
+      else if (effect.target === "project") openProjectModal(effect.slug);
+    } else if (effect.type === "openUrl") {
+      window.open(effect.url, "_blank", "noopener,noreferrer");
+    } else if (effect.type === "exportConfig") {
+      exportConfigFile();
+    }
+  }
+
+  if (needsRender) {
+    renderApp({ preserveInputFocus: true });
+  }
+}
+
+function openModal(titleText, buildBodyFn) {
+  const backdrop = document.getElementById("modal-backdrop");
+  const titleEl = document.getElementById("modal-title");
+  const bodyEl = document.getElementById("modal-body");
+  if (!backdrop || !titleEl || !bodyEl) return;
+
+  titleEl.textContent = titleText;
+  bodyEl.innerHTML = "";
+  buildBodyFn(bodyEl);
+  backdrop.hidden = false;
+  document.getElementById("modal-close")?.focus();
+}
+
+function closeModal() {
+  const backdrop = document.getElementById("modal-backdrop");
+  if (backdrop) backdrop.hidden = true;
+}
+
+function openProjectModal(slug) {
+  const project = PROJECTS.find((p) => p.slug === slug);
+  if (!project) return;
+
+  openModal(project.title, (body) => {
+    const meta = document.createElement("p");
+    meta.className = "muted-meta";
+    meta.textContent = `${project.language} • ${project.source === "github" ? "Public GitHub Repository" : "Local Workspace Project"}`;
+
+    const summary = document.createElement("p");
+    summary.textContent = project.summary;
+
+    const ul = document.createElement("ul");
+    for (const item of project.highlights) {
+      const li = document.createElement("li");
+      li.textContent = item;
+      ul.appendChild(li);
+    }
+
+    body.append(meta, summary, ul);
+
+    if (project.url) {
+      const linkWrap = document.createElement("p");
+      const a = document.createElement("a");
+      a.href = project.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = `Open ${project.url} ↗`;
+      linkWrap.appendChild(a);
+      body.appendChild(linkWrap);
+    }
+  });
+}
+
+function openChangelogModal() {
+  openModal(`What's New — v${APP_META.version}`, (body) => {
+    for (const rel of APP_META.releases) {
+      const heading = document.createElement("h3");
+      heading.textContent = `v${rel.version} (${rel.date})`;
+      body.appendChild(heading);
+
+      for (const sec of rel.sections) {
+        const sub = document.createElement("strong");
+        sub.textContent = sec.heading;
+        const ul = document.createElement("ul");
+        for (const item of sec.items) {
+          const li = document.createElement("li");
+          li.textContent = item;
+          ul.appendChild(li);
+        }
+        body.append(sub, ul);
+      }
+    }
+  });
+}
+
+function openConfigModal() {
+  openModal("Preferences, Design Pinning & Backup", (body) => {
+    const desc = document.createElement("p");
+    desc.textContent = "Every fresh visit randomly serves one of 10 distinct designs. You can pin the active design here, re-enable random-on-visit, toggle CRT scanlines, or export/import JSON preferences.";
+
+    const actions = document.createElement("div");
+    actions.className = "config-actions";
+
+    const status = document.createElement("div");
+    status.className = "status-banner";
+
+    const pinBtn = document.createElement("button");
+    pinBtn.type = "button";
+    pinBtn.className = "ctrl-btn";
+    const updatePinLabel = () => {
+      pinBtn.textContent = state.pinnedUi === state.activeUi
+        ? `Unpin "${state.activeUi}" (Enable Random)`
+        : `Pin Current Design (${state.activeUi})`;
+    };
+    updatePinLabel();
+    pinBtn.addEventListener("click", () => {
+      if (state.pinnedUi === state.activeUi) {
+        state.pinnedUi = null;
+        state.uiSelectionReason = "random";
+        status.textContent = "Random-on-visit mode restored.";
+      } else {
+        state.pinnedUi = state.activeUi;
+        state.uiSelectionReason = "pinned";
+        status.textContent = `Pinned design to "${state.activeUi}".`;
+      }
+      status.className = "status-banner";
+      updatePinLabel();
+      savePreferences();
     });
-  });
 
-  document.getElementById("ui-select")?.addEventListener("change", (event) => {
-    const val = event.target?.value;
-    if (val) switchUi(val, "manual");
-  });
+    const crtBtn = document.createElement("button");
+    crtBtn.type = "button";
+    crtBtn.className = "ctrl-btn";
+    crtBtn.textContent = `Scanlines: ${state.scanlines === "on" ? "On" : "Off"}`;
+    crtBtn.addEventListener("click", () => {
+      state.scanlines = state.scanlines === "on" ? "off" : "on";
+      crtBtn.textContent = `Scanlines: ${state.scanlines === "on" ? "On" : "Off"}`;
+      document.documentElement.setAttribute("data-scanlines", state.scanlines);
+      savePreferences();
+    });
 
-  document.getElementById("btn-shuffle-ui")?.addEventListener("click", () => {
-    const picked = pickRandomUi(UI_SKINS, { excludeId: state.activeUi });
-    switchUi(picked.id, "random");
-    appendTerminalLines([
-      { text: `Shuffled UI -> [${picked.number}/${UI_SKINS.length}] ${picked.name} (${picked.id})`, tone: "accent" }
-    ]);
-  });
+    const exportBtn = document.createElement("button");
+    exportBtn.type = "button";
+    exportBtn.className = "ctrl-btn ctrl-accent";
+    exportBtn.textContent = "Export Config JSON";
+    exportBtn.addEventListener("click", () => {
+      exportConfigFile();
+      status.textContent = "Exported configuration JSON.";
+      status.className = "status-banner";
+    });
 
-  document.getElementById("btn-theme")?.addEventListener("click", () => {
-    state.theme = state.theme === "dark" ? "light" : "dark";
-    applyAppearance();
-    savePreferences();
-  });
+    const importLabel = document.createElement("label");
+    importLabel.className = "ctrl-btn";
+    importLabel.textContent = "Import Config JSON";
 
-  document.getElementById("btn-scanlines")?.addEventListener("click", () => {
-    state.scanlines = state.scanlines === "on" ? "off" : "on";
-    applyAppearance();
-    savePreferences();
-  });
+    const fileInput = document.createElement("input");
+    fileInput.type = "file";
+    fileInput.accept = "application/json,.json";
+    fileInput.hidden = true;
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const validated = validateConfig(JSON.parse(String(reader.result || "")), validUiIds);
+          state.theme = validated.theme;
+          state.scanlines = validated.scanlines;
+          state.history = validated.history;
+          state.historyIndex = state.history.length;
+          state.pinnedUi = validated.pinnedUi;
+          if (validated.pinnedUi) {
+            state.activeUi = validated.pinnedUi;
+            state.uiSelectionReason = "pinned";
+          }
+          if (CATEGORIES.some((c) => c.id === validated.activeCategory)) {
+            state.activeCategory = validated.activeCategory;
+          }
+          updatePinLabel();
+          savePreferences();
+          renderApp();
+          status.textContent = "Preferences restored successfully.";
+          status.className = "status-banner";
+        } catch (err) {
+          status.textContent = `Import failed: ${err instanceof Error ? err.message : "Invalid JSON"}`;
+          status.className = "status-banner is-error";
+        }
+      };
+      reader.onerror = () => {
+        status.textContent = "Unable to read selected file.";
+        status.className = "status-banner is-error";
+      };
+      reader.readAsText(file);
+    });
 
-  document.getElementById("btn-version")?.addEventListener("click", openChangelogModal);
-  document.getElementById("btn-config")?.addEventListener("click", openConfigModal);
+    importLabel.appendChild(fileInput);
+    actions.append(pinBtn, crtBtn, exportBtn, importLabel);
+    body.append(desc, actions, status);
+  });
+}
+
+function bindGlobalEvents() {
   document.getElementById("modal-close")?.addEventListener("click", closeModal);
-
   document.getElementById("modal-backdrop")?.addEventListener("click", (event) => {
     if (event.target === event.currentTarget) closeModal();
   });
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeModal();
-    if (event.key === "/" && document.activeElement !== input) {
+    const activeTag = document.activeElement?.tagName;
+    const typing = activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT";
+    if (event.key === "/" && !typing) {
       const backdrop = document.getElementById("modal-backdrop");
       if (backdrop?.hidden) {
         event.preventDefault();
-        input?.focus();
+        document.getElementById("terminal-input")?.focus();
+      }
+    }
+    if (!typing && state.activeUi === "slides") {
+      if (event.key === "ArrowRight") {
+        state.slideIndex = Math.min(4, state.slideIndex + 1);
+        renderApp();
+      } else if (event.key === "ArrowLeft") {
+        state.slideIndex = Math.max(0, state.slideIndex - 1);
+        renderApp();
       }
     }
   });
@@ -675,14 +572,9 @@ function bindEvents() {
 function init() {
   loadPreferences();
   initializeUiSelection();
-  populateUiSelect();
-  applyAppearance();
-  hydrateDynamicMetadata();
-  renderFilters();
-  renderProjects();
-  renderSkills();
-  printWelcomeBanner();
-  bindEvents();
+  seedWelcomeBanner();
+  bindGlobalEvents();
+  renderApp();
 }
 
 init();

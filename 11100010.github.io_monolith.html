@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>11100010 — aLaunf | Personal Terminal &amp; Portfolio</title>
-  <meta name="description" content="Personal developer site and interactive terminal portfolio with 10 randomly served UI skins for aLaunf (11100010) on GitHub Pages.">
-  <meta property="og:title" content="11100010 — aLaunf | Personal Terminal">
-  <meta property="og:description" content="Systems, CLI tools, crypto market dashboards, and wearable mini apps — featuring 10 randomly served UIs.">
+  <title>11100010 — aLaunf | 10 Randomly Served Website Designs</title>
+  <meta name="description" content="Personal developer website featuring 10 structurally distinct randomly served designs for aLaunf (11100010) on GitHub Pages.">
+  <meta property="og:title" content="11100010 — aLaunf">
+  <meta property="og:description" content="10 distinct website architectures randomly served on visit.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://11100010.github.io/">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23070b09'/%3E%3Ctext x='12' y='42' font-family='monospace' font-size='28' font-weight='bold' fill='%2338f28c'%3E%3E_%3C/text%3E%3C/svg%3E">
@@ -16,580 +16,43 @@
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-serif: "Charter", "Georgia", "Times New Roman", serif;
 
-  --font-display: var(--font-mono);
-  --font-body: var(--font-sans);
-
   --bg: #070b09;
-  --bg-pattern: none;
-  --bg-elevated: #0d1411;
-  --bg-terminal: #060a08;
-  --bg-chip: #121d18;
-  --border: #1b2d24;
-  --border-strong: #2b4739;
-  --border-width: 1px;
-  --border-style: solid;
-
-  --text: #dff5e8;
-  --text-muted: #82a392;
+  --surface: #0e1612;
+  --surface-2: #14201a;
+  --border: #1e3328;
+  --text: #e1f7ea;
+  --muted: #84a895;
   --accent: #38f28c;
-  --accent-2: #ffb454;
-  --accent-dim: rgba(56, 242, 140, 0.14);
+  --accent-fg: #05160c;
   --amber: #ffb454;
   --danger: #ff6b6b;
-
-  --radius-card: 10px;
-  --radius-pill: 6px;
-  --shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-  --card-shadow: none;
-  --card-hover-transform: translateY(-2px);
-  --backdrop-blur: none;
-  --titlebar-bg: var(--bg-elevated);
-  --titlebar-fg: var(--text-muted);
-  --container-max: 1120px;
 }
 
-/* Light base fallback (overridden per UI below when needed) */
 [data-theme="light"] {
-  --bg: #f3f5f1;
-  --bg-elevated: #ffffff;
-  --bg-terminal: #fafbf8;
-  --bg-chip: #e8eee9;
-  --border: #cdd8d0;
-  --border-strong: #9ab3a3;
+  --bg: #f4f6f2;
+  --surface: #ffffff;
+  --surface-2: #e9efe9;
+  --border: #c8d5ca;
   --text: #132119;
-  --text-muted: #4b6356;
-  --accent: #0c7a43;
-  --accent-2: #9e5600;
-  --accent-dim: rgba(12, 122, 67, 0.11);
+  --muted: #4b6356;
+  --accent: #0d7a43;
+  --accent-fg: #ffffff;
   --amber: #9e5600;
   --danger: #c62828;
-  --shadow: 0 14px 36px rgba(19, 33, 25, 0.08);
-  --titlebar-bg: var(--bg-elevated);
-  --titlebar-fg: var(--text-muted);
 }
 
-/* ============================================================
-   UI 2: BENTO GRID STUDIO
-   ============================================================ */
-[data-ui="bento"] {
-  --font-display: var(--font-sans);
-  --bg: #0b0f19;
-  --bg-pattern: radial-gradient(circle at 12% 10%, rgba(96, 165, 250, 0.14), transparent 42%),
-                radial-gradient(circle at 88% 20%, rgba(167, 139, 250, 0.12), transparent 38%);
-  --bg-elevated: #121827;
-  --bg-terminal: #0f1523;
-  --bg-chip: #1b2438;
-  --border: #25314a;
-  --border-strong: #3a4c70;
-  --text: #eef4ff;
-  --text-muted: #9aa9c7;
-  --accent: #60a5fa;
-  --accent-2: #a78bfa;
-  --accent-dim: rgba(96, 165, 250, 0.15);
-  --amber: #c084fc;
-  --radius-card: 20px;
-  --radius-pill: 999px;
-  --shadow: 0 24px 60px rgba(3, 7, 18, 0.6);
-  --container-max: 1200px;
-}
-
-[data-ui="bento"][data-theme="light"] {
-  --bg: #edf2f7;
-  --bg-pattern: radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.12), transparent 40%),
-                radial-gradient(circle at 88% 18%, rgba(139, 92, 246, 0.10), transparent 36%);
-  --bg-elevated: #ffffff;
-  --bg-terminal: #f7fafc;
-  --bg-chip: #e6eef8;
-  --border: #d5dfec;
-  --border-strong: #a7bddb;
-  --text: #101828;
-  --text-muted: #475467;
-  --accent: #2563eb;
-  --accent-2: #7c3aed;
-  --accent-dim: rgba(37, 99, 235, 0.10);
-  --amber: #7c3aed;
-  --shadow: 0 18px 40px rgba(16, 24, 40, 0.08);
-}
-
-@media (min-width: 960px) {
-  [data-ui="bento"] main {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 1.4rem;
-    align-items: stretch;
-  }
-  [data-ui="bento"] .hero-header {
-    grid-column: span 5;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-card);
-    padding: 1.6rem;
-    justify-content: center;
-    box-shadow: var(--shadow);
-  }
-  [data-ui="bento"] .terminal-window {
-    grid-column: span 7;
-  }
-  [data-ui="bento"] #projects,
-  [data-ui="bento"] #skills {
-    grid-column: 1 / -1;
-  }
-}
-
-/* ============================================================
-   UI 3: SWISS EDITORIAL
-   ============================================================ */
-[data-ui="editorial"] {
-  --font-display: var(--font-serif);
-  --bg: #121212;
-  --bg-elevated: #181818;
-  --bg-terminal: #141414;
-  --bg-chip: #222222;
-  --border: #303030;
-  --border-strong: #f0ece2;
-  --text: #f3efe6;
-  --text-muted: #aba498;
-  --accent: #ff5c6c;
-  --accent-2: #f3efe6;
-  --accent-dim: rgba(255, 92, 108, 0.14);
-  --amber: #ff8e72;
-  --radius-card: 0px;
-  --radius-pill: 2px;
-  --shadow: none;
-  --card-hover-transform: none;
-  --container-max: 1080px;
-}
-
-[data-ui="editorial"][data-theme="light"] {
-  --bg: #faf7f0;
-  --bg-elevated: #ffffff;
-  --bg-terminal: #f5f0e4;
-  --bg-chip: #ede6d6;
-  --border: #d6cfc0;
-  --border-strong: #171717;
-  --text: #161616;
-  --text-muted: #5b554b;
-  --accent: #c81e32;
-  --accent-2: #161616;
-  --accent-dim: rgba(200, 30, 50, 0.09);
-  --amber: #9b3d12;
-}
-
-[data-ui="editorial"] .hero-header {
-  border-top: 3px solid var(--border-strong);
-  border-bottom: 1px solid var(--border);
-  padding: 1.4rem 0;
-}
-
-[data-ui="editorial"] .project-card {
-  border-top: 3px solid var(--border-strong);
-}
-
-[data-ui="editorial"] .hero-title,
-[data-ui="editorial"] .section-title,
-[data-ui="editorial"] .card-title {
-  font-family: var(--font-serif);
-  letter-spacing: -0.01em;
-}
-
-/* ============================================================
-   UI 4: NEON CYBERDECK
-   ============================================================ */
-[data-ui="cyberpunk"] {
-  --font-display: var(--font-mono);
-  --bg: #080414;
-  --bg-pattern: linear-gradient(rgba(0, 240, 255, 0.045) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 42, 133, 0.045) 1px, transparent 1px);
-  --bg-elevated: #110924;
-  --bg-terminal: #090418;
-  --bg-chip: #1c1038;
-  --border: #2f1b59;
-  --border-strong: #00f0ff;
-  --text: #e9f6ff;
-  --text-muted: #a192c9;
-  --accent: #00f0ff;
-  --accent-2: #ff2a85;
-  --accent-dim: rgba(0, 240, 255, 0.14);
-  --amber: #ff2a85;
-  --radius-card: 2px;
-  --radius-pill: 2px;
-  --shadow: 0 0 32px rgba(255, 42, 133, 0.18), 0 0 18px rgba(0, 240, 255, 0.12);
-}
-
-[data-ui="cyberpunk"][data-theme="light"] {
-  --bg: #f3ecff;
-  --bg-pattern: linear-gradient(rgba(109, 40, 217, 0.06) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(219, 39, 119, 0.05) 1px, transparent 1px);
-  --bg-elevated: #ffffff;
-  --bg-terminal: #faf7ff;
-  --bg-chip: #ece2ff;
-  --border: #cbb6f5;
-  --border-strong: #7c3aed;
-  --text: #1c1033;
-  --text-muted: #5e4b85;
-  --accent: #0284c7;
-  --accent-2: #db2777;
-  --accent-dim: rgba(2, 132, 199, 0.11);
-  --amber: #db2777;
-  --shadow: 0 14px 36px rgba(109, 40, 217, 0.12);
-}
-
-[data-ui="cyberpunk"] body {
-  background-size: 28px 28px;
-}
-
-[data-ui="cyberpunk"] .terminal-window,
-[data-ui="cyberpunk"] .project-card {
-  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
-}
-
-[data-ui="cyberpunk"] .hero-title {
-  text-transform: uppercase;
-  text-shadow: 0 0 18px rgba(0, 240, 255, 0.3);
-}
-
-/* ============================================================
-   UI 5: RETRO OS 95
-   ============================================================ */
-[data-ui="retro95"] {
-  --bg: #0f3842;
-  --bg-elevated: #272c36;
-  --bg-terminal: #0e1014;
-  --bg-chip: #333a47;
-  --border: #556073;
-  --border-strong: #9aa6ba;
-  --border-width: 2px;
-  --text: #f0f3f7;
-  --text-muted: #b5c0d1;
-  --accent: #52d1ff;
-  --accent-2: #ffd166;
-  --accent-dim: rgba(82, 209, 255, 0.16);
-  --amber: #ffd166;
-  --radius-card: 0px;
-  --radius-pill: 0px;
-  --shadow: 4px 4px 0 rgba(0, 0, 0, 0.55);
-  --card-shadow: 4px 4px 0 rgba(0, 0, 0, 0.45);
-  --card-hover-transform: none;
-  --titlebar-bg: linear-gradient(90deg, #000080, #1084d0);
-  --titlebar-fg: #ffffff;
-}
-
-[data-ui="retro95"][data-theme="light"] {
-  --bg: #008080;
-  --bg-elevated: #c0c0c0;
-  --bg-terminal: #000000;
-  --bg-chip: #d4d0c8;
-  --border: #808080;
-  --border-strong: #ffffff;
-  --text: #111111;
-  --text-muted: #2d2d2d;
-  --accent: #000080;
-  --accent-2: #800000;
-  --accent-dim: rgba(0, 0, 128, 0.12);
-  --amber: #800000;
-  --shadow: 3px 3px 0 #000000;
-  --card-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, 3px 3px 0 rgba(0, 0, 0, 0.45);
-  --titlebar-bg: linear-gradient(90deg, #000080, #1084d0);
-  --titlebar-fg: #ffffff;
-}
-
-[data-ui="retro95"][data-theme="light"] .terminal-body,
-[data-ui="retro95"][data-theme="light"] .terminal-input-row {
-  color: #39ff14;
-  background: #050505;
-}
-
-[data-ui="retro95"][data-theme="light"] .terminal-input,
-[data-ui="retro95"][data-theme="light"] .prompt-label {
-  color: #39ff14;
-}
-
-[data-ui="retro95"] .hero-header {
-  background: var(--bg-elevated);
-  border: 2px solid var(--border-strong);
-  padding: 1rem 1.25rem;
-  box-shadow: var(--card-shadow);
-}
-
-[data-ui="retro95"] .terminal-chrome,
-[data-ui="retro95"] .modal-head {
-  background: var(--titlebar-bg);
-  color: var(--titlebar-fg);
-}
-
-[data-ui="retro95"] .modal-head h2 {
-  color: #ffffff;
-}
-
-[data-ui="retro95"] .btn-pill,
-[data-ui="retro95"] .filter-btn,
-[data-ui="retro95"] .chip-cmd {
-  box-shadow: inset -1px -1px #404040, inset 1px 1px #ffffff;
-}
-
-/* ============================================================
-   UI 6: NEO-BRUTALIST ZINE
-   ============================================================ */
-[data-ui="brutalist"] {
-  --font-display: var(--font-sans);
-  --bg: #151515;
-  --bg-elevated: #1f1f1f;
-  --bg-terminal: #121212;
-  --bg-chip: #292929;
-  --border: #f5f5f5;
-  --border-strong: #ffe600;
-  --border-width: 3px;
-  --text: #fafafa;
-  --text-muted: #c7c7c7;
-  --accent: #ffe600;
-  --accent-2: #ff4d6d;
-  --accent-dim: rgba(255, 230, 0, 0.16);
-  --amber: #ff4d6d;
-  --radius-card: 0px;
-  --radius-pill: 0px;
-  --shadow: 7px 7px 0 #ffe600;
-  --card-shadow: 6px 6px 0 #ffe600;
-  --card-hover-transform: translate(-2px, -2px);
-}
-
-[data-ui="brutalist"][data-theme="light"] {
-  --bg: #fffdf3;
-  --bg-elevated: #ffffff;
-  --bg-terminal: #fff7cc;
-  --bg-chip: #ffe600;
-  --border: #111111;
-  --border-strong: #111111;
-  --text: #111111;
-  --text-muted: #333333;
-  --accent: #1d4ed8;
-  --accent-2: #e11d48;
-  --accent-dim: #ffe600;
-  --amber: #be123c;
-  --shadow: 7px 7px 0 #111111;
-  --card-shadow: 6px 6px 0 #111111;
-}
-
-[data-ui="brutalist"] .hero-title,
-[data-ui="brutalist"] .section-title {
-  text-transform: uppercase;
-  font-weight: 900;
-}
-
-[data-ui="brutalist"] .btn-pill,
-[data-ui="brutalist"] .filter-btn {
-  border-width: 2px;
-  font-weight: 700;
-  box-shadow: 3px 3px 0 var(--border-strong);
-}
-
-/* ============================================================
-   UI 7: ZEN MONOCHROME
-   ============================================================ */
-[data-ui="minimal"] {
-  --font-display: var(--font-sans);
-  --bg: #0c0c0e;
-  --bg-elevated: #131316;
-  --bg-terminal: #0f0f12;
-  --bg-chip: #1b1b20;
-  --border: #26262d;
-  --border-strong: #43434f;
-  --text: #f2f2f5;
-  --text-muted: #9393a3;
-  --accent: #ffffff;
-  --accent-2: #a1a1b5;
-  --accent-dim: rgba(255, 255, 255, 0.08);
-  --amber: #d4d4dd;
-  --radius-card: 12px;
-  --radius-pill: 8px;
-  --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-  --container-max: 900px;
-}
-
-[data-ui="minimal"][data-theme="light"] {
-  --bg: #ffffff;
-  --bg-elevated: #fafafa;
-  --bg-terminal: #f7f7f8;
-  --bg-chip: #f0f0f3;
-  --border: #e5e5ea;
-  --border-strong: #b8b8c4;
-  --text: #111114;
-  --text-muted: #666675;
-  --accent: #111114;
-  --accent-2: #52525e;
-  --accent-dim: rgba(17, 17, 20, 0.06);
-  --amber: #45454f;
-  --shadow: 0 10px 28px rgba(0, 0, 0, 0.05);
-}
-
-[data-ui="minimal"] .projects-grid {
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-}
-
-/* ============================================================
-   UI 8: AMBER MAINFRAME (CRT 1982)
-   ============================================================ */
-[data-ui="amber"] {
-  --bg: #0d0802;
-  --bg-pattern: radial-gradient(ellipse at center, rgba(255, 176, 0, 0.07), transparent 68%);
-  --bg-elevated: #140d03;
-  --bg-terminal: #0a0601;
-  --bg-chip: #1f1405;
-  --border: #4a3008;
-  --border-strong: #ffb000;
-  --border-style: double;
-  --border-width: 3px;
-  --text: #ffd27a;
-  --text-muted: #b88228;
-  --accent: #ffb000;
-  --accent-2: #ff6e00;
-  --accent-dim: rgba(255, 176, 0, 0.14);
-  --amber: #ff7b00;
-  --radius-card: 4px;
-  --radius-pill: 3px;
-  --shadow: 0 0 40px rgba(255, 176, 0, 0.14);
-}
-
-[data-ui="amber"][data-theme="light"] {
-  --bg: #fdf5e4;
-  --bg-pattern: none;
-  --bg-elevated: #fffaf0;
-  --bg-terminal: #fbf0d8;
-  --bg-chip: #f3e2be;
-  --border: #c9a15a;
-  --border-strong: #8a5000;
-  --text: #2e1b04;
-  --text-muted: #724914;
-  --accent: #9a5400;
-  --accent-2: #b83b00;
-  --accent-dim: rgba(154, 84, 0, 0.11);
-  --amber: #b83b00;
-  --shadow: 0 10px 26px rgba(90, 52, 4, 0.09);
-}
-
-[data-ui="amber"] .hero-title,
-[data-ui="amber"] .prompt-label {
-  text-shadow: 0 0 12px rgba(255, 176, 0, 0.35);
-}
-
-/* ============================================================
-   UI 9: AURORA GLASSMORPHISM
-   ============================================================ */
-[data-ui="glass"] {
-  --font-display: var(--font-sans);
-  --bg: #070d16;
-  --bg-pattern: radial-gradient(at 15% 15%, rgba(16, 185, 129, 0.22) 0px, transparent 48%),
-                radial-gradient(at 85% 10%, rgba(56, 189, 248, 0.22) 0px, transparent 44%),
-                radial-gradient(at 50% 85%, rgba(168, 85, 247, 0.18) 0px, transparent 50%);
-  --bg-elevated: rgba(16, 26, 43, 0.62);
-  --bg-terminal: rgba(9, 15, 27, 0.72);
-  --bg-chip: rgba(255, 255, 255, 0.08);
-  --border: rgba(255, 255, 255, 0.16);
-  --border-strong: rgba(110, 231, 183, 0.55);
-  --text: #f0f9ff;
-  --text-muted: #a5c0d8;
-  --accent: #34d399;
-  --accent-2: #38bdf8;
-  --accent-dim: rgba(52, 211, 153, 0.16);
-  --amber: #38bdf8;
-  --radius-card: 18px;
-  --radius-pill: 999px;
-  --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-  --backdrop-blur: blur(18px);
-}
-
-[data-ui="glass"][data-theme="light"] {
-  --bg: #eaf4f8;
-  --bg-pattern: radial-gradient(at 15% 15%, rgba(16, 185, 129, 0.20) 0px, transparent 48%),
-                radial-gradient(at 85% 12%, rgba(56, 189, 248, 0.24) 0px, transparent 44%),
-                radial-gradient(at 50% 85%, rgba(168, 85, 247, 0.15) 0px, transparent 50%);
-  --bg-elevated: rgba(255, 255, 255, 0.72);
-  --bg-terminal: rgba(255, 255, 255, 0.80);
-  --bg-chip: rgba(15, 23, 42, 0.06);
-  --border: rgba(15, 23, 42, 0.14);
-  --border-strong: rgba(5, 150, 105, 0.45);
-  --text: #0f172a;
-  --text-muted: #475569;
-  --accent: #059669;
-  --accent-2: #0284c7;
-  --accent-dim: rgba(5, 150, 105, 0.12);
-  --amber: #0284c7;
-  --shadow: 0 18px 40px rgba(15, 23, 42, 0.10);
-}
-
-/* ============================================================
-   UI 10: CAD BLUEPRINT
-   ============================================================ */
-[data-ui="blueprint"] {
-  --bg: #082044;
-  --bg-pattern:
-    linear-gradient(rgba(108, 229, 255, 0.13) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(108, 229, 255, 0.13) 1px, transparent 1px),
-    linear-gradient(rgba(108, 229, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(108, 229, 255, 0.05) 1px, transparent 1px);
-  --bg-elevated: rgba(10, 38, 80, 0.88);
-  --bg-terminal: rgba(6, 26, 58, 0.94);
-  --bg-chip: rgba(108, 229, 255, 0.12);
-  --border: rgba(108, 229, 255, 0.42);
-  --border-strong: #8be9fd;
-  --border-style: dashed;
-  --text: #e6f8ff;
-  --text-muted: #93cce8;
-  --accent: #6ce5ff;
-  --accent-2: #fff07c;
-  --accent-dim: rgba(108, 229, 255, 0.16);
-  --amber: #fff07c;
-  --radius-card: 0px;
-  --radius-pill: 0px;
-  --shadow: none;
-}
-
-[data-ui="blueprint"][data-theme="light"] {
-  --bg: #eef7ff;
-  --bg-pattern:
-    linear-gradient(rgba(11, 79, 140, 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(11, 79, 140, 0.12) 1px, transparent 1px),
-    linear-gradient(rgba(11, 79, 140, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(11, 79, 140, 0.05) 1px, transparent 1px);
-  --bg-elevated: rgba(255, 255, 255, 0.90);
-  --bg-terminal: rgba(246, 251, 255, 0.94);
-  --bg-chip: rgba(11, 79, 140, 0.08);
-  --border: rgba(11, 79, 140, 0.35);
-  --border-strong: #0b4f8c;
-  --text: #0a2540;
-  --text-muted: #365c80;
-  --accent: #0b4f8c;
-  --accent-2: #b45309;
-  --accent-dim: rgba(11, 79, 140, 0.10);
-  --amber: #b45309;
-}
-
-[data-ui="blueprint"] body {
-  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
-}
-
-/* ============================================================
-   BASE LAYOUT & COMPONENTS
-   ============================================================ */
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
+* { box-sizing: border-box; }
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: var(--bg);
-  background-image: var(--bg-pattern);
-  background-attachment: fixed;
+  background: var(--bg);
   color: var(--text);
-  font-family: var(--font-mono);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  font-family: var(--font-sans);
+  line-height: 1.55;
 }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, select, input { font-family: inherit; }
 
 [data-scanlines="on"] body::after {
   content: "";
@@ -601,484 +64,740 @@ body {
     to bottom,
     rgba(255, 255, 255, 0) 0px,
     rgba(255, 255, 255, 0) 2px,
-    rgba(0, 0, 0, 0.08) 3px,
-    rgba(0, 0, 0, 0.08) 4px
+    rgba(0, 0, 0, 0.06) 3px,
+    rgba(0, 0, 0, 0.06) 4px
   );
 }
 
-[data-theme="light"][data-scanlines="on"] body::after {
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0) 0px,
-    rgba(0, 0, 0, 0) 2px,
-    rgba(19, 33, 25, 0.025) 3px,
-    rgba(19, 33, 25, 0.025) 4px
-  );
+/* Shared Controls & Terminal Primitives */
+.controls-cluster {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
 }
-
-a {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-a:hover {
-  text-decoration: underline;
-}
-
-button,
-select {
+.ctrl-btn, .ui-select, .filter-btn, .chip-cmd {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.78rem;
   font-family: var(--font-mono);
   cursor: pointer;
 }
-
-.container {
-  width: 100%;
-  max-width: var(--container-max);
-  margin: 0 auto;
-  padding: 0 1.25rem;
+.ctrl-btn:hover, .ui-select:hover, .filter-btn:hover, .chip-cmd:hover,
+.filter-btn.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
 }
-
-/* Top Status Bar */
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: var(--border-width) var(--border-style) var(--border);
-}
-
-.topbar-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  min-height: 58px;
-  flex-wrap: wrap;
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
+.ctrl-accent {
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-color: var(--accent);
   font-weight: 700;
-  font-size: 0.92rem;
 }
-
-.status-dot {
+.ctrl-accent:hover { color: var(--accent-fg); opacity: 0.9; }
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  padding: 0;
+  cursor: pointer;
+}
+.link-btn:hover { text-decoration: underline; }
+.tag-wrap, .filter-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.tag-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.14rem 0.45rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.muted-meta { color: var(--muted); font-family: var(--font-mono); font-size: 0.78rem; }
+.pulse-dot {
   width: 9px;
   height: 9px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 10px var(--accent);
-}
-
-.ui-badge-pill {
-  font-size: 0.72rem;
-  padding: 0.14rem 0.48rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border);
-  background: var(--accent-dim);
-  color: var(--accent);
-}
-
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  flex-wrap: wrap;
-}
-
-.btn-pill,
-.ui-select {
-  background: var(--bg-chip);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  padding: 0.32rem 0.65rem;
-  font-size: 0.78rem;
-  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
-}
-
-.btn-pill:hover,
-.btn-pill[aria-pressed="true"],
-.ui-select:hover,
-.ui-select:focus {
-  border-color: var(--accent);
-  color: var(--accent);
-  outline: none;
-}
-
-.btn-version {
-  color: var(--accent);
-  background: var(--accent-dim);
-  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
-}
-
-.ui-switcher-group {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-/* Main Layout */
-main {
-  padding: 2rem 0 4rem;
-  display: flex;
-  flex-direction: column;
-  gap: 2.75rem;
-}
-
-.hero-header {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  border-radius: var(--radius-card);
-}
-
-.hero-kicker {
-  color: var(--accent);
-  font-size: 0.84rem;
-  letter-spacing: 0.04em;
-}
-
-.hero-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.8rem, 3.6vw, 2.65rem);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
-
-.hero-sub {
-  margin: 0;
-  max-width: 72ch;
-  color: var(--text-muted);
-  font-family: var(--font-body);
-  font-size: 1rem;
-}
-
-.hero-ui-note {
-  margin: 0.25rem 0 0;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-}
-
-/* Terminal Window */
-.terminal-window {
-  background: var(--bg-terminal);
-  border: var(--border-width) var(--border-style) var(--border-strong);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow);
-  backdrop-filter: var(--backdrop-blur);
-  -webkit-backdrop-filter: var(--backdrop-blur);
-  overflow: hidden;
-}
-
-.terminal-chrome {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.65rem 1rem;
-  background: var(--titlebar-bg);
-  color: var(--titlebar-fg);
-  border-bottom: 1px var(--border-style) var(--border);
-  font-size: 0.8rem;
-}
-
-.chrome-dots {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
+  box-shadow: 0 0 8px var(--accent);
   display: inline-block;
 }
-.dot-red { background: #ff5f56; }
-.dot-yellow { background: #ffbd2e; }
-.dot-green { background: #27c93f; }
 
+.terminal-shell {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  font-family: var(--font-mono);
+}
+.terminal-chrome {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.76rem;
+  color: var(--muted);
+}
 .quick-bar {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.6rem 1rem;
-  border-bottom: 1px var(--border-style) var(--border);
-  background: color-mix(in srgb, var(--bg-elevated) 60%, var(--bg-terminal));
+  gap: 0.35rem;
   flex-wrap: wrap;
+  padding: 0.45rem 0.85rem;
+  border-bottom: 1px solid var(--border);
 }
-
-.quick-label {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  margin-right: 0.25rem;
-}
-
-.chip-cmd {
-  background: var(--bg-chip);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  padding: 0.2rem 0.55rem;
-  font-size: 0.76rem;
-}
-
-.chip-cmd:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
+.quick-label { font-size: 0.72rem; color: var(--muted); }
 .terminal-body {
-  padding: 1rem 1.15rem;
-  min-height: 270px;
-  max-height: 410px;
+  padding: 0.85rem;
+  min-height: 220px;
+  max-height: 360px;
   overflow-y: auto;
-  font-size: 0.87rem;
+  font-size: 0.84rem;
   cursor: text;
 }
-
-.term-line {
-  white-space: pre-wrap;
-  word-break: break-word;
-  margin: 0.12rem 0;
-}
-
+.terminal-body.is-compact { min-height: 130px; max-height: 200px; }
+.term-line { white-space: pre-wrap; word-break: break-word; margin: 0.1rem 0; }
 .term-line.tone-accent { color: var(--accent); }
-.term-line.tone-muted { color: var(--text-muted); }
+.term-line.tone-muted { color: var(--muted); }
 .term-line.tone-amber { color: var(--amber); }
 .term-line.tone-error { color: var(--danger); }
-.term-line.tone-cmd {
-  color: var(--text);
-  margin-top: 0.55rem;
-  font-weight: 600;
-}
-
+.term-line.tone-cmd { font-weight: 700; margin-top: 0.4rem; }
 .terminal-input-row {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.15rem;
-  border-top: 1px var(--border-style) var(--border);
-  background: color-mix(in srgb, var(--bg-elevated) 40%, var(--bg-terminal));
+  gap: 0.45rem;
+  padding: 0.55rem 0.85rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface-2);
 }
-
-.prompt-label {
-  color: var(--accent);
-  font-size: 0.87rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
+.prompt-label { color: var(--accent); font-size: 0.82rem; font-weight: 700; white-space: nowrap; }
 .terminal-input {
   flex: 1;
   min-width: 0;
-  background: transparent;
   border: none;
   outline: none;
+  background: transparent;
   color: var(--text);
   font-family: var(--font-mono);
-  font-size: 0.88rem;
+  font-size: 0.84rem;
 }
 
-.terminal-input::placeholder {
-  color: var(--text-muted);
-  opacity: 0.72;
-}
-
-/* Section Headers */
-.section-head {
+/* ============================================================
+   1. TERMINAL — Zsh Workstation
+   ============================================================ */
+.design-terminal { font-family: var(--font-mono); }
+.d-term-bar {
   display: flex;
-  align-items: flex-end;
   justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 1.15rem;
-}
-
-.section-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  display: flex;
   align-items: center;
-  gap: 0.5rem;
-}
-
-.section-prefix {
-  color: var(--accent);
-}
-
-.filter-tabs {
-  display: flex;
-  gap: 0.45rem;
-  flex-wrap: wrap;
-}
-
-.filter-btn {
-  background: var(--bg-elevated);
-  color: var(--text-muted);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  padding: 0.35rem 0.75rem;
-  font-size: 0.8rem;
-}
-
-.filter-btn.active,
-.filter-btn:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: var(--accent-dim);
-}
-
-/* Project Cards Grid */
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-  gap: 1.05rem;
-}
-
-.project-card {
-  background: var(--bg-elevated);
-  border: var(--border-width) var(--border-style) var(--border);
-  border-radius: var(--radius-card);
-  box-shadow: var(--card-shadow);
-  backdrop-filter: var(--backdrop-blur);
-  -webkit-backdrop-filter: var(--backdrop-blur);
-  padding: 1.1rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0.9rem;
-  transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
-}
-
-.project-card:hover {
-  border-color: var(--accent);
-  transform: var(--card-hover-transform);
-}
-
-.card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.card-source {
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 0.15rem 0.45rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border);
-  color: var(--amber);
-}
-
-.card-source.is-github {
-  color: var(--accent);
-}
-
-.card-lang {
-  font-size: 0.76rem;
-  color: var(--text-muted);
-}
-
-.card-title {
-  margin: 0.45rem 0 0.35rem;
-  font-family: var(--font-display);
-  font-size: 1.06rem;
-}
-
-.card-summary {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
-
-.tag-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-
-.tag {
-  font-size: 0.72rem;
-  padding: 0.15rem 0.45rem;
-  border-radius: var(--radius-pill);
-  background: var(--bg-chip);
-  color: var(--text-muted);
-  border: 1px solid var(--border);
-}
-
-.card-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding-top: 0.5rem;
-  border-top: 1px var(--border-style) var(--border);
-}
-
-.card-link {
-  font-size: 0.8rem;
-}
-
-/* Skills Grid */
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1rem;
-}
-
-.skill-box {
-  background: var(--bg-elevated);
-  border: var(--border-width) var(--border-style) var(--border);
-  border-radius: var(--radius-card);
-  box-shadow: var(--card-shadow);
-  backdrop-filter: var(--backdrop-blur);
-  -webkit-backdrop-filter: var(--backdrop-blur);
-  padding: 1rem;
-}
-
-.skill-box h3 {
-  margin: 0 0 0.65rem;
-  font-size: 0.92rem;
-  color: var(--accent);
-}
-
-.skill-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-/* Footer */
-.site-footer {
-  border-top: var(--border-width) var(--border-style) var(--border);
-  padding: 1.75rem 0;
-  color: var(--text-muted);
-  font-size: 0.8rem;
-  background: color-mix(in srgb, var(--bg-elevated) 55%, transparent);
-}
-
-.footer-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.d-term-brand { display: flex; align-items: center; gap: 0.55rem; }
+.d-term-main { max-width: 1120px; margin: 0 auto; padding: 1.25rem; display: flex; flex-direction: column; gap: 1.25rem; }
+.d-term-ascii {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--accent);
+  overflow-x: auto;
+  font-size: 0.78rem;
+}
+.d-term-drawer {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+}
+.d-term-drawer-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.85rem; }
+.d-term-drawer-head h2 { margin: 0; font-size: 0.95rem; color: var(--accent); }
+.d-term-table { display: flex; flex-direction: column; gap: 0.45rem; }
+.d-term-row {
+  display: grid;
+  grid-template-columns: 88px 210px 150px 1fr 70px;
+  gap: 0.65rem;
+  align-items: center;
+  padding: 0.4rem 0.25rem;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.8rem;
+}
+.d-term-perm { color: var(--muted); }
+.d-term-slug { text-align: left; background: none; border: none; color: var(--accent); font-family: var(--font-mono); font-weight: 700; padding: 0; cursor: pointer; }
+.d-term-slug:hover { text-decoration: underline; }
+.d-term-lang { color: var(--amber); }
+.d-term-desc { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 820px) {
+  .d-term-row { grid-template-columns: 1fr; gap: 0.2rem; }
+  .d-term-desc { white-space: normal; }
 }
 
-/* Modals */
+/* ============================================================
+   2. NEWSPAPER — Print Broadsheet
+   ============================================================ */
+[data-ui="newspaper"] {
+  --bg: #151412;
+  --surface: #1d1b18;
+  --surface-2: #272420;
+  --border: #3c3730;
+  --text: #f3ede0;
+  --muted: #b0a798;
+  --accent: #e85d4a;
+  --accent-fg: #ffffff;
+}
+[data-ui="newspaper"][data-theme="light"] {
+  --bg: #f4efe4;
+  --surface: #fbf8f1;
+  --surface-2: #ece5d5;
+  --border: #26221d;
+  --text: #191612;
+  --muted: #524b42;
+  --accent: #9e1c1c;
+  --accent-fg: #ffffff;
+}
+.design-newspaper { max-width: 1220px; margin: 0 auto; padding: 1.25rem; font-family: var(--font-serif); }
+.d-news-masthead { border-bottom: 4px double var(--border); padding-bottom: 0.85rem; margin-bottom: 1.25rem; }
+.d-news-utility { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.74rem; padding-bottom: 0.65rem; border-bottom: 1px solid var(--border); }
+.d-news-title { margin: 0.7rem 0 0.4rem; text-align: center; font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: 0.04em; line-height: 1; }
+.d-news-dateline { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.76rem; border-top: 1px solid var(--border); padding-top: 0.45rem; }
+.d-news-grid { display: grid; grid-template-columns: 1fr 330px; gap: 1.5rem; align-items: start; }
+.d-news-lead { padding-bottom: 1.25rem; border-bottom: 2px solid var(--border); margin-bottom: 1.25rem; }
+.d-news-kicker { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); font-weight: 700; }
+.d-news-lead h2 { margin: 0.3rem 0; font-size: 2rem; line-height: 1.15; }
+.d-news-byline { font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted); }
+.d-news-dropcap::first-letter { float: left; font-size: 3.1rem; line-height: 0.85; padding-right: 0.4rem; font-weight: 700; color: var(--accent); }
+.d-news-actions { display: flex; gap: 0.85rem; align-items: center; margin-top: 0.75rem; }
+.d-news-section-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; margin-bottom: 1rem; }
+.d-news-section-bar h3 { margin: 0; font-size: 0.95rem; letter-spacing: 0.06em; }
+.d-news-articles { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+.d-news-card { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 0 0.85rem 0.85rem 0; }
+.d-news-num { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); }
+.d-news-card h4 { margin: 0.25rem 0; font-size: 1.05rem; }
+.d-news-card p { margin: 0.35rem 0 0.6rem; font-size: 0.88rem; color: var(--muted); }
+.d-news-card-foot { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.78rem; }
+.d-news-sidebar { border-left: 1px solid var(--border); padding-left: 1.25rem; display: flex; flex-direction: column; gap: 1.15rem; }
+.d-news-brief-box { border: 1px solid var(--border); padding: 0.85rem; background: var(--surface); }
+.d-news-brief-box h3, .d-news-wire h3 { margin: 0 0 0.5rem; font-size: 0.84rem; font-family: var(--font-mono); border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+.d-news-skill-line { font-size: 0.82rem; margin: 0.3rem 0; }
+@media (max-width: 900px) {
+  .d-news-grid { grid-template-columns: 1fr; }
+  .d-news-sidebar { border-left: none; padding-left: 0; }
+}
+
+/* ============================================================
+   3. OS_DESKTOP — Windowed Desktop OS 95
+   ============================================================ */
+[data-ui="os_desktop"] {
+  --bg: #0f3842;
+  --surface: #252b36;
+  --surface-2: #323947;
+  --border: #78849b;
+  --text: #f3f6fb;
+  --muted: #b8c2d4;
+  --accent: #52d1ff;
+  --accent-fg: #051a24;
+}
+[data-ui="os_desktop"][data-theme="light"] {
+  --bg: #008080;
+  --surface: #c0c0c0;
+  --surface-2: #d4d0c8;
+  --border: #404040;
+  --text: #111111;
+  --muted: #2d2d2d;
+  --accent: #000080;
+  --accent-fg: #ffffff;
+}
+.design-os { min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; }
+.d-os-workspace { flex: 1; display: grid; grid-template-columns: 120px 1fr; gap: 1rem; padding: 1rem; position: relative; }
+.d-os-icons { display: flex; flex-direction: column; gap: 0.85rem; }
+.d-os-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  background: transparent;
+  border: 1px dotted transparent;
+  color: #ffffff;
+  padding: 0.45rem;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+.d-os-icon.is-selected { background: rgba(0, 0, 128, 0.45); border-color: #ffffff; }
+.d-os-glyph { font-size: 1.65rem; }
+.d-os-window {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+}
+.d-os-window.is-hidden-win { display: none; }
+.d-os-titlebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.35rem 0.65rem;
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.d-os-menubar { padding: 0.45rem 0.65rem; border-bottom: 1px solid var(--border); background: var(--surface-2); }
+.d-os-winbody { padding: 1rem; }
+.d-os-filegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0.85rem; }
+.d-os-filecard { background: var(--surface-2); border: 1px solid var(--border); padding: 0.8rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.d-os-filehead { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; }
+.d-os-filecard p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.d-os-fileactions { display: flex; gap: 0.65rem; align-items: center; }
+.d-os-fieldset { border: 1px solid var(--border); padding: 0.75rem; margin-bottom: 0.75rem; }
+.d-os-startmenu {
+  position: fixed;
+  left: 0.5rem;
+  bottom: 48px;
+  z-index: 250;
+  display: flex;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  box-shadow: 4px 4px 0 #000;
+}
+.d-os-start-rail {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  background: #000080;
+  color: #fff;
+  padding: 0.65rem 0.35rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+.d-os-start-items { display: flex; flex-direction: column; padding: 0.35rem; min-width: 220px; }
+.d-os-start-item { text-align: left; background: none; border: none; color: var(--text); padding: 0.45rem 0.6rem; cursor: pointer; font-size: 0.84rem; }
+.d-os-start-item:hover { background: #000080; color: #ffffff; }
+.d-os-taskbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  background: var(--surface);
+  border-top: 2px solid #ffffff;
+}
+.d-os-task-left { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+.d-os-startbtn, .d-os-taskbtn {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 2px outset #ffffff;
+  padding: 0.25rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.d-os-taskbtn.is-active, .d-os-startbtn.is-pressed { border-style: inset; font-weight: 700; }
+@media (max-width: 720px) {
+  .d-os-workspace { grid-template-columns: 1fr; }
+  .d-os-icons { flex-direction: row; flex-wrap: wrap; }
+}
+
+/* ============================================================
+   4. BENTO — Sticky Sidebar + 12-Col Bento Mosaic
+   ============================================================ */
+[data-ui="bento"] {
+  --bg: #0b0f19;
+  --surface: #121828;
+  --surface-2: #1b2439;
+  --border: #283552;
+  --text: #eef4ff;
+  --muted: #98a8c7;
+  --accent: #60a5fa;
+  --accent-fg: #071327;
+}
+[data-ui="bento"][data-theme="light"] {
+  --bg: #edf2f7;
+  --surface: #ffffff;
+  --surface-2: #e7eef6;
+  --border: #cfdbe8;
+  --text: #101828;
+  --muted: #475467;
+  --accent: #2563eb;
+  --accent-fg: #ffffff;
+}
+.design-bento { max-width: 1360px; margin: 0 auto; padding: 1.25rem; display: grid; grid-template-columns: 290px 1fr; gap: 1.25rem; align-items: start; }
+.d-bento-sidebar {
+  position: sticky;
+  top: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.d-bento-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+}
+.d-bento-name { margin: 0; font-size: 1.35rem; }
+.d-bento-handle, .d-bento-bio { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.d-bento-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.d-bento-stat { background: var(--surface-2); border-radius: 12px; padding: 0.55rem; text-align: center; }
+.d-bento-stat strong { display: block; font-size: 0.95rem; color: var(--accent); }
+.d-bento-stat span { font-size: 0.7rem; color: var(--muted); }
+.d-bento-nav { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.85rem; }
+.d-bento-main { display: flex; flex-direction: column; gap: 1.5rem; min-width: 0; }
+.d-bento-mosaic { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem; }
+.bento-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 1.2rem; }
+.bento-span-5 { grid-column: span 5; }
+.bento-span-7 { grid-column: span 7; }
+.d-bento-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
+.d-bento-card { display: flex; flex-direction: column; justify-content: space-between; gap: 0.65rem; }
+.d-bento-card.is-wide { grid-column: span 2; }
+.d-bento-card h3 { margin: 0.25rem 0; font-size: 1.05rem; }
+.d-bento-card p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+.d-bento-stack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.card-top, .card-bottom, .section-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+@media (max-width: 980px) {
+  .design-bento { grid-template-columns: 1fr; }
+  .d-bento-sidebar { position: static; }
+  .bento-span-5, .bento-span-7, .d-bento-card.is-wide { grid-column: 1 / -1; }
+}
+
+/* ============================================================
+   5. IDE — 3-Pane Code Workbench
+   ============================================================ */
+[data-ui="ide"] {
+  --bg: #1e1e1e;
+  --surface: #252526;
+  --surface-2: #2d2d30;
+  --border: #3c3c3c;
+  --text: #d4d4d4;
+  --muted: #8e9299;
+  --accent: #4ec9b0;
+  --accent-fg: #0b241e;
+}
+[data-ui="ide"][data-theme="light"] {
+  --bg: #f3f3f3;
+  --surface: #ffffff;
+  --surface-2: #ececec;
+  --border: #d0d0d0;
+  --text: #1f1f1f;
+  --muted: #616161;
+  --accent: #005fb8;
+  --accent-fg: #ffffff;
+}
+.design-ide { min-height: 100vh; display: flex; flex-direction: column; font-family: var(--font-mono); }
+.d-ide-titlebar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; padding: 0.45rem 0.9rem; background: var(--surface-2); border-bottom: 1px solid var(--border); font-size: 0.8rem; }
+.d-ide-brand { display: flex; align-items: center; gap: 0.55rem; }
+.d-ide-logo { color: var(--accent); font-weight: 800; }
+.d-ide-workbench { flex: 1; display: grid; grid-template-columns: 250px 1fr; min-height: 0; }
+.d-ide-explorer { background: var(--surface); border-right: 1px solid var(--border); padding: 0.65rem 0; overflow-y: auto; }
+.d-ide-pane-title { padding: 0 0.85rem 0.5rem; font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+.d-ide-folder { padding: 0.35rem 0.85rem; font-size: 0.78rem; color: var(--muted); }
+.d-ide-tree-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  color: var(--text);
+  padding: 0.32rem 0.85rem;
+  font-size: 0.79rem;
+  cursor: pointer;
+}
+.d-ide-tree-item.is-nested { padding-left: 1.55rem; }
+.d-ide-tree-item:hover, .d-ide-tree-item.is-active { background: var(--surface-2); color: var(--accent); }
+.d-ide-maincol { display: flex; flex-direction: column; min-width: 0; }
+.d-ide-editor { flex: 1; display: flex; flex-direction: column; }
+.d-ide-tabs { display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.75rem; background: var(--surface-2); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.d-ide-tab { padding: 0.25rem 0.65rem; background: var(--bg); border: 1px solid var(--border); font-size: 0.78rem; color: var(--accent); }
+.d-ide-buffer { flex: 1; padding: 0.85rem 0; background: var(--bg); overflow-x: auto; }
+.d-ide-line { display: flex; gap: 1rem; padding: 0 1rem; font-size: 0.82rem; }
+.d-ide-ln { min-width: 28px; text-align: right; color: var(--muted); user-select: none; }
+.d-ide-code { white-space: pre; }
+.d-ide-bottom { border-top: 1px solid var(--border); }
+.d-ide-statusbar { display: flex; justify-content: space-between; padding: 0.28rem 0.9rem; background: var(--accent); color: var(--accent-fg); font-size: 0.74rem; font-weight: 700; }
+@media (max-width: 820px) { .d-ide-workbench { grid-template-columns: 1fr; } }
+
+/* ============================================================
+   6. SLIDES — Full-Viewport Presentation Deck
+   ============================================================ */
+[data-ui="slides"] {
+  --bg: #0f111a;
+  --surface: #181c2a;
+  --surface-2: #23293d;
+  --border: #333c59;
+  --text: #f5f7ff;
+  --muted: #a6b0cf;
+  --accent: #ff7a59;
+  --accent-fg: #ffffff;
+}
+[data-ui="slides"][data-theme="light"] {
+  --bg: #f8f9fc;
+  --surface: #ffffff;
+  --surface-2: #eef1f7;
+  --border: #d0d7e5;
+  --text: #111827;
+  --muted: #4b5563;
+  --accent: #e14b2b;
+  --accent-fg: #ffffff;
+}
+.design-slides { min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; }
+.d-slides-bar, .d-slides-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.85rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.d-slides-footer { border-bottom: none; border-top: 1px solid var(--border); }
+.d-slides-kicker { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); font-weight: 700; }
+.d-slides-stage { flex: 1; max-width: 1120px; width: 100%; margin: 0 auto; padding: 2rem 1.25rem; display: flex; flex-direction: column; justify-content: center; gap: 1.25rem; }
+.d-slide-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: clamp(1.4rem, 4vw, 2.75rem); }
+.d-slide-hero { margin: 0.5rem 0; font-size: clamp(2.1rem, 5vw, 3.8rem); line-height: 1.08; }
+.d-slide-sub { font-size: 1.25rem; color: var(--accent); margin: 0.25rem 0 0.85rem; }
+.d-slide-body { max-width: 65ch; color: var(--muted); }
+.d-slide-cta { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.25rem; }
+.d-slide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.d-slide-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.d-slide-dots { display: flex; gap: 0.35rem; }
+.d-slide-dot { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 0.25rem 0.55rem; font-family: var(--font-mono); font-size: 0.75rem; cursor: pointer; }
+.d-slide-dot.is-active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+
+/* ============================================================
+   7. KANBAN — 4-Column Project Board
+   ============================================================ */
+[data-ui="kanban"] {
+  --bg: #12151c;
+  --surface: #1a1f29;
+  --surface-2: #242b38;
+  --border: #313a4a;
+  --text: #eef2f7;
+  --muted: #98a4b8;
+  --accent: #38bdf8;
+  --accent-fg: #082032;
+}
+[data-ui="kanban"][data-theme="light"] {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-2: #e2e8f0;
+  --border: #cbd5e1;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0284c7;
+  --accent-fg: #ffffff;
+}
+.design-kanban { min-height: 100vh; display: flex; flex-direction: column; }
+.d-kanban-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; padding: 0.85rem 1.25rem; background: var(--surface); border-bottom: 1px solid var(--border); }
+.d-kanban-title, .d-kanban-tools { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.d-kanban-search { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 0.32rem 0.65rem; font-size: 0.82rem; }
+.d-kanban-board { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(230px, 1fr)); gap: 1rem; padding: 1.15rem; overflow-x: auto; align-items: start; }
+.d-kanban-col { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.d-kanban-colhead { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 0.88rem; }
+.d-kanban-list { display: flex; flex-direction: column; gap: 0.65rem; }
+.d-kanban-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.d-kanban-card h3 { margin: 0; font-size: 0.95rem; }
+.d-kanban-card p { margin: 0; font-size: 0.82rem; color: var(--muted); }
+.d-kanban-drawer { padding: 0 1.15rem 1.15rem; }
+.d-kanban-drawer.is-collapsed { display: none; }
+
+/* ============================================================
+   8. CYBERHUD — 3-Column Sci-Fi Cockpit
+   ============================================================ */
+[data-ui="cyberhud"] {
+  --bg: #070412;
+  --surface: #100926;
+  --surface-2: #1a103d;
+  --border: #2f2066;
+  --text: #eaf7ff;
+  --muted: #9b8ec7;
+  --accent: #00f0ff;
+  --accent-fg: #031f24;
+  --amber: #ff2a85;
+}
+[data-ui="cyberhud"][data-theme="light"] {
+  --bg: #f1ecff;
+  --surface: #ffffff;
+  --surface-2: #ece2ff;
+  --border: #c3b0f0;
+  --text: #1b1033;
+  --muted: #5a4982;
+  --accent: #0284c7;
+  --accent-fg: #ffffff;
+}
+.design-cyberhud { min-height: 100vh; display: flex; flex-direction: column; font-family: var(--font-mono); }
+.d-hud-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.65rem; padding: 0.75rem 1.25rem; border-bottom: 2px solid var(--accent); background: var(--surface); }
+.d-hud-id { display: flex; align-items: center; gap: 0.55rem; }
+.d-hud-grid { flex: 1; display: grid; grid-template-columns: 280px 1fr 280px; gap: 1rem; padding: 1rem; align-items: start; }
+.d-hud-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1rem;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+.d-hud-heading { margin: 0 0 0.75rem; font-size: 0.85rem; color: var(--accent); letter-spacing: 0.08em; }
+.d-hud-heading-row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.d-hud-bio { font-size: 0.8rem; color: var(--muted); margin: 0 0 0.9rem; }
+.d-hud-gauge { margin-bottom: 0.85rem; font-size: 0.76rem; }
+.d-hud-gauge-row { display: flex; justify-content: space-between; }
+.d-hud-meter { height: 6px; background: var(--surface-2); margin: 0.25rem 0; }
+.d-hud-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--amber)); }
+.d-hud-center { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.d-hud-target-title { margin: 0.25rem 0 0.5rem; font-size: 1.35rem; }
+.d-hud-list { padding-left: 1.1rem; font-size: 0.84rem; color: var(--muted); }
+.d-hud-actions { display: flex; gap: 0.65rem; flex-wrap: wrap; margin-top: 0.75rem; }
+.d-hud-roster { display: flex; flex-direction: column; gap: 0.35rem; }
+.d-hud-roster-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.45rem 0.6rem;
+  font-size: 0.76rem;
+  cursor: pointer;
+  text-align: left;
+}
+.d-hud-roster-btn.is-locked, .d-hud-roster-btn:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 980px) { .d-hud-grid { grid-template-columns: 1fr; } }
+
+/* ============================================================
+   9. TIMELINE — Swiss Split-Pane Index & Sticky Reader
+   ============================================================ */
+[data-ui="timeline"] {
+  --bg: #0c0c0d;
+  --surface: #141416;
+  --surface-2: #1c1c20;
+  --border: #2a2a30;
+  --text: #f3f3f5;
+  --muted: #9393a0;
+  --accent: #ffffff;
+  --accent-fg: #111113;
+}
+[data-ui="timeline"][data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #fafafa;
+  --surface-2: #f0f0f3;
+  --border: #e1e1e6;
+  --text: #111114;
+  --muted: #666673;
+  --accent: #111114;
+  --accent-fg: #ffffff;
+}
+.design-timeline { max-width: 1180px; margin: 0 auto; padding: 1.5rem 1.25rem; }
+.d-split-bar { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1.5rem; }
+.d-split-brand h1 { margin: 0; font-size: 1.6rem; letter-spacing: -0.02em; }
+.d-split-main { display: grid; grid-template-columns: 1fr 440px; gap: 2rem; align-items: start; }
+.d-split-filterhead { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; }
+.d-split-filterhead h2 { margin: 0; font-size: 0.9rem; letter-spacing: 0.1em; color: var(--muted); }
+.d-split-rows { display: flex; flex-direction: column; }
+.d-split-row {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  text-align: left;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.85rem 0.45rem;
+  cursor: pointer;
+}
+.d-split-row:hover, .d-split-row.is-selected { background: var(--surface); }
+.d-split-row.is-selected .d-split-title { text-decoration: underline; font-weight: 700; }
+.d-split-num { font-family: var(--font-mono); color: var(--muted); font-size: 0.82rem; }
+.d-split-lang { font-family: var(--font-mono); color: var(--muted); font-size: 0.76rem; }
+.d-split-reader { position: sticky; top: 1.25rem; display: flex; flex-direction: column; gap: 1rem; }
+.d-split-sheet { background: var(--surface); border: 1px solid var(--border); padding: 1.25rem; }
+.d-split-sheet h2 { margin: 0.35rem 0 0.65rem; }
+.d-split-actions { display: flex; gap: 0.65rem; margin-top: 1rem; }
+@media (max-width: 920px) {
+  .d-split-main { grid-template-columns: 1fr; }
+  .d-split-reader { position: static; }
+}
+
+/* ============================================================
+   10. ZINE — Neo-Brutalist Poster Wall + Floating Dock
+   ============================================================ */
+[data-ui="zine"] {
+  --bg: #141414;
+  --surface: #1e1e1e;
+  --surface-2: #2b2b2b;
+  --border: #ffffff;
+  --text: #fafafa;
+  --muted: #cccccc;
+  --accent: #ffe600;
+  --accent-fg: #111111;
+}
+[data-ui="zine"][data-theme="light"] {
+  --bg: #fffdf2;
+  --surface: #ffffff;
+  --surface-2: #ffe600;
+  --border: #111111;
+  --text: #111111;
+  --muted: #2a2a2a;
+  --accent: #1d4ed8;
+  --accent-fg: #ffffff;
+}
+.design-zine { max-width: 1140px; margin: 0 auto; padding: 1.25rem; display: flex; flex-direction: column; gap: 1.5rem; }
+.d-zine-hero { background: var(--surface); border: 3px solid var(--border); box-shadow: 8px 8px 0 var(--border); padding: 1.35rem; }
+.d-zine-toprow { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+.d-zine-stamp { font-family: var(--font-mono); font-weight: 900; padding: 0.2rem 0.55rem; background: var(--accent); color: var(--accent-fg); border: 2px solid var(--border); }
+.d-zine-mega { margin: 0.75rem 0 0.5rem; font-size: clamp(2.8rem, 8vw, 5.2rem); line-height: 0.95; font-weight: 900; letter-spacing: -0.04em; }
+.d-zine-subgrid { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.d-zine-subgrid p { margin: 0; max-width: 62ch; }
+.d-zine-badges { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.d-zine-sticker { border: 2px solid var(--border); padding: 0.25rem 0.65rem; font-family: var(--font-mono); font-weight: 900; font-size: 0.78rem; background: var(--surface-2); color: var(--text); }
+.d-zine-sticker.is-alt { background: var(--accent); color: var(--accent-fg); }
+.d-zine-filterbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.85rem; }
+.d-zine-filterbar h2 { margin: 0; font-size: 1.5rem; font-weight: 900; }
+.d-zine-rows { display: flex; flex-direction: column; gap: 0.75rem; }
+.d-zine-item {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  background: var(--surface);
+  border: 3px solid var(--border);
+  box-shadow: 5px 5px 0 var(--border);
+  padding: 0.95rem 1.1rem;
+}
+.d-zine-index { font-family: var(--font-mono); font-size: 1.4rem; font-weight: 900; color: var(--accent); }
+.d-zine-content h3 { margin: 0 0 0.2rem; font-size: 1.1rem; }
+.d-zine-content p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+.d-zine-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.d-zine-dock { position: sticky; bottom: 0.75rem; z-index: 40; box-shadow: 7px 7px 0 var(--border); }
+@media (max-width: 760px) {
+  .d-zine-item { grid-template-columns: 1fr; }
+}
+
+/* Modal */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1089,199 +808,46 @@ main {
   justify-content: center;
   padding: 1rem;
 }
-
-.modal-backdrop[hidden] {
-  display: none;
-}
-
+.modal-backdrop[hidden] { display: none; }
 .modal-panel {
   width: 100%;
   max-width: 640px;
   max-height: 85vh;
   overflow-y: auto;
-  background: var(--bg-elevated);
-  border: var(--border-width) var(--border-style) var(--border-strong);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow);
-  backdrop-filter: var(--backdrop-blur);
-  -webkit-backdrop-filter: var(--backdrop-blur);
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: 10px;
   padding: 1.25rem;
 }
-
 .modal-head {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  align-items: center;
   border-bottom: 1px solid var(--border);
-  padding: 0.5rem 0.65rem 0.75rem;
+  padding-bottom: 0.75rem;
   margin-bottom: 1rem;
 }
-
-.modal-head h2 {
-  margin: 0;
-  font-size: 1.1rem;
-  color: var(--accent);
-}
-
-.modal-body {
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-}
-
-.modal-body ul {
-  padding-left: 1.25rem;
-}
-
-.modal-body li {
-  margin: 0.35rem 0;
-}
-
-.config-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  margin-top: 1rem;
-}
-
-.status-banner {
-  margin-top: 0.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  color: var(--accent);
-}
-
-.status-banner.is-error {
-  color: var(--danger);
-}
-
-@media (max-width: 640px) {
-  .terminal-body {
-    min-height: 230px;
-    font-size: 0.82rem;
-  }
-  .prompt-label {
-    font-size: 0.78rem;
-  }
-  .projects-grid {
-    grid-template-columns: 1fr;
-  }
-}
+.modal-head h2 { margin: 0; font-size: 1.1rem; color: var(--accent); }
+.config-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1rem; }
+.status-banner { margin-top: 0.75rem; font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent); }
+.status-banner.is-error { color: var(--danger); }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="brand">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>11100010@github.io:~</span>
-        <span id="ui-badge" class="ui-badge-pill">1/10 Phosphor Terminal</span>
-      </div>
-      <nav class="nav-actions" aria-label="Site Controls">
-        <a class="btn-pill" href="#projects">Projects</a>
-        <a class="btn-pill" href="#skills">Stack</a>
-        <a class="btn-pill" href="https://github.com/11100010" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <div class="ui-switcher-group">
-          <select id="ui-select" class="ui-select" aria-label="Select UI skin"></select>
-          <button id="btn-shuffle-ui" class="btn-pill" type="button" title="Serve another random UI">Shuffle UI</button>
-        </div>
-        <button id="btn-version" class="btn-pill btn-version" type="button" title="View release changelog">v...</button>
-        <button id="btn-theme" class="btn-pill" type="button" aria-pressed="false">Theme: Dark</button>
-        <button id="btn-scanlines" class="btn-pill" type="button" aria-pressed="true">CRT: On</button>
-        <button id="btn-config" class="btn-pill" type="button">Backup</button>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="hero-header" aria-label="Introduction">
-      <span class="hero-kicker">$ whoami &amp;&amp; uptime --domain 11100010.github.io</span>
-      <h1 class="hero-title">aLaunf (11100010)</h1>
-      <p class="hero-sub">
-        Building terminal applications, low-latency crypto dashboards, macOS utilities, and Amazfit wearable mini apps. Explore via the interactive shell below or browse the project matrix.
-      </p>
-      <p id="hero-ui-note" class="hero-ui-note"></p>
-    </section>
-
-    <section class="terminal-window" aria-label="Interactive Terminal">
-      <div class="terminal-chrome">
-        <div class="chrome-dots" aria-hidden="true">
-          <span class="dot dot-red"></span>
-          <span class="dot dot-yellow"></span>
-          <span class="dot dot-green"></span>
-        </div>
-        <span id="terminal-chrome-title">zsh — 11100010.github.io</span>
-        <span>Press / to focus • Tab to complete</span>
-      </div>
-
-      <div class="quick-bar" aria-label="Quick Commands">
-        <span class="quick-label">Quick run:</span>
-        <button class="chip-cmd" type="button" data-quick-cmd="help">help</button>
-        <button class="chip-cmd" type="button" data-quick-cmd="ui list">ui list</button>
-        <button class="chip-cmd" type="button" data-quick-cmd="ui random">ui random</button>
-        <button class="chip-cmd" type="button" data-quick-cmd="whoami">whoami</button>
-        <button class="chip-cmd" type="button" data-quick-cmd="projects">projects</button>
-        <button class="chip-cmd" type="button" data-quick-cmd="skills">skills</button>
-        <button class="chip-cmd" type="button" data-quick-cmd="changelog">changelog</button>
-        <button class="chip-cmd" type="button" data-quick-cmd="clear">clear</button>
-      </div>
-
-      <div id="terminal-body" class="terminal-body">
-        <div id="terminal-output" aria-live="polite"></div>
-      </div>
-
-      <div class="terminal-input-row">
-        <label for="terminal-input" class="prompt-label">11100010@github.io:~$</label>
-        <input
-          id="terminal-input"
-          class="terminal-input"
-          type="text"
-          autocomplete="off"
-          autocapitalize="off"
-          spellcheck="false"
-          placeholder="Type 'ui random', 'ui cyberpunk', 'help', or 'open xiangqi_terminal'..."
-        >
-      </div>
-    </section>
-
-    <section id="projects" aria-labelledby="projects-heading">
-      <div class="section-head">
-        <h2 id="projects-heading" class="section-title">
-          <span class="section-prefix">#</span> Projects &amp; Repositories
-        </h2>
-        <div id="filter-tabs" class="filter-tabs" role="group" aria-label="Project category filters"></div>
-      </div>
-      <div id="projects-grid" class="projects-grid"></div>
-    </section>
-
-    <section id="skills" aria-labelledby="skills-heading">
-      <div class="section-head">
-        <h2 id="skills-heading" class="section-title">
-          <span class="section-prefix">#</span> Stack &amp; Platforms
-        </h2>
-      </div>
-      <div id="skills-grid" class="skills-grid"></div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span id="footer-meta">aLaunf (11100010) • 11100010.github.io</span>
-      <span>Hosted free on <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages</a></span>
-    </div>
-  </footer>
+  <div id="app-root"></div>
 
   <div id="modal-backdrop" class="modal-backdrop" hidden>
     <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-head">
         <h2 id="modal-title">Details</h2>
-        <button id="modal-close" class="btn-pill" type="button">Close (Esc)</button>
+        <button id="modal-close" class="ctrl-btn" type="button">Close (Esc)</button>
       </div>
       <div id="modal-body" class="modal-body"></div>
     </div>
   </div>
   <script>
-// Single-file monolith bundle generated from src/data.js, src/terminal.js, src/app.js
+// Single-file monolith bundle generated from src/data.js, src/terminal.js, src/designs.js, src/app.js
 
 (() => {
 
@@ -1290,9 +856,37 @@ main {
 /* GENERATED_META_START */
 const APP_META = {
   "name": "11100010.github.io",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "repository": "https://github.com/11100010/11100010.github.io",
   "releases": [
+    {
+      "version": "1.2.0",
+      "date": "2026-11-28",
+      "sections": [
+        {
+          "heading": "Changed",
+          "items": [
+            "**10 Structurally Distinct Website Designs**: Replaced CSS-only color skins with 10 completely different page architectures, layouts, and interactive paradigms (`terminal`, `newspaper`, `os_desktop`, `bento`, `ide`, `slides`, `kanban`, `cyberhud`, `timeline`, `zine`), randomly served on every visit.",
+            "`terminal` — Full-screen interactive Zsh workstation & project drawer",
+            "`newspaper` — Multi-column print broadsheet front page (*The 11100010 Chronicle*)",
+            "`os_desktop` — Windowed 1995 desktop OS with desktop icons, taskbar, Start menu, and switchable windows",
+            "`bento` — Sticky sidebar + 12-column asymmetric SaaS bento dashboard",
+            "`ide` — 3-pane VS Code-style workbench with file explorer, line-numbered code viewer, and terminal panel",
+            "`slides` — Full-viewport interactive presentation slide deck (`←`/`→` and dot navigation)",
+            "`kanban` — 4-column horizontal Kanban project board with live search & shell drawer",
+            "`cyberhud` — 3-column tactical HUD cockpit with system vitals, live target schematic, and roster",
+            "`timeline` — Swiss split-pane index with sticky live reader",
+            "`zine` — Neo-brutalist poster wall with chunky stamps and floating bottom command dock"
+          ]
+        },
+        {
+          "heading": "Added",
+          "items": [
+            "Dedicated layout engine (`src/designs.js`) and updated monolith bundler (`scripts/sync.mjs`) to keep `11100010.github.io_monolith.html` in full parity."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.1.0",
       "date": "2026-11-28",
@@ -1300,10 +894,8 @@ const APP_META = {
         {
           "heading": "Added",
           "items": [
-            "**10 Randomly Served UIs Engine**: Every fresh visit now randomly selects one of 10 distinct UI designs (`terminal`, `bento`, `editorial`, `cyberpunk`, `retro95`, `brutalist`, `minimal`, `amber`, `glass`, `blueprint`), avoiding repeating the previous skin across refreshes.",
-            "**UI Switcher & Shuffle Controls**: Added a live UI selector and `Shuffle UI` button in the top navigation bar, plus `?ui=<id>` URL query parameter support for sharing or previewing any specific design.",
-            "**New `ui` Terminal Command**: Added `ui [id|1-10|list|random|pin|unpin]` (aliases: `style`, `layout`, `skin`) to inspect, shuffle, switch, or pin UI styles directly from the shell.",
-            "**Full Light/Dark Parity & Config Backup**: Updated all 10 UIs to support Light and Dark modes and added optional `pinnedUi` persistence in JSON config export/import."
+            "**10 Randomly Served UIs Engine**: Every fresh visit randomly selected one of 10 UI styles, avoiding repeating the previous style across refreshes.",
+            "**UI Switcher & Shuffle Controls**: Added live UI selector, `Shuffle UI` button, `?ui=<id>` query parameter support, and the `ui` terminal command."
           ]
         }
       ]
@@ -1315,12 +907,7 @@ const APP_META = {
         {
           "heading": "Added",
           "items": [
-            "Initial release of the interactive terminal & hacker-aesthetic personal website for `https://11100010.github.io`.",
-            "Interactive command shell supporting `help` (`?`), `whoami`, `ls`, `cat`, `projects`, `filter`, `skills`, `contact`, `theme`, `scanlines`, `changelog`, `export`, `open`, and `clear`, with command history (`↑`/`↓`) and `Tab` autocompletion.",
-            "Filterable showcase featuring curated GitHub repositories (`lrcdl`, `clunarc`, `Braille-ASCII-Art`, `kawa`, `dotfiles`) and local engineering projects (`xiangqi_terminal`, `multicoin_charts`, `trex3_football_miniapp`, `shsat_exam_tui`, `binance_live_volume`, `coinglass_liquidation_map`).",
-            "Light/Dark phosphor terminal themes, optional subtle CRT scanline toggle, project inspection modal, in-app Changelog / What's New dialog, and JSON configuration backup/restore.",
-            "Standalone single-file monolith (`11100010.github.io_monolith.html`) synced with the modular codebase via `scripts/sync.mjs`.",
-            "Automated Node.js unit test suite (`tests/terminal.test.mjs`)."
+            "Initial release of the interactive terminal & hacker-aesthetic personal website for `https://11100010.github.io`."
           ]
         }
       ]
@@ -1344,72 +931,72 @@ const UI_SKINS = [
   {
     id: "terminal",
     number: 1,
-    name: "Phosphor Terminal",
-    tagline: "Classic emerald monospace shell & tmux chrome",
+    name: "Zsh Workstation",
+    tagline: "Full-screen interactive command shell & compact project drawer",
     chromeTitle: "zsh — 11100010.github.io"
   },
   {
-    id: "bento",
+    id: "newspaper",
     number: 2,
-    name: "Bento Grid Studio",
-    tagline: "Asymmetric bento dashboard with split hero & console",
-    chromeTitle: "studio.console — bento"
+    name: "Print Broadsheet",
+    tagline: "Multi-column daily chronicle front page with dispatches & briefs",
+    chromeTitle: "TELEGRAPH WIRE // DISPATCH"
   },
   {
-    id: "editorial",
+    id: "os_desktop",
     number: 3,
-    name: "Swiss Editorial",
-    tagline: "High-contrast serif print layout & sharp rules",
-    chromeTitle: "Edition 11100010 // Archive"
+    name: "Desktop OS 95",
+    tagline: "Windowed desktop with icons, Start menu, taskbar & multi-windows",
+    chromeTitle: "C:\\11100010\\COMMAND.COM"
   },
   {
-    id: "cyberpunk",
+    id: "bento",
     number: 4,
-    name: "Neon Cyberdeck",
-    tagline: "Chamfered HUD frames, cyan-magenta glow & grid",
-    chromeTitle: "CYBERDECK://11100010.IO"
+    name: "Bento Studio",
+    tagline: "Sticky left sidebar + 12-column asymmetric SaaS bento dashboard",
+    chromeTitle: "bento.console"
   },
   {
-    id: "retro95",
+    id: "ide",
     number: 5,
-    name: "Retro OS 95",
-    tagline: "Beveled 1995 desktop windows & classic titlebars",
-    chromeTitle: "C:\\USERS\\11100010\\COMMAND.COM"
+    name: "Code Workbench",
+    tagline: "3-pane IDE with file explorer tree, line-numbered code & bottom shell",
+    chromeTitle: "TERMINAL — zsh"
   },
   {
-    id: "brutalist",
+    id: "slides",
     number: 6,
-    name: "Neo-Brutalist Zine",
-    tagline: "Thick ink borders, hard offset shadows & high contrast",
-    chromeTitle: "ZINE_SHELL_V1.1"
+    name: "Slide Deck",
+    tagline: "Full-viewport interactive presentation deck with step navigation",
+    chromeTitle: "SLIDE SHELL"
   },
   {
-    id: "minimal",
+    id: "kanban",
     number: 7,
-    name: "Zen Monochrome",
-    tagline: "Whisper-quiet architectural column & hairline grid",
-    chromeTitle: "11100010 — shell"
+    name: "Kanban Board",
+    tagline: "4-column horizontal project board with live search & shell drawer",
+    chromeTitle: "BOARD SHELL"
   },
   {
-    id: "amber",
+    id: "cyberhud",
     number: 8,
-    name: "Amber Mainframe",
-    tagline: "1982 phosphor-amber CRT bloom & double-line frames",
-    chromeTitle: "VT220 // 11100010.GITHUB.IO"
+    name: "Tactical HUD",
+    tagline: "3-column cockpit with system gauges, live schematic & target roster",
+    chromeTitle: "UPLINK://11100010.HUD"
   },
   {
-    id: "glass",
+    id: "timeline",
     number: 9,
-    name: "Aurora Glass",
-    tagline: "Frosted translucent panels over ambient aurora mesh",
-    chromeTitle: "aurora-session — zsh"
+    name: "Swiss Split Reader",
+    tagline: "Numbered 01–12 architectural index paired with sticky detail reader",
+    chromeTitle: "INDEX SHELL"
   },
   {
-    id: "blueprint",
+    id: "zine",
     number: 10,
-    name: "CAD Blueprint",
-    tagline: "Technical drafting grid, dashed specs & cyan ink",
-    chromeTitle: "SPEC SHEET // 11100010-GH-IO"
+    name: "Brutalist Poster",
+    tagline: "Oversized poster typography, ink stamps & floating command dock",
+    chromeTitle: "ZINE_DOCK"
   }
 ];
 
@@ -2262,6 +1849,1052 @@ function validateConfig(raw, validUiIds = null) {
 }
 
 
+function el(tag, attrs = {}, children = []) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === undefined || v === null) continue;
+    if (k === "className") node.className = v;
+    else if (k === "textContent") node.textContent = v;
+    else if (k.startsWith("on") && typeof v === "function") {
+      node.addEventListener(k.slice(2).toLowerCase(), v);
+    } else {
+      node.setAttribute(k, String(v));
+    }
+  }
+  for (const child of Array.isArray(children) ? children : [children]) {
+    if (child === null || child === undefined) continue;
+    node.appendChild(typeof child === "string" ? document.createTextNode(child) : child);
+  }
+  return node;
+}
+
+function buildControlsFragment(ctx) {
+  const { data, state, actions } = ctx;
+  const select = el("select", {
+    id: "ui-select",
+    className: "ui-select",
+    "aria-label": "Select Website Design",
+    onChange: (e) => actions.switchUi(e.target.value, "manual")
+  });
+
+  for (const skin of data.uiSkins) {
+    const opt = el("option", {
+      value: skin.id,
+      textContent: `${skin.number}/10 ${skin.name}`
+    });
+    if (skin.id === state.activeUi) opt.selected = true;
+    select.appendChild(opt);
+  }
+
+  return el("div", { className: "controls-cluster" }, [
+    select,
+    el("button", {
+      id: "btn-shuffle-ui",
+      type: "button",
+      className: "ctrl-btn",
+      textContent: "Shuffle",
+      title: "Serve another random design",
+      onClick: actions.shuffleUi
+    }),
+    el("button", {
+      id: "btn-theme",
+      type: "button",
+      className: "ctrl-btn",
+      textContent: state.theme === "dark" ? "Light" : "Dark",
+      onClick: actions.toggleTheme
+    }),
+    el("button", {
+      id: "btn-version",
+      type: "button",
+      className: "ctrl-btn ctrl-accent",
+      textContent: `v${data.appMeta.version}`,
+      onClick: actions.openChangelog
+    }),
+    el("button", {
+      id: "btn-config",
+      type: "button",
+      className: "ctrl-btn",
+      textContent: "Prefs",
+      onClick: actions.openConfig
+    })
+  ]);
+}
+
+function buildTerminalBox(ctx, { title, compact = false, quickCmds = ["help", "ui random", "projects", "whoami", "clear"] } = {}) {
+  const { data, actions } = ctx;
+  const output = el("div", { id: "terminal-output", className: "terminal-output", "aria-live": "polite" });
+  const input = el("input", {
+    id: "terminal-input",
+    className: "terminal-input",
+    type: "text",
+    autocomplete: "off",
+    autocapitalize: "off",
+    spellcheck: "false",
+    placeholder: "Type 'help', 'ui random', 'projects', or 'open xiangqi_terminal'..."
+  });
+
+  const body = el("div", {
+    id: "terminal-body",
+    className: `terminal-body${compact ? " is-compact" : ""}`,
+    onClick: () => input.focus()
+  }, output);
+
+  const quickBar = el("div", { className: "quick-bar" }, [
+    el("span", { className: "quick-label", textContent: "cmd:" }),
+    ...quickCmds.map((cmd) =>
+      el("button", {
+        type: "button",
+        className: "chip-cmd",
+        textContent: cmd,
+        onClick: () => {
+          actions.runCommand(cmd);
+          input.focus();
+        }
+      })
+    )
+  ]);
+
+  const inputRow = el("div", { className: "terminal-input-row" }, [
+    el("label", { for: "terminal-input", className: "prompt-label", textContent: `${data.profile.promptHost}:~$` }),
+    input
+  ]);
+
+  return el("section", { className: "terminal-shell", "aria-label": "Interactive Shell" }, [
+    el("div", { className: "terminal-chrome" }, [
+      el("span", { className: "chrome-title", textContent: title || "zsh — 11100010.github.io" }),
+      el("span", { className: "chrome-hint", textContent: "/ focus • Tab complete" })
+    ]),
+    quickBar,
+    body,
+    inputRow
+  ]);
+}
+
+function filteredProjects(ctx) {
+  const { data, state } = ctx;
+  return state.activeCategory === "all"
+    ? data.projects
+    : data.projects.filter((p) => p.category === state.activeCategory);
+}
+
+function buildFilterPills(ctx, className = "filter-row") {
+  const { data, state, actions } = ctx;
+  return el("div", { className }, data.categories.map((cat) =>
+    el("button", {
+      type: "button",
+      className: `filter-btn${state.activeCategory === cat.id ? " is-active" : ""}`,
+      textContent: cat.label,
+      onClick: () => actions.setCategory(cat.id)
+    })
+  ));
+}
+
+/* ============================================================
+   1. TERMINAL — Zsh Workstation (Shell-first workspace + drawer)
+   ============================================================ */
+function renderTerminalDesign(ctx) {
+  const { data, actions, skin } = ctx;
+  const list = filteredProjects(ctx);
+
+  const topbar = el("header", { className: "d-term-bar" }, [
+    el("div", { className: "d-term-brand" }, [
+      el("span", { className: "pulse-dot" }),
+      el("strong", { textContent: `${data.profile.handle}@github.io` }),
+      el("span", { className: "muted-meta", textContent: `[1/10 ${skin.name}]` })
+    ]),
+    buildControlsFragment(ctx)
+  ]);
+
+  const asciiHero = el("pre", {
+    className: "d-term-ascii",
+    textContent: [
+      `  __ _  _  _  ___   ___   ___  __  ___`,
+      ` /_ / |/ |/ |/ _ \\ / _ \\ / _ \\/_ |/ _ \\   ${data.profile.displayName} (${data.profile.handle})`,
+      `  | | || || | | | | | | | | | || | | | |  ${data.profile.headline}`,
+      `  |_|_||_||_|\\___/ \\___/ \\___/ |_|\\___/   ${data.profile.siteUrl}`
+    ].join("\n")
+  });
+
+  const terminal = buildTerminalBox(ctx, {
+    title: skin.chromeTitle,
+    quickCmds: ["help", "ui list", "ui random", "ls projects", "whoami", "skills", "clear"]
+  });
+
+  const drawer = el("section", { className: "d-term-drawer" }, [
+    el("div", { className: "d-term-drawer-head" }, [
+      el("h2", { textContent: `$ ls ./projects (${list.length})` }),
+      buildFilterPills(ctx)
+    ]),
+    el("div", { className: "d-term-table" }, list.map((p) =>
+      el("div", { className: "d-term-row" }, [
+        el("span", { className: "d-term-perm", textContent: p.source === "github" ? "drwx--gh" : "drwxr-xr" }),
+        el("button", {
+          type: "button",
+          className: "d-term-slug",
+          textContent: p.slug,
+          onClick: () => actions.openProject(p.slug)
+        }),
+        el("span", { className: "d-term-lang", textContent: p.language }),
+        el("span", { className: "d-term-desc", textContent: p.summary }),
+        p.url
+          ? el("a", { className: "d-term-link", href: p.url, target: "_blank", rel: "noopener noreferrer", textContent: "[repo]" })
+          : el("span", { className: "d-term-link muted-meta", textContent: "[local]" })
+      ])
+    ))
+  ]);
+
+  return el("div", { className: "design-shell design-terminal" }, [
+    topbar,
+    el("main", { className: "d-term-main" }, [asciiHero, terminal, drawer])
+  ]);
+}
+
+/* ============================================================
+   2. NEWSPAPER — The 11100010 Chronicle (Broadsheet Front Page)
+   ============================================================ */
+function renderNewspaperDesign(ctx) {
+  const { data, actions, skin } = ctx;
+  const list = filteredProjects(ctx);
+  const lead = list[0] || data.projects[0];
+  const dispatches = list.slice(1);
+
+  const masthead = el("header", { className: "d-news-masthead" }, [
+    el("div", { className: "d-news-utility" }, [
+      el("span", { textContent: `EDITION 2/10 • ${skin.name.toUpperCase()} • ${data.profile.domain.toUpperCase()}` }),
+      buildControlsFragment(ctx)
+    ]),
+    el("h1", { className: "d-news-title", textContent: "THE 11100010 CHRONICLE" }),
+    el("div", { className: "d-news-dateline" }, [
+      el("span", { textContent: `PUBLISHED BY ${data.profile.displayName.toUpperCase()}` }),
+      el("span", { textContent: data.profile.headline.toUpperCase() }),
+      el("a", { href: data.profile.githubUrl, target: "_blank", rel: "noopener noreferrer", textContent: "GITHUB ARCHIVE ↗" })
+    ])
+  ]);
+
+  const leadArticle = el("article", { className: "d-news-lead" }, [
+    el("span", { className: "d-news-kicker", textContent: "FEATURED DISPATCH" }),
+    el("h2", { textContent: lead.title }),
+    el("p", { className: "d-news-byline", textContent: `By ${data.profile.displayName} • ${lead.language} • ${lead.source.toUpperCase()}` }),
+    el("p", { className: "d-news-dropcap", textContent: `${lead.summary} ${lead.highlights.join(" ")}` }),
+    el("div", { className: "d-news-actions" }, [
+      el("button", { type: "button", className: "ctrl-btn", textContent: "Read Full Brief", onClick: () => actions.openProject(lead.slug) }),
+      lead.url ? el("a", { href: lead.url, target: "_blank", rel: "noopener noreferrer", textContent: "Visit Repository ↗" }) : null
+    ])
+  ]);
+
+  const telegraphSidebar = el("aside", { className: "d-news-sidebar" }, [
+    el("div", { className: "d-news-brief-box" }, [
+      el("h3", { textContent: "ABOUT THE EDITOR" }),
+      el("p", { textContent: data.profile.bio })
+    ]),
+    el("div", { className: "d-news-brief-box" }, [
+      el("h3", { textContent: "TECHNICAL TELEGRAPH" }),
+      ...data.skillGroups.map((g) =>
+        el("div", { className: "d-news-skill-line" }, [
+          el("strong", { textContent: `${g.group}: ` }),
+          el("span", { textContent: g.items.join(" · ") })
+        ])
+      )
+    ]),
+    el("div", { className: "d-news-wire" }, [
+      el("h3", { textContent: "LIVE TELEGRAPH WIRE" }),
+      buildTerminalBox(ctx, { title: "WIRE // SHELL", compact: true, quickCmds: ["help", "ui random", "whoami", "clear"] })
+    ])
+  ]);
+
+  const gridColumns = el("section", { className: "d-news-columns" }, [
+    el("div", { className: "d-news-section-bar" }, [
+      el("h3", { textContent: "PROJECT DISPATCHES & CLASSIFIEDS" }),
+      buildFilterPills(ctx)
+    ]),
+    el("div", { className: "d-news-articles" }, dispatches.map((p, idx) =>
+      el("article", { className: "d-news-card" }, [
+        el("span", { className: "d-news-num", textContent: `NO. ${String(idx + 2).padStart(2, "0")} • ${p.language.toUpperCase()}` }),
+        el("h4", { textContent: p.title }),
+        el("p", { textContent: p.summary }),
+        el("div", { className: "d-news-card-foot" }, [
+          el("button", { type: "button", className: "link-btn", textContent: "Inspect →", onClick: () => actions.openProject(p.slug) }),
+          p.url ? el("a", { href: p.url, target: "_blank", rel: "noopener noreferrer", textContent: "Source ↗" }) : null
+        ])
+      ])
+    ))
+  ]);
+
+  return el("div", { className: "design-shell design-newspaper" }, [
+    masthead,
+    el("main", { className: "d-news-grid" }, [
+      el("div", { className: "d-news-front" }, [leadArticle, gridColumns]),
+      telegraphSidebar
+    ])
+  ]);
+}
+
+/* ============================================================
+   3. OS_DESKTOP — Windowed Desktop OS 95
+   ============================================================ */
+function renderOsDesktopDesign(ctx) {
+  const { data, state, actions } = ctx;
+  const list = filteredProjects(ctx);
+  const activeWin = state.osActiveWindow || "projects";
+  const startOpen = Boolean(state.osStartOpen);
+
+  const desktopIcons = [
+    { id: "projects", icon: "📁", label: "Projects.dir" },
+    { id: "terminal", icon: "⌨️", label: "Terminal.exe" },
+    { id: "about", icon: "📄", label: "About.txt" },
+    { id: "skills", icon: "⚙️", label: "Skills.dll" }
+  ];
+
+  const iconCol = el("aside", { className: "d-os-icons" }, [
+    ...desktopIcons.map((item) =>
+      el("button", {
+        type: "button",
+        className: `d-os-icon${activeWin === item.id ? " is-selected" : ""}`,
+        onClick: () => actions.setOsWindow(item.id)
+      }, [
+        el("span", { className: "d-os-glyph", textContent: item.icon }),
+        el("span", { className: "d-os-label", textContent: item.label })
+      ])
+    ),
+    el("a", {
+      className: "d-os-icon",
+      href: data.profile.githubUrl,
+      target: "_blank",
+      rel: "noopener noreferrer"
+    }, [
+      el("span", { className: "d-os-glyph", textContent: "🌐" }),
+      el("span", { className: "d-os-label", textContent: "GitHub.url" })
+    ])
+  ]);
+
+  const projectsWin = el("section", {
+    className: `d-os-window${activeWin === "projects" ? " is-front" : " is-hidden-win"}`,
+    "aria-label": "Projects Explorer"
+  }, [
+    el("div", { className: "d-os-titlebar" }, [
+      el("span", { textContent: `Projects Explorer — C:\\${data.profile.handle}\\projects` }),
+      el("span", { className: "d-os-winbtns", textContent: "[ _ ] [ □ ] [ × ]" })
+    ]),
+    el("div", { className: "d-os-menubar" }, [
+      buildFilterPills(ctx, "d-os-filters")
+    ]),
+    el("div", { className: "d-os-winbody d-os-filegrid" }, list.map((p) =>
+      el("div", { className: "d-os-filecard" }, [
+        el("div", { className: "d-os-filehead" }, [
+          el("strong", { textContent: p.title }),
+          el("span", { className: "tag-pill", textContent: p.language })
+        ]),
+        el("p", { textContent: p.summary }),
+        el("div", { className: "d-os-fileactions" }, [
+          el("button", { type: "button", className: "ctrl-btn", textContent: "Open...", onClick: () => actions.openProject(p.slug) }),
+          p.url ? el("a", { href: p.url, target: "_blank", rel: "noopener noreferrer", textContent: "GitHub ↗" }) : null
+        ])
+      ])
+    ))
+  ]);
+
+  const terminalWin = el("section", {
+    className: `d-os-window${activeWin === "terminal" ? " is-front" : " is-hidden-win"}`,
+    "aria-label": "MS-DOS Terminal"
+  }, [
+    el("div", { className: "d-os-titlebar" }, [
+      el("span", { textContent: "COMMAND.COM — Interactive Shell" }),
+      el("span", { className: "d-os-winbtns", textContent: "[ _ ] [ □ ] [ × ]" })
+    ]),
+    el("div", { className: "d-os-winbody" }, [
+      buildTerminalBox(ctx, { title: "C:\\11100010> COMMAND.COM", quickCmds: ["help", "ui random", "projects", "whoami", "clear"] })
+    ])
+  ]);
+
+  const aboutWin = el("section", {
+    className: `d-os-window${activeWin === "about" ? " is-front" : " is-hidden-win"}`,
+    "aria-label": "About Notepad"
+  }, [
+    el("div", { className: "d-os-titlebar" }, [
+      el("span", { textContent: "About.txt — Notepad" }),
+      el("span", { className: "d-os-winbtns", textContent: "[ _ ] [ □ ] [ × ]" })
+    ]),
+    el("div", { className: "d-os-winbody d-os-notepad" }, [
+      el("h2", { textContent: `${data.profile.displayName} (${data.profile.handle})` }),
+      el("p", { textContent: data.profile.headline }),
+      el("p", { textContent: data.profile.bio }),
+      el("p", { textContent: `Domain: ${data.profile.siteUrl}` }),
+      el("p", { textContent: `GitHub: ${data.profile.githubUrl}` })
+    ])
+  ]);
+
+  const skillsWin = el("section", {
+    className: `d-os-window${activeWin === "skills" ? " is-front" : " is-hidden-win"}`,
+    "aria-label": "System Properties"
+  }, [
+    el("div", { className: "d-os-titlebar" }, [
+      el("span", { textContent: "System Properties — Skills.dll" }),
+      el("span", { className: "d-os-winbtns", textContent: "[ _ ] [ □ ] [ × ]" })
+    ]),
+    el("div", { className: "d-os-winbody d-os-skills" }, data.skillGroups.map((g) =>
+      el("fieldset", { className: "d-os-fieldset" }, [
+        el("legend", { textContent: g.group }),
+        el("div", { className: "tag-wrap" }, g.items.map((item) => el("span", { className: "tag-pill", textContent: item })))
+      ])
+    ))
+  ]);
+
+  const startMenu = startOpen
+    ? el("div", { className: "d-os-startmenu" }, [
+        el("div", { className: "d-os-start-rail", textContent: "11100010 OS 95" }),
+        el("div", { className: "d-os-start-items" }, [
+          ...desktopIcons.map((item) =>
+            el("button", {
+              type: "button",
+              className: "d-os-start-item",
+              textContent: `${item.icon}  ${item.label}`,
+              onClick: () => {
+                actions.setOsWindow(item.id);
+                actions.toggleOsStart(false);
+              }
+            })
+          ),
+          el("hr"),
+          el("button", {
+            type: "button",
+            className: "d-os-start-item",
+            textContent: "🎲  Shuffle Website Design",
+            onClick: actions.shuffleUi
+          }),
+          el("button", {
+            type: "button",
+            className: "d-os-start-item",
+            textContent: "📋  Changelog / What's New",
+            onClick: () => {
+              actions.toggleOsStart(false);
+              actions.openChangelog();
+            }
+          })
+        ])
+      ])
+    : null;
+
+  const taskbar = el("footer", { className: "d-os-taskbar" }, [
+    el("div", { className: "d-os-task-left" }, [
+      el("button", {
+        type: "button",
+        className: `d-os-startbtn${startOpen ? " is-pressed" : ""}`,
+        textContent: "⊞ Start",
+        onClick: () => actions.toggleOsStart()
+      }),
+      ...desktopIcons.map((item) =>
+        el("button", {
+          type: "button",
+          className: `d-os-taskbtn${activeWin === item.id ? " is-active" : ""}`,
+          textContent: `${item.icon} ${item.label}`,
+          onClick: () => actions.setOsWindow(item.id)
+        })
+      )
+    ]),
+    buildControlsFragment(ctx)
+  ]);
+
+  return el("div", { className: "design-shell design-os" }, [
+    el("div", { className: "d-os-workspace" }, [
+      iconCol,
+      el("main", { className: "d-os-stage" }, [projectsWin, terminalWin, aboutWin, skillsWin]),
+      startMenu
+    ]),
+    taskbar
+  ]);
+}
+
+/* ============================================================
+   4. BENTO — Sticky Sidebar + 12-Col Asymmetric Bento Dashboard
+   ============================================================ */
+function renderBentoDesign(ctx) {
+  const { data, actions, skin } = ctx;
+  const list = filteredProjects(ctx);
+
+  const sidebar = el("aside", { className: "d-bento-sidebar" }, [
+    el("div", { className: "d-bento-avatar", textContent: "10" }),
+    el("h1", { className: "d-bento-name", textContent: data.profile.displayName }),
+    el("p", { className: "d-bento-handle", textContent: `@${data.profile.handle} • ${skin.name}` }),
+    el("p", { className: "d-bento-bio", textContent: data.profile.bio }),
+    el("div", { className: "d-bento-stats" }, [
+      el("div", { className: "d-bento-stat" }, [
+        el("strong", { textContent: String(data.projects.length) }),
+        el("span", { textContent: "Builds" })
+      ]),
+      el("div", { className: "d-bento-stat" }, [
+        el("strong", { textContent: String(data.uiSkins.length) }),
+        el("span", { textContent: "Designs" })
+      ]),
+      el("div", { className: "d-bento-stat" }, [
+        el("strong", { textContent: `v${data.appMeta.version}` }),
+        el("span", { textContent: "Release" })
+      ])
+    ]),
+    el("nav", { className: "d-bento-nav" }, [
+      el("a", { href: "#bento-projects", textContent: "Projects Grid" }),
+      el("a", { href: "#bento-stack", textContent: "Tech Stack" }),
+      el("a", { href: data.profile.githubUrl, target: "_blank", rel: "noopener noreferrer", textContent: "GitHub Profile ↗" })
+    ]),
+    buildControlsFragment(ctx)
+  ]);
+
+  const topTiles = el("div", { className: "d-bento-mosaic" }, [
+    el("div", { className: "bento-tile bento-span-5 bento-hero-tile" }, [
+      el("span", { className: "tag-pill", textContent: `4/10 ${skin.name}` }),
+      el("h2", { textContent: data.profile.headline }),
+      el("p", { textContent: "Every refresh serves a different site layout. Switch designs or run shell commands inside the console tile." }),
+      el("div", { className: "tag-wrap" }, data.skillGroups[0].items.map((item) => el("span", { className: "tag-pill", textContent: item })))
+    ]),
+    el("div", { className: "bento-tile bento-span-7 bento-shell-tile" }, [
+      buildTerminalBox(ctx, { title: skin.chromeTitle, compact: true, quickCmds: ["help", "ui random", "projects", "clear"] })
+    ])
+  ]);
+
+  const projectTiles = el("section", { id: "bento-projects", className: "d-bento-section" }, [
+    el("div", { className: "section-head" }, [
+      el("h2", { textContent: "Featured Bento Matrix" }),
+      buildFilterPills(ctx)
+    ]),
+    el("div", { className: "d-bento-cards" }, list.map((p, i) =>
+      el("article", { className: `bento-tile d-bento-card${i === 0 ? " is-wide" : ""}` }, [
+        el("div", { className: "card-top" }, [
+          el("span", { className: "tag-pill", textContent: p.source === "github" ? "GitHub" : "Workspace" }),
+          el("span", { className: "muted-meta", textContent: p.language })
+        ]),
+        el("h3", { textContent: p.title }),
+        el("p", { textContent: p.summary }),
+        el("div", { className: "card-bottom" }, [
+          el("button", { type: "button", className: "ctrl-btn", textContent: "Inspect", onClick: () => actions.openProject(p.slug) }),
+          p.url ? el("a", { href: p.url, target: "_blank", rel: "noopener noreferrer", textContent: "Repo ↗" }) : null
+        ])
+      ])
+    ))
+  ]);
+
+  const stackTiles = el("section", { id: "bento-stack", className: "d-bento-section" }, [
+    el("h2", { textContent: "Capabilities & Platforms" }),
+    el("div", { className: "d-bento-stack-grid" }, data.skillGroups.map((g) =>
+      el("div", { className: "bento-tile" }, [
+        el("h3", { textContent: g.group }),
+        el("div", { className: "tag-wrap" }, g.items.map((i) => el("span", { className: "tag-pill", textContent: i })))
+      ])
+    ))
+  ]);
+
+  return el("div", { className: "design-shell design-bento" }, [
+    sidebar,
+    el("main", { className: "d-bento-main" }, [topTiles, projectTiles, stackTiles])
+  ]);
+}
+
+/* ============================================================
+   5. IDE — 3-Pane Code Editor Workbench
+   ============================================================ */
+function buildIdeFileContents(ctx, fileKey) {
+  const { data } = ctx;
+  if (fileKey === "about.md") {
+    return [
+      `# ${data.profile.displayName} (${data.profile.handle})`,
+      `// ${data.profile.headline}`,
+      "",
+      `export const profile = {`,
+      `  handle: "${data.profile.handle}",`,
+      `  domain: "https://${data.profile.domain}",`,
+      `  github: "${data.profile.githubUrl}",`,
+      `  version: "${data.appMeta.version}",`,
+      `  summary: "${data.profile.bio}"`,
+      `};`
+    ];
+  }
+  if (fileKey === "skills.json") {
+    return JSON.stringify(
+      Object.fromEntries(data.skillGroups.map((g) => [g.group, g.items])),
+      null,
+      2
+    ).split("\n");
+  }
+  const proj = data.projects.find((p) => p.slug === fileKey) || data.projects[0];
+  return [
+    `// File: ~/11100010/projects/${proj.slug}.ts`,
+    `// Source: ${proj.source.toUpperCase()} | Language: ${proj.language}`,
+    "",
+    `export const ${proj.slug.replace(/[^a-zA-Z0-9_]/g, "_")} = {`,
+    `  title: ${JSON.stringify(proj.title)},`,
+    `  category: ${JSON.stringify(proj.category)},`,
+    proj.url ? `  repository: ${JSON.stringify(proj.url)},` : `  workspace: "~/AGY0/${proj.slug}",`,
+    `  summary: ${JSON.stringify(proj.summary)},`,
+    `  highlights: [`,
+    ...proj.highlights.map((h) => `    ${JSON.stringify(h)},`),
+    `  ],`,
+    `  tags: ${JSON.stringify(proj.tags)}`,
+    `};`
+  ];
+}
+
+function renderIdeDesign(ctx) {
+  const { data, state, actions, skin } = ctx;
+  const activeFile = state.ideFile || "about.md";
+  const codeLines = buildIdeFileContents(ctx, activeFile);
+  const activeProject = data.projects.find((p) => p.slug === activeFile);
+
+  const titlebar = el("header", { className: "d-ide-titlebar" }, [
+    el("div", { className: "d-ide-brand" }, [
+      el("span", { className: "d-ide-logo", textContent: "{ }" }),
+      el("span", { textContent: `${data.profile.domain} — Code Workbench [5/10 ${skin.name}]` })
+    ]),
+    buildControlsFragment(ctx)
+  ]);
+
+  const explorer = el("aside", { className: "d-ide-explorer" }, [
+    el("div", { className: "d-ide-pane-title", textContent: "EXPLORER: 11100010" }),
+    el("button", {
+      type: "button",
+      className: `d-ide-tree-item${activeFile === "about.md" ? " is-active" : ""}`,
+      textContent: "📄 about.md",
+      onClick: () => actions.setIdeFile("about.md")
+    }),
+    el("button", {
+      type: "button",
+      className: `d-ide-tree-item${activeFile === "skills.json" ? " is-active" : ""}`,
+      textContent: "🔧 skills.json",
+      onClick: () => actions.setIdeFile("skills.json")
+    }),
+    el("div", { className: "d-ide-folder", textContent: "▾ 📁 projects/" }),
+    el("div", { className: "d-ide-tree-list" }, data.projects.map((p) =>
+      el("button", {
+        type: "button",
+        className: `d-ide-tree-item is-nested${activeFile === p.slug ? " is-active" : ""}`,
+        textContent: `TS ${p.slug}.ts`,
+        onClick: () => actions.setIdeFile(p.slug)
+      })
+    ))
+  ]);
+
+  const editorTabs = el("div", { className: "d-ide-tabs" }, [
+    el("span", {
+      className: "d-ide-tab is-active",
+      textContent: activeFile.includes(".") ? activeFile : `projects/${activeFile}.ts`
+    }),
+    activeProject
+      ? el("button", {
+          type: "button",
+          className: "ctrl-btn",
+          textContent: "Preview Modal",
+          onClick: () => actions.openProject(activeProject.slug)
+        })
+      : null,
+    activeProject?.url
+      ? el("a", {
+          className: "ctrl-btn",
+          href: activeProject.url,
+          target: "_blank",
+          rel: "noopener noreferrer",
+          textContent: "Open GitHub ↗"
+        })
+      : null
+  ]);
+
+  const editorBuffer = el("div", { className: "d-ide-buffer" }, codeLines.map((lineText, idx) =>
+    el("div", { className: "d-ide-line" }, [
+      el("span", { className: "d-ide-ln", textContent: String(idx + 1) }),
+      el("code", { className: "d-ide-code", textContent: lineText || " " })
+    ])
+  ));
+
+  const mainCol = el("div", { className: "d-ide-maincol" }, [
+    el("div", { className: "d-ide-editor" }, [editorTabs, editorBuffer]),
+    el("div", { className: "d-ide-bottom" }, [
+      buildTerminalBox(ctx, { title: "TERMINAL — zsh", compact: true, quickCmds: ["help", "ui random", "projects", "cat about.txt", "clear"] })
+    ])
+  ]);
+
+  const statusbar = el("footer", { className: "d-ide-statusbar" }, [
+    el("span", { textContent: `main*  |  ${data.projects.length} projects  |  UTF-8` }),
+    el("span", { textContent: `Ln ${codeLines.length}, Col 1  |  v${data.appMeta.version}` })
+  ]);
+
+  return el("div", { className: "design-shell design-ide" }, [
+    titlebar,
+    el("div", { className: "d-ide-workbench" }, [explorer, mainCol]),
+    statusbar
+  ]);
+}
+
+/* ============================================================
+   6. SLIDES — Full-Viewport Presentation Deck
+   ============================================================ */
+function renderSlidesDesign(ctx) {
+  const { data, state, actions, skin } = ctx;
+  const totalSlides = 5;
+  const idx = Math.max(0, Math.min(totalSlides - 1, Number(state.slideIndex) || 0));
+
+  const topbar = el("header", { className: "d-slides-bar" }, [
+    el("span", { className: "d-slides-kicker", textContent: `DECK 6/10 • ${skin.name} • SLIDE 0${idx + 1}/0${totalSlides}` }),
+    buildControlsFragment(ctx)
+  ]);
+
+  let slideNode;
+  if (idx === 0) {
+    slideNode = el("div", { className: "d-slide-card is-cover" }, [
+      el("span", { className: "tag-pill", textContent: `${data.profile.domain} • v${data.appMeta.version}` }),
+      el("h1", { className: "d-slide-hero", textContent: `${data.profile.displayName} (${data.profile.handle})` }),
+      el("p", { className: "d-slide-sub", textContent: data.profile.headline }),
+      el("p", { className: "d-slide-body", textContent: data.profile.bio }),
+      el("div", { className: "d-slide-cta" }, [
+        el("button", { type: "button", className: "ctrl-btn ctrl-accent", textContent: "Next: Selected Builds →", onClick: () => actions.setSlide(1) }),
+        el("a", { className: "ctrl-btn", href: data.profile.githubUrl, target: "_blank", rel: "noopener noreferrer", textContent: "GitHub ↗" })
+      ])
+    ]);
+  } else if (idx === 1) {
+    const featured = data.projects.filter((p) => p.source === "workspace");
+    slideNode = el("div", { className: "d-slide-card" }, [
+      el("h2", { textContent: "02 // Systems, Crypto & Wearable Builds" }),
+      el("div", { className: "d-slide-grid" }, featured.map((p) =>
+        el("div", { className: "d-slide-item" }, [
+          el("strong", { textContent: p.title }),
+          el("span", { className: "muted-meta", textContent: p.language }),
+          el("p", { textContent: p.summary }),
+          el("button", { type: "button", className: "link-btn", textContent: "Inspect →", onClick: () => actions.openProject(p.slug) })
+        ])
+      ))
+    ]);
+  } else if (idx === 2) {
+    const gh = data.projects.filter((p) => p.source === "github");
+    slideNode = el("div", { className: "d-slide-card" }, [
+      el("h2", { textContent: "03 // Open Source GitHub Repositories" }),
+      el("div", { className: "d-slide-grid" }, gh.map((p) =>
+        el("div", { className: "d-slide-item" }, [
+          el("strong", { textContent: p.title }),
+          el("span", { className: "muted-meta", textContent: p.language }),
+          el("p", { textContent: p.summary }),
+          el("a", { href: p.url, target: "_blank", rel: "noopener noreferrer", textContent: "Open Repo ↗" })
+        ])
+      ))
+    ]);
+  } else if (idx === 3) {
+    slideNode = el("div", { className: "d-slide-card" }, [
+      el("h2", { textContent: "04 // Technical Stack & Platforms" }),
+      el("div", { className: "d-slide-grid" }, data.skillGroups.map((g) =>
+        el("div", { className: "d-slide-item" }, [
+          el("strong", { textContent: g.group }),
+          el("div", { className: "tag-wrap" }, g.items.map((i) => el("span", { className: "tag-pill", textContent: i })))
+        ])
+      ))
+    ]);
+  } else {
+    slideNode = el("div", { className: "d-slide-card" }, [
+      el("h2", { textContent: "05 // Interactive Shell & Controls" }),
+      buildTerminalBox(ctx, { title: "PRESENTATION SHELL", quickCmds: ["help", "ui random", "projects", "whoami", "clear"] })
+    ]);
+  }
+
+  // Keep terminal input mounted on non-shell slides via compact footer bar so commands always work
+  const hiddenShellMount = idx !== 4
+    ? el("div", { className: "d-slide-mini-shell" }, [
+        buildTerminalBox(ctx, { title: "QUICK SHELL", compact: true, quickCmds: ["ui random", "help", "projects"] })
+      ])
+    : null;
+
+  const deckControls = el("footer", { className: "d-slides-footer" }, [
+    el("button", {
+      type: "button",
+      className: "ctrl-btn",
+      textContent: "← Prev",
+      disabled: idx === 0 ? "disabled" : null,
+      onClick: () => actions.setSlide(Math.max(0, idx - 1))
+    }),
+    el("div", { className: "d-slide-dots" }, Array.from({ length: totalSlides }, (_, i) =>
+      el("button", {
+        type: "button",
+        className: `d-slide-dot${i === idx ? " is-active" : ""}`,
+        "aria-label": `Go to slide ${i + 1}`,
+        textContent: `0${i + 1}`,
+        onClick: () => actions.setSlide(i)
+      })
+    )),
+    el("button", {
+      type: "button",
+      className: "ctrl-btn",
+      textContent: "Next →",
+      disabled: idx === totalSlides - 1 ? "disabled" : null,
+      onClick: () => actions.setSlide(Math.min(totalSlides - 1, idx + 1))
+    })
+  ]);
+
+  return el("div", { className: "design-shell design-slides" }, [
+    topbar,
+    el("main", { className: "d-slides-stage" }, [slideNode, hiddenShellMount]),
+    deckControls
+  ]);
+}
+
+/* ============================================================
+   7. KANBAN — 4-Column Project Board + Search & Shell Drawer
+   ============================================================ */
+function renderKanbanDesign(ctx) {
+  const { data, state, actions, skin } = ctx;
+  const query = (state.kanbanQuery || "").trim().toLowerCase();
+  const drawerOpen = state.kanbanDrawerOpen !== false;
+  const columns = data.categories.filter((c) => c.id !== "all");
+
+  const header = el("header", { className: "d-kanban-bar" }, [
+    el("div", { className: "d-kanban-title" }, [
+      el("strong", { textContent: `${data.profile.displayName} // Project Board` }),
+      el("span", { className: "tag-pill", textContent: `7/10 ${skin.name}` })
+    ]),
+    el("div", { className: "d-kanban-tools" }, [
+      el("input", {
+        type: "search",
+        className: "d-kanban-search",
+        value: state.kanbanQuery || "",
+        placeholder: "Filter board cards...",
+        "aria-label": "Filter board cards",
+        onInput: (e) => actions.setKanbanQuery(e.target.value)
+      }),
+      el("button", {
+        type: "button",
+        className: "ctrl-btn",
+        textContent: drawerOpen ? "Hide Shell" : "Show Shell",
+        onClick: () => actions.toggleKanbanDrawer()
+      }),
+      buildControlsFragment(ctx)
+    ])
+  ]);
+
+  const board = el("main", { className: "d-kanban-board" }, columns.map((col) => {
+    const items = data.projects.filter((p) => {
+      if (p.category !== col.id) return false;
+      if (!query) return true;
+      return `${p.title} ${p.language} ${p.summary} ${p.tags.join(" ")}`.toLowerCase().includes(query);
+    });
+    return el("section", { className: "d-kanban-col" }, [
+      el("div", { className: "d-kanban-colhead" }, [
+        el("span", { textContent: col.label }),
+        el("span", { className: "tag-pill", textContent: String(items.length) })
+      ]),
+      el("div", { className: "d-kanban-list" }, items.map((p) =>
+        el("article", { className: "d-kanban-card" }, [
+          el("div", { className: "card-top" }, [
+            el("span", { className: "tag-pill", textContent: p.language }),
+            p.url ? el("a", { href: p.url, target: "_blank", rel: "noopener noreferrer", textContent: "GH ↗" }) : null
+          ]),
+          el("h3", { textContent: p.title }),
+          el("p", { textContent: p.summary }),
+          el("button", { type: "button", className: "link-btn", textContent: "Open Spec →", onClick: () => actions.openProject(p.slug) })
+        ])
+      ))
+    ]);
+  }));
+
+  const drawer = el("section", { className: `d-kanban-drawer${drawerOpen ? "" : " is-collapsed"}` }, [
+    buildTerminalBox(ctx, { title: "KANBAN SHELL DRAWER", compact: true, quickCmds: ["help", "ui random", "skills", "clear"] })
+  ]);
+
+  return el("div", { className: "design-shell design-kanban" }, [header, board, drawer]);
+}
+
+/* ============================================================
+   8. CYBERHUD — 3-Column Sci-Fi Cockpit & Target Lock
+   ============================================================ */
+function renderCyberHudDesign(ctx) {
+  const { data, state, actions, skin } = ctx;
+  const target = data.projects.find((p) => p.slug === state.selectedSlug) || data.projects[0];
+
+  const topbar = el("header", { className: "d-hud-bar" }, [
+    el("div", { className: "d-hud-id" }, [
+      el("span", { className: "pulse-dot" }),
+      el("strong", { textContent: `UNIT // ${data.profile.handle}` }),
+      el("span", { className: "muted-meta", textContent: `8/10 ${skin.name}` })
+    ]),
+    buildControlsFragment(ctx)
+  ]);
+
+  const leftVitals = el("aside", { className: "d-hud-panel" }, [
+    el("h2", { className: "d-hud-heading", textContent: "SYSTEM VITALS" }),
+    el("p", { className: "d-hud-bio", textContent: data.profile.bio }),
+    ...data.skillGroups.map((g, i) =>
+      el("div", { className: "d-hud-gauge" }, [
+        el("div", { className: "d-hud-gauge-row" }, [
+          el("span", { textContent: g.group }),
+          el("span", { textContent: `${84 + ((i * 4) % 15)}%` })
+        ]),
+        el("div", { className: "d-hud-meter" }, el("div", { className: "d-hud-fill", style: `width:${84 + ((i * 4) % 15)}%` })),
+        el("div", { className: "muted-meta", textContent: g.items.join(" / ") })
+      ])
+    )
+  ]);
+
+  const centerSchematic = el("section", { className: "d-hud-center" }, [
+    el("div", { className: "d-hud-panel d-hud-target" }, [
+      el("div", { className: "d-hud-heading-row" }, [
+        el("h2", { className: "d-hud-heading", textContent: `TARGET LOCK // ${target.slug.toUpperCase()}` }),
+        el("span", { className: "tag-pill", textContent: target.language })
+      ]),
+      el("h3", { className: "d-hud-target-title", textContent: target.title }),
+      el("p", { textContent: target.summary }),
+      el("ul", { className: "d-hud-list" }, target.highlights.map((h) => el("li", { textContent: h }))),
+      el("div", { className: "d-hud-actions" }, [
+        el("button", { type: "button", className: "ctrl-btn ctrl-accent", textContent: "Open Schematic Modal", onClick: () => actions.openProject(target.slug) }),
+        target.url ? el("a", { className: "ctrl-btn", href: target.url, target: "_blank", rel: "noopener noreferrer", textContent: "GitHub Uplink ↗" }) : null
+      ])
+    ]),
+    buildTerminalBox(ctx, { title: skin.chromeTitle, compact: true, quickCmds: ["help", "ui random", "projects", "clear"] })
+  ]);
+
+  const rightRoster = el("aside", { className: "d-hud-panel" }, [
+    el("h2", { className: "d-hud-heading", textContent: `TARGET ROSTER (${data.projects.length})` }),
+    el("div", { className: "d-hud-roster" }, data.projects.map((p, i) =>
+      el("button", {
+        type: "button",
+        className: `d-hud-roster-btn${p.slug === target.slug ? " is-locked" : ""}`,
+        onClick: () => actions.selectSlug(p.slug)
+      }, [
+        el("span", { textContent: `${String(i + 1).padStart(2, "0")} ${p.title}` }),
+        el("span", { className: "muted-meta", textContent: p.language })
+      ])
+    ))
+  ]);
+
+  return el("div", { className: "design-shell design-cyberhud" }, [
+    topbar,
+    el("main", { className: "d-hud-grid" }, [leftVitals, centerSchematic, rightRoster])
+  ]);
+}
+
+/* ============================================================
+   9. TIMELINE — Swiss Split-Pane Index & Sticky Reader
+   ============================================================ */
+function renderTimelineDesign(ctx) {
+  const { data, state, actions, skin } = ctx;
+  const list = filteredProjects(ctx);
+  const selected = list.find((p) => p.slug === state.selectedSlug) || list[0] || data.projects[0];
+
+  const header = el("header", { className: "d-split-bar" }, [
+    el("div", { className: "d-split-brand" }, [
+      el("h1", { textContent: `${data.profile.displayName} — ${data.profile.handle}` }),
+      el("span", { className: "muted-meta", textContent: `9/10 ${skin.name} • ${data.profile.headline}` })
+    ]),
+    buildControlsFragment(ctx)
+  ]);
+
+  const leftIndex = el("section", { className: "d-split-index" }, [
+    el("div", { className: "d-split-filterhead" }, [
+      el("h2", { textContent: "INDEX" }),
+      buildFilterPills(ctx)
+    ]),
+    el("div", { className: "d-split-rows" }, list.map((p, i) =>
+      el("button", {
+        type: "button",
+        className: `d-split-row${p.slug === selected.slug ? " is-selected" : ""}`,
+        onClick: () => actions.selectSlug(p.slug)
+      }, [
+        el("span", { className: "d-split-num", textContent: String(i + 1).padStart(2, "0") }),
+        el("span", { className: "d-split-title", textContent: p.title }),
+        el("span", { className: "d-split-lang", textContent: p.language })
+      ])
+    ))
+  ]);
+
+  const rightReader = el("aside", { className: "d-split-reader" }, [
+    el("div", { className: "d-split-sheet" }, [
+      el("span", { className: "muted-meta", textContent: `${selected.source.toUpperCase()} • ${selected.language}` }),
+      el("h2", { textContent: selected.title }),
+      el("p", { textContent: selected.summary }),
+      el("ul", {}, selected.highlights.map((h) => el("li", { textContent: h }))),
+      el("div", { className: "tag-wrap" }, selected.tags.map((t) => el("span", { className: "tag-pill", textContent: t }))),
+      el("div", { className: "d-split-actions" }, [
+        el("button", { type: "button", className: "ctrl-btn", textContent: "Expand Modal", onClick: () => actions.openProject(selected.slug) }),
+        selected.url ? el("a", { className: "ctrl-btn", href: selected.url, target: "_blank", rel: "noopener noreferrer", textContent: "Repository ↗" }) : null
+      ])
+    ]),
+    buildTerminalBox(ctx, { title: "MINIMAL SHELL", compact: true, quickCmds: ["help", "ui random", "skills", "clear"] })
+  ]);
+
+  return el("div", { className: "design-shell design-timeline" }, [
+    header,
+    el("main", { className: "d-split-main" }, [leftIndex, rightReader])
+  ]);
+}
+
+/* ============================================================
+   10. ZINE — Neo-Brutalist Poster Wall + Floating Dock
+   ============================================================ */
+function renderZineDesign(ctx) {
+  const { data, actions, skin } = ctx;
+  const list = filteredProjects(ctx);
+
+  const posterHero = el("header", { className: "d-zine-hero" }, [
+    el("div", { className: "d-zine-toprow" }, [
+      el("span", { className: "d-zine-stamp", textContent: `ISSUE 10/10 // ${skin.name.toUpperCase()}` }),
+      buildControlsFragment(ctx)
+    ]),
+    el("h1", { className: "d-zine-mega", textContent: data.profile.handle }),
+    el("div", { className: "d-zine-subgrid" }, [
+      el("p", { textContent: `${data.profile.displayName} — ${data.profile.headline}. ${data.profile.bio}` }),
+      el("div", { className: "d-zine-badges" }, [
+        el("span", { className: "d-zine-sticker", textContent: `${data.projects.length} BUILDS` }),
+        el("span", { className: "d-zine-sticker is-alt", textContent: "10 RANDOM UIS" }),
+        el("a", { className: "d-zine-sticker", href: data.profile.githubUrl, target: "_blank", rel: "noopener noreferrer", textContent: "GITHUB ↗" })
+      ])
+    ])
+  ]);
+
+  const zineWall = el("main", { className: "d-zine-wall" }, [
+    el("div", { className: "d-zine-filterbar" }, [
+      el("h2", { textContent: "CATALOGUE" }),
+      buildFilterPills(ctx)
+    ]),
+    el("div", { className: "d-zine-rows" }, list.map((p, i) =>
+      el("article", { className: "d-zine-item" }, [
+        el("span", { className: "d-zine-index", textContent: `#${String(i + 1).padStart(2, "0")}` }),
+        el("div", { className: "d-zine-content" }, [
+          el("h3", { textContent: p.title }),
+          el("p", { textContent: p.summary })
+        ]),
+        el("div", { className: "d-zine-actions" }, [
+          el("span", { className: "tag-pill", textContent: p.language }),
+          el("button", { type: "button", className: "ctrl-btn", textContent: "INSPECT", onClick: () => actions.openProject(p.slug) }),
+          p.url ? el("a", { className: "ctrl-btn ctrl-accent", href: p.url, target: "_blank", rel: "noopener noreferrer", textContent: "REPO ↗" }) : null
+        ])
+      ])
+    ))
+  ]);
+
+  const bottomDock = el("section", { className: "d-zine-dock" }, [
+    buildTerminalBox(ctx, { title: "ZINE COMMAND DOCK", compact: true, quickCmds: ["help", "ui random", "whoami", "clear"] })
+  ]);
+
+  return el("div", { className: "design-shell design-zine" }, [posterHero, zineWall, bottomDock]);
+}
+
+function renderDesignLayout(designId, ctx) {
+  switch (designId) {
+    case "terminal":
+      return renderTerminalDesign(ctx);
+    case "newspaper":
+      return renderNewspaperDesign(ctx);
+    case "os_desktop":
+      return renderOsDesktopDesign(ctx);
+    case "bento":
+      return renderBentoDesign(ctx);
+    case "ide":
+      return renderIdeDesign(ctx);
+    case "slides":
+      return renderSlidesDesign(ctx);
+    case "kanban":
+      return renderKanbanDesign(ctx);
+    case "cyberhud":
+      return renderCyberHudDesign(ctx);
+    case "timeline":
+      return renderTimelineDesign(ctx);
+    case "zine":
+      return renderZineDesign(ctx);
+    default:
+      return renderTerminalDesign(ctx);
+  }
+}
+
+
 const STORAGE_KEY = "11100010_terminal_prefs_v1";
 const LAST_UI_KEY = "11100010_last_ui_v1";
 
@@ -2282,7 +2915,15 @@ const state = {
   pinnedUi: null,
   uiSelectionReason: "random",
   history: [],
-  historyIndex: -1
+  historyIndex: -1,
+  terminalBuffer: [],
+  selectedSlug: PROJECTS[0].slug,
+  ideFile: "about.md",
+  slideIndex: 0,
+  osActiveWindow: "projects",
+  osStartOpen: false,
+  kanbanQuery: "",
+  kanbanDrawerOpen: true
 };
 
 const validUiIds = UI_SKINS.map((s) => s.id);
@@ -2299,7 +2940,7 @@ function writeStorage(storage, key, value) {
   try {
     storage.setItem(key, value);
   } catch {
-    // Ignore storage quota / privacy mode failures.
+    // Ignore storage quota or private mode restrictions.
   }
 }
 
@@ -2350,66 +2991,22 @@ function initializeUiSelection() {
   writeStorage(localStorage, LAST_UI_KEY, state.activeUi);
 }
 
-function applyAppearance() {
+function seedWelcomeBanner() {
   const skin = findUiSkin(UI_SKINS, state.activeUi) || UI_SKINS[0];
-  document.documentElement.setAttribute("data-ui", skin.id);
-  document.documentElement.setAttribute("data-theme", state.theme);
-  document.documentElement.setAttribute("data-scanlines", state.scanlines);
-
-  const uiSelect = document.getElementById("ui-select");
-  if (uiSelect) {
-    uiSelect.value = skin.id;
-  }
-
-  const uiBadge = document.getElementById("ui-badge");
-  if (uiBadge) {
-    uiBadge.textContent = `${skin.number}/${UI_SKINS.length} ${skin.name}`;
-  }
-
-  const chromeTitle = document.getElementById("terminal-chrome-title");
-  if (chromeTitle) {
-    chromeTitle.textContent = skin.chromeTitle;
-  }
-
-  const heroUiNote = document.getElementById("hero-ui-note");
-  if (heroUiNote) {
-    const modeLabel = state.uiSelectionReason === "query"
-      ? "selected via ?ui= URL parameter"
-      : state.pinnedUi
-        ? "pinned in preferences"
-        : "randomly served on visit (refresh or Shuffle for another)";
-    heroUiNote.textContent = `Active UI [${skin.number}/${UI_SKINS.length}]: ${skin.name} — ${skin.tagline} (${modeLabel}).`;
-  }
-
-  const themeBtn = document.getElementById("btn-theme");
-  if (themeBtn) {
-    themeBtn.textContent = state.theme === "dark" ? "Theme: Dark" : "Theme: Light";
-    themeBtn.setAttribute("aria-pressed", String(state.theme === "light"));
-  }
-
-  const crtBtn = document.getElementById("btn-scanlines");
-  if (crtBtn) {
-    crtBtn.textContent = state.scanlines === "on" ? "CRT: On" : "CRT: Off";
-    crtBtn.setAttribute("aria-pressed", String(state.scanlines === "on"));
-  }
+  state.terminalBuffer = [
+    { text: `${PROFILE.promptHost} — Personal Site & Shell v${APP_META.version}`, tone: "accent" },
+    { text: `Serving Design [${skin.number}/${UI_SKINS.length}]: ${skin.name} (${skin.id}) — ${skin.tagline}`, tone: "amber" },
+    { text: `Domain: ${PROFILE.siteUrl} | GitHub: ${PROFILE.githubUrl}`, tone: "muted" },
+    { text: `Type "help" for commands, "ui list" to inspect all 10 designs, or "ui random" to shuffle.`, tone: "muted" },
+    { text: "" }
+  ];
 }
 
-function populateUiSelect() {
-  const uiSelect = document.getElementById("ui-select");
-  if (!uiSelect) return;
-  uiSelect.innerHTML = "";
-  for (const skin of UI_SKINS) {
-    const opt = document.createElement("option");
-    opt.value = skin.id;
-    opt.textContent = `${skin.number}/10 ${skin.name}`;
-    uiSelect.appendChild(opt);
-  }
-}
-
-function appendTerminalLines(lines) {
+function flushTerminalBuffer() {
   const output = document.getElementById("terminal-output");
   if (!output) return;
-  for (const entry of lines) {
+  output.innerHTML = "";
+  for (const entry of state.terminalBuffer) {
     const div = document.createElement("div");
     div.className = `term-line tone-${entry.tone || "normal"}`;
     div.textContent = entry.text;
@@ -2418,15 +3015,12 @@ function appendTerminalLines(lines) {
   output.scrollTop = output.scrollHeight;
 }
 
-function printWelcomeBanner() {
-  const skin = findUiSkin(UI_SKINS, state.activeUi) || UI_SKINS[0];
-  appendTerminalLines([
-    { text: `${PROFILE.promptHost} — Personal Site & Terminal Shell v${APP_META.version}`, tone: "accent" },
-    { text: `Active UI [${skin.number}/${UI_SKINS.length}]: ${skin.name} (${skin.id}) — ${skin.tagline}`, tone: "amber" },
-    { text: `Hosted at ${PROFILE.siteUrl} | GitHub: ${PROFILE.githubUrl}`, tone: "muted" },
-    { text: `Type "help" for commands, "ui list" to see all 10 UIs, or "ui random" to shuffle.`, tone: "muted" },
-    { text: "" }
-  ]);
+function appendTerminalLines(lines) {
+  state.terminalBuffer.push(...lines);
+  if (state.terminalBuffer.length > 300) {
+    state.terminalBuffer = state.terminalBuffer.slice(-300);
+  }
+  flushTerminalBuffer();
 }
 
 function exportConfigFile() {
@@ -2443,394 +3037,18 @@ function exportConfigFile() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `11100010-terminal-config-v${APP_META.version}.json`;
+  a.download = `11100010-config-v${APP_META.version}.json`;
   document.body.appendChild(a);
   a.click();
   a.remove();
   URL.revokeObjectURL(url);
 }
 
-function switchUi(nextId, reason = "manual") {
-  const skin = findUiSkin(UI_SKINS, nextId);
-  if (!skin) return;
-  state.activeUi = skin.id;
-  state.uiSelectionReason = reason;
-  writeStorage(localStorage, LAST_UI_KEY, skin.id);
-  applyAppearance();
-}
-
-function runShellCommand(rawCommand) {
-  const trimmed = rawCommand.trim();
-  if (!trimmed) return;
-
-  appendTerminalLines([{ text: `${PROFILE.promptHost}:~$ ${trimmed}`, tone: "cmd" }]);
-  if (state.history[state.history.length - 1] !== trimmed) {
-    state.history.push(trimmed);
-    if (state.history.length > 50) state.history.shift();
-  }
-  state.historyIndex = state.history.length;
-  savePreferences();
-
-  const result = executeCommand(trimmed, { data: siteData, state });
-  if (result.lines.length > 0) {
-    appendTerminalLines(result.lines);
-  }
-
-  for (const effect of result.effects) {
-    if (effect.type === "clear") {
-      const output = document.getElementById("terminal-output");
-      if (output) output.innerHTML = "";
-    } else if (effect.type === "ui") {
-      switchUi(effect.value, "manual");
-    } else if (effect.type === "pinUi") {
-      state.pinnedUi = effect.value;
-      state.uiSelectionReason = effect.value ? "pinned" : "random";
-      applyAppearance();
-      savePreferences();
-    } else if (effect.type === "theme") {
-      state.theme = effect.value;
-      applyAppearance();
-      savePreferences();
-    } else if (effect.type === "scanlines") {
-      state.scanlines = effect.value;
-      applyAppearance();
-      savePreferences();
-    } else if (effect.type === "filter") {
-      state.activeCategory = effect.value;
-      renderFilters();
-      renderProjects();
-      savePreferences();
-    } else if (effect.type === "openModal") {
-      if (effect.target === "changelog") {
-        openChangelogModal();
-      } else if (effect.target === "project") {
-        openProjectModal(effect.slug);
-      }
-    } else if (effect.type === "openUrl") {
-      window.open(effect.url, "_blank", "noopener,noreferrer");
-    } else if (effect.type === "exportConfig") {
-      exportConfigFile();
-    }
-  }
-}
-
-function renderFilters() {
-  const container = document.getElementById("filter-tabs");
-  if (!container) return;
-  container.innerHTML = "";
-  for (const cat of CATEGORIES) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = `filter-btn${state.activeCategory === cat.id ? " active" : ""}`;
-    btn.textContent = cat.label;
-    btn.addEventListener("click", () => {
-      state.activeCategory = cat.id;
-      renderFilters();
-      renderProjects();
-      savePreferences();
-    });
-    container.appendChild(btn);
-  }
-}
-
-function renderProjects() {
-  const grid = document.getElementById("projects-grid");
-  if (!grid) return;
-  grid.innerHTML = "";
-
-  const list = state.activeCategory === "all"
-    ? PROJECTS
-    : PROJECTS.filter((p) => p.category === state.activeCategory);
-
-  for (const project of list) {
-    const card = document.createElement("article");
-    card.className = "project-card";
-
-    const top = document.createElement("div");
-    const metaRow = document.createElement("div");
-    metaRow.className = "card-top";
-
-    const badge = document.createElement("span");
-    badge.className = `card-source${project.source === "github" ? " is-github" : ""}`;
-    badge.textContent = project.source === "github" ? "GitHub" : "Workspace";
-
-    const lang = document.createElement("span");
-    lang.className = "card-lang";
-    lang.textContent = project.language;
-
-    metaRow.append(badge, lang);
-
-    const title = document.createElement("h3");
-    title.className = "card-title";
-    title.textContent = project.title;
-
-    const summary = document.createElement("p");
-    summary.className = "card-summary";
-    summary.textContent = project.summary;
-
-    top.append(metaRow, title, summary);
-
-    const bottom = document.createElement("div");
-    const tags = document.createElement("div");
-    tags.className = "tag-row";
-    for (const tagText of project.tags) {
-      const span = document.createElement("span");
-      span.className = "tag";
-      span.textContent = tagText;
-      tags.appendChild(span);
-    }
-
-    const actions = document.createElement("div");
-    actions.className = "card-actions";
-
-    const inspectBtn = document.createElement("button");
-    inspectBtn.type = "button";
-    inspectBtn.className = "btn-pill";
-    inspectBtn.textContent = "Inspect";
-    inspectBtn.addEventListener("click", () => openProjectModal(project.slug));
-    actions.appendChild(inspectBtn);
-
-    if (project.url) {
-      const link = document.createElement("a");
-      link.className = "card-link";
-      link.href = project.url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "Repo ↗";
-      actions.appendChild(link);
-    } else {
-      const slugHint = document.createElement("span");
-      slugHint.className = "card-lang";
-      slugHint.textContent = `cat projects/${project.slug}.md`;
-      actions.appendChild(slugHint);
-    }
-
-    bottom.append(tags, actions);
-    card.append(top, bottom);
-    grid.appendChild(card);
-  }
-}
-
-function renderSkills() {
-  const grid = document.getElementById("skills-grid");
-  if (!grid) return;
-  grid.innerHTML = "";
-
-  for (const group of SKILL_GROUPS) {
-    const box = document.createElement("div");
-    box.className = "skill-box";
-
-    const heading = document.createElement("h3");
-    heading.textContent = group.group;
-
-    const list = document.createElement("div");
-    list.className = "skill-list";
-    for (const item of group.items) {
-      const span = document.createElement("span");
-      span.className = "tag";
-      span.textContent = item;
-      list.appendChild(span);
-    }
-
-    box.append(heading, list);
-    grid.appendChild(box);
-  }
-}
-
-function openModal(titleText, buildBodyFn) {
-  const backdrop = document.getElementById("modal-backdrop");
-  const titleEl = document.getElementById("modal-title");
-  const bodyEl = document.getElementById("modal-body");
-  if (!backdrop || !titleEl || !bodyEl) return;
-
-  titleEl.textContent = titleText;
-  bodyEl.innerHTML = "";
-  buildBodyFn(bodyEl);
-  backdrop.hidden = false;
-  document.getElementById("modal-close")?.focus();
-}
-
-function closeModal() {
-  const backdrop = document.getElementById("modal-backdrop");
-  if (backdrop) backdrop.hidden = true;
-}
-
-function openProjectModal(slug) {
-  const project = PROJECTS.find((p) => p.slug === slug);
-  if (!project) return;
-
-  openModal(project.title, (body) => {
-    const meta = document.createElement("p");
-    meta.style.fontFamily = "var(--font-mono)";
-    meta.style.fontSize = "0.82rem";
-    meta.style.color = "var(--text-muted)";
-    meta.textContent = `${project.language} • ${project.source === "github" ? "Public GitHub Repository" : "Local Workspace Project"}`;
-
-    const summary = document.createElement("p");
-    summary.textContent = project.summary;
-
-    const ul = document.createElement("ul");
-    for (const item of project.highlights) {
-      const li = document.createElement("li");
-      li.textContent = item;
-      ul.appendChild(li);
-    }
-
-    body.append(meta, summary, ul);
-
-    if (project.url) {
-      const linkWrap = document.createElement("p");
-      const a = document.createElement("a");
-      a.href = project.url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.textContent = `Open ${project.url} ↗`;
-      linkWrap.appendChild(a);
-      body.appendChild(linkWrap);
-    }
-  });
-}
-
-function openChangelogModal() {
-  openModal(`What's New — v${APP_META.version}`, (body) => {
-    for (const rel of APP_META.releases) {
-      const heading = document.createElement("h3");
-      heading.style.fontFamily = "var(--font-mono)";
-      heading.style.fontSize = "0.95rem";
-      heading.textContent = `v${rel.version} (${rel.date})`;
-      body.appendChild(heading);
-
-      for (const sec of rel.sections) {
-        const sub = document.createElement("strong");
-        sub.textContent = sec.heading;
-        const ul = document.createElement("ul");
-        for (const item of sec.items) {
-          const li = document.createElement("li");
-          li.textContent = item;
-          ul.appendChild(li);
-        }
-        body.append(sub, ul);
-      }
-    }
-  });
-}
-
-function openConfigModal() {
-  openModal("Preferences, UI Pinning & Backup", (body) => {
-    const desc = document.createElement("p");
-    desc.textContent = "By default, each visit randomly serves one of the 10 UIs. You can pin the active UI here, return to random-on-visit mode, or export/import preferences as JSON.";
-
-    const pinActions = document.createElement("div");
-    pinActions.className = "config-actions";
-
-    const status = document.createElement("div");
-    status.className = "status-banner";
-
-    const pinBtn = document.createElement("button");
-    pinBtn.type = "button";
-    pinBtn.className = "btn-pill";
-    const updatePinLabel = () => {
-      pinBtn.textContent = state.pinnedUi === state.activeUi
-        ? `Unpin "${state.activeUi}" (Enable Random)`
-        : `Pin Current UI (${state.activeUi})`;
-    };
-    updatePinLabel();
-    pinBtn.addEventListener("click", () => {
-      if (state.pinnedUi === state.activeUi) {
-        state.pinnedUi = null;
-        state.uiSelectionReason = "random";
-        status.textContent = "Random-on-visit mode restored.";
-      } else {
-        state.pinnedUi = state.activeUi;
-        state.uiSelectionReason = "pinned";
-        status.textContent = `Pinned UI to "${state.activeUi}".`;
-      }
-      status.className = "status-banner";
-      updatePinLabel();
-      applyAppearance();
-      savePreferences();
-    });
-
-    const exportBtn = document.createElement("button");
-    exportBtn.type = "button";
-    exportBtn.className = "btn-pill btn-version";
-    exportBtn.textContent = "Export Config JSON";
-    exportBtn.addEventListener("click", () => {
-      exportConfigFile();
-      status.textContent = "Exported configuration JSON.";
-      status.className = "status-banner";
-    });
-
-    const importLabel = document.createElement("label");
-    importLabel.className = "btn-pill";
-    importLabel.textContent = "Import Config JSON";
-
-    const fileInput = document.createElement("input");
-    fileInput.type = "file";
-    fileInput.accept = "application/json,.json";
-    fileInput.hidden = true;
-    fileInput.addEventListener("change", () => {
-      const file = fileInput.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const validated = validateConfig(JSON.parse(String(reader.result || "")), validUiIds);
-          state.theme = validated.theme;
-          state.scanlines = validated.scanlines;
-          state.history = validated.history;
-          state.historyIndex = state.history.length;
-          state.pinnedUi = validated.pinnedUi;
-          if (validated.pinnedUi) {
-            state.activeUi = validated.pinnedUi;
-            state.uiSelectionReason = "pinned";
-          }
-          if (CATEGORIES.some((c) => c.id === validated.activeCategory)) {
-            state.activeCategory = validated.activeCategory;
-          }
-          updatePinLabel();
-          applyAppearance();
-          renderFilters();
-          renderProjects();
-          savePreferences();
-          status.textContent = "Preferences restored successfully.";
-          status.className = "status-banner";
-        } catch (err) {
-          status.textContent = `Import failed: ${err instanceof Error ? err.message : "Invalid JSON"}`;
-          status.className = "status-banner is-error";
-        }
-      };
-      reader.onerror = () => {
-        status.textContent = "Unable to read selected file.";
-        status.className = "status-banner is-error";
-      };
-      reader.readAsText(file);
-    });
-
-    importLabel.appendChild(fileInput);
-    pinActions.append(pinBtn, exportBtn, importLabel);
-    body.append(desc, pinActions, status);
-  });
-}
-
-function hydrateDynamicMetadata() {
-  const versionBtn = document.getElementById("btn-version");
-  if (versionBtn) {
-    versionBtn.textContent = `v${APP_META.version}`;
-  }
-  const footerMeta = document.getElementById("footer-meta");
-  if (footerMeta) {
-    footerMeta.textContent = `${PROFILE.displayName} (${PROFILE.handle}) • ${PROFILE.domain} • v${APP_META.version} • ${UI_SKINS.length} UIs`;
-  }
-}
-
-function bindEvents() {
+function bindTerminalInput({ focusAfter = false } = {}) {
   const input = document.getElementById("terminal-input");
-  const termWindow = document.getElementById("terminal-body");
+  if (!input) return;
 
-  termWindow?.addEventListener("click", () => input?.focus());
-
-  input?.addEventListener("keydown", (event) => {
+  input.addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
       event.preventDefault();
       const val = input.value;
@@ -2873,54 +3091,365 @@ function bindEvents() {
     }
   });
 
-  document.querySelectorAll("[data-quick-cmd]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const cmd = btn.getAttribute("data-quick-cmd") || "";
-      runShellCommand(cmd);
-      input?.focus();
+  if (focusAfter) input.focus();
+}
+
+function renderApp({ preserveInputFocus = false } = {}) {
+  const skin = findUiSkin(UI_SKINS, state.activeUi) || UI_SKINS[0];
+  document.documentElement.setAttribute("data-ui", skin.id);
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.documentElement.setAttribute("data-scanlines", state.scanlines);
+
+  const root = document.getElementById("app-root");
+  if (!root) return;
+
+  const actions = {
+    switchUi: (nextId, reason = "manual") => {
+      const nextSkin = findUiSkin(UI_SKINS, nextId);
+      if (!nextSkin) return;
+      state.activeUi = nextSkin.id;
+      state.uiSelectionReason = reason;
+      writeStorage(localStorage, LAST_UI_KEY, nextSkin.id);
+      renderApp();
+    },
+    shuffleUi: () => {
+      const picked = pickRandomUi(UI_SKINS, { excludeId: state.activeUi });
+      state.activeUi = picked.id;
+      state.uiSelectionReason = "random";
+      writeStorage(localStorage, LAST_UI_KEY, picked.id);
+      state.terminalBuffer.push({
+        text: `Shuffled Design -> [${picked.number}/${UI_SKINS.length}] ${picked.name} (${picked.id})`,
+        tone: "accent"
+      });
+      renderApp();
+    },
+    toggleTheme: () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      savePreferences();
+      renderApp();
+    },
+    setCategory: (catId) => {
+      state.activeCategory = catId;
+      savePreferences();
+      renderApp();
+    },
+    selectSlug: (slug) => {
+      state.selectedSlug = slug;
+      renderApp();
+    },
+    setIdeFile: (fileKey) => {
+      state.ideFile = fileKey;
+      renderApp();
+    },
+    setSlide: (idx) => {
+      state.slideIndex = idx;
+      renderApp();
+    },
+    setOsWindow: (winId) => {
+      state.osActiveWindow = winId;
+      state.osStartOpen = false;
+      renderApp();
+    },
+    toggleOsStart: (forceVal) => {
+      state.osStartOpen = typeof forceVal === "boolean" ? forceVal : !state.osStartOpen;
+      renderApp();
+    },
+    setKanbanQuery: (q) => {
+      state.kanbanQuery = q;
+      const activeEl = document.activeElement;
+      const caret = activeEl && activeEl.classList.contains("d-kanban-search")
+        ? activeEl.selectionStart
+        : null;
+      renderApp();
+      if (caret !== null) {
+        const search = document.querySelector(".d-kanban-search");
+        search?.focus();
+        search?.setSelectionRange(caret, caret);
+      }
+    },
+    toggleKanbanDrawer: () => {
+      state.kanbanDrawerOpen = !state.kanbanDrawerOpen;
+      renderApp();
+    },
+    openProject: (slug) => openProjectModal(slug),
+    openChangelog: () => openChangelogModal(),
+    openConfig: () => openConfigModal(),
+    runCommand: (cmd) => runShellCommand(cmd)
+  };
+
+  root.innerHTML = "";
+  root.appendChild(renderDesignLayout(skin.id, { data: siteData, state, skin, actions }));
+  flushTerminalBuffer();
+  bindTerminalInput({ focusAfter: preserveInputFocus });
+}
+
+function runShellCommand(rawCommand) {
+  const trimmed = rawCommand.trim();
+  if (!trimmed) return;
+
+  appendTerminalLines([{ text: `${PROFILE.promptHost}:~$ ${trimmed}`, tone: "cmd" }]);
+  if (state.history[state.history.length - 1] !== trimmed) {
+    state.history.push(trimmed);
+    if (state.history.length > 50) state.history.shift();
+  }
+  state.historyIndex = state.history.length;
+  savePreferences();
+
+  const result = executeCommand(trimmed, { data: siteData, state });
+  if (result.lines.length > 0) {
+    appendTerminalLines(result.lines);
+  }
+
+  let needsRender = false;
+
+  for (const effect of result.effects) {
+    if (effect.type === "clear") {
+      state.terminalBuffer = [];
+      flushTerminalBuffer();
+    } else if (effect.type === "ui") {
+      const nextSkin = findUiSkin(UI_SKINS, effect.value);
+      if (nextSkin) {
+        state.activeUi = nextSkin.id;
+        state.uiSelectionReason = "manual";
+        writeStorage(localStorage, LAST_UI_KEY, nextSkin.id);
+        needsRender = true;
+      }
+    } else if (effect.type === "pinUi") {
+      state.pinnedUi = effect.value;
+      state.uiSelectionReason = effect.value ? "pinned" : "random";
+      savePreferences();
+      needsRender = true;
+    } else if (effect.type === "theme") {
+      state.theme = effect.value;
+      savePreferences();
+      needsRender = true;
+    } else if (effect.type === "scanlines") {
+      state.scanlines = effect.value;
+      document.documentElement.setAttribute("data-scanlines", state.scanlines);
+      savePreferences();
+    } else if (effect.type === "filter") {
+      state.activeCategory = effect.value;
+      savePreferences();
+      needsRender = true;
+    } else if (effect.type === "openModal") {
+      if (effect.target === "changelog") openChangelogModal();
+      else if (effect.target === "project") openProjectModal(effect.slug);
+    } else if (effect.type === "openUrl") {
+      window.open(effect.url, "_blank", "noopener,noreferrer");
+    } else if (effect.type === "exportConfig") {
+      exportConfigFile();
+    }
+  }
+
+  if (needsRender) {
+    renderApp({ preserveInputFocus: true });
+  }
+}
+
+function openModal(titleText, buildBodyFn) {
+  const backdrop = document.getElementById("modal-backdrop");
+  const titleEl = document.getElementById("modal-title");
+  const bodyEl = document.getElementById("modal-body");
+  if (!backdrop || !titleEl || !bodyEl) return;
+
+  titleEl.textContent = titleText;
+  bodyEl.innerHTML = "";
+  buildBodyFn(bodyEl);
+  backdrop.hidden = false;
+  document.getElementById("modal-close")?.focus();
+}
+
+function closeModal() {
+  const backdrop = document.getElementById("modal-backdrop");
+  if (backdrop) backdrop.hidden = true;
+}
+
+function openProjectModal(slug) {
+  const project = PROJECTS.find((p) => p.slug === slug);
+  if (!project) return;
+
+  openModal(project.title, (body) => {
+    const meta = document.createElement("p");
+    meta.className = "muted-meta";
+    meta.textContent = `${project.language} • ${project.source === "github" ? "Public GitHub Repository" : "Local Workspace Project"}`;
+
+    const summary = document.createElement("p");
+    summary.textContent = project.summary;
+
+    const ul = document.createElement("ul");
+    for (const item of project.highlights) {
+      const li = document.createElement("li");
+      li.textContent = item;
+      ul.appendChild(li);
+    }
+
+    body.append(meta, summary, ul);
+
+    if (project.url) {
+      const linkWrap = document.createElement("p");
+      const a = document.createElement("a");
+      a.href = project.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = `Open ${project.url} ↗`;
+      linkWrap.appendChild(a);
+      body.appendChild(linkWrap);
+    }
+  });
+}
+
+function openChangelogModal() {
+  openModal(`What's New — v${APP_META.version}`, (body) => {
+    for (const rel of APP_META.releases) {
+      const heading = document.createElement("h3");
+      heading.textContent = `v${rel.version} (${rel.date})`;
+      body.appendChild(heading);
+
+      for (const sec of rel.sections) {
+        const sub = document.createElement("strong");
+        sub.textContent = sec.heading;
+        const ul = document.createElement("ul");
+        for (const item of sec.items) {
+          const li = document.createElement("li");
+          li.textContent = item;
+          ul.appendChild(li);
+        }
+        body.append(sub, ul);
+      }
+    }
+  });
+}
+
+function openConfigModal() {
+  openModal("Preferences, Design Pinning & Backup", (body) => {
+    const desc = document.createElement("p");
+    desc.textContent = "Every fresh visit randomly serves one of 10 distinct designs. You can pin the active design here, re-enable random-on-visit, toggle CRT scanlines, or export/import JSON preferences.";
+
+    const actions = document.createElement("div");
+    actions.className = "config-actions";
+
+    const status = document.createElement("div");
+    status.className = "status-banner";
+
+    const pinBtn = document.createElement("button");
+    pinBtn.type = "button";
+    pinBtn.className = "ctrl-btn";
+    const updatePinLabel = () => {
+      pinBtn.textContent = state.pinnedUi === state.activeUi
+        ? `Unpin "${state.activeUi}" (Enable Random)`
+        : `Pin Current Design (${state.activeUi})`;
+    };
+    updatePinLabel();
+    pinBtn.addEventListener("click", () => {
+      if (state.pinnedUi === state.activeUi) {
+        state.pinnedUi = null;
+        state.uiSelectionReason = "random";
+        status.textContent = "Random-on-visit mode restored.";
+      } else {
+        state.pinnedUi = state.activeUi;
+        state.uiSelectionReason = "pinned";
+        status.textContent = `Pinned design to "${state.activeUi}".`;
+      }
+      status.className = "status-banner";
+      updatePinLabel();
+      savePreferences();
     });
-  });
 
-  document.getElementById("ui-select")?.addEventListener("change", (event) => {
-    const val = event.target?.value;
-    if (val) switchUi(val, "manual");
-  });
+    const crtBtn = document.createElement("button");
+    crtBtn.type = "button";
+    crtBtn.className = "ctrl-btn";
+    crtBtn.textContent = `Scanlines: ${state.scanlines === "on" ? "On" : "Off"}`;
+    crtBtn.addEventListener("click", () => {
+      state.scanlines = state.scanlines === "on" ? "off" : "on";
+      crtBtn.textContent = `Scanlines: ${state.scanlines === "on" ? "On" : "Off"}`;
+      document.documentElement.setAttribute("data-scanlines", state.scanlines);
+      savePreferences();
+    });
 
-  document.getElementById("btn-shuffle-ui")?.addEventListener("click", () => {
-    const picked = pickRandomUi(UI_SKINS, { excludeId: state.activeUi });
-    switchUi(picked.id, "random");
-    appendTerminalLines([
-      { text: `Shuffled UI -> [${picked.number}/${UI_SKINS.length}] ${picked.name} (${picked.id})`, tone: "accent" }
-    ]);
-  });
+    const exportBtn = document.createElement("button");
+    exportBtn.type = "button";
+    exportBtn.className = "ctrl-btn ctrl-accent";
+    exportBtn.textContent = "Export Config JSON";
+    exportBtn.addEventListener("click", () => {
+      exportConfigFile();
+      status.textContent = "Exported configuration JSON.";
+      status.className = "status-banner";
+    });
 
-  document.getElementById("btn-theme")?.addEventListener("click", () => {
-    state.theme = state.theme === "dark" ? "light" : "dark";
-    applyAppearance();
-    savePreferences();
-  });
+    const importLabel = document.createElement("label");
+    importLabel.className = "ctrl-btn";
+    importLabel.textContent = "Import Config JSON";
 
-  document.getElementById("btn-scanlines")?.addEventListener("click", () => {
-    state.scanlines = state.scanlines === "on" ? "off" : "on";
-    applyAppearance();
-    savePreferences();
-  });
+    const fileInput = document.createElement("input");
+    fileInput.type = "file";
+    fileInput.accept = "application/json,.json";
+    fileInput.hidden = true;
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const validated = validateConfig(JSON.parse(String(reader.result || "")), validUiIds);
+          state.theme = validated.theme;
+          state.scanlines = validated.scanlines;
+          state.history = validated.history;
+          state.historyIndex = state.history.length;
+          state.pinnedUi = validated.pinnedUi;
+          if (validated.pinnedUi) {
+            state.activeUi = validated.pinnedUi;
+            state.uiSelectionReason = "pinned";
+          }
+          if (CATEGORIES.some((c) => c.id === validated.activeCategory)) {
+            state.activeCategory = validated.activeCategory;
+          }
+          updatePinLabel();
+          savePreferences();
+          renderApp();
+          status.textContent = "Preferences restored successfully.";
+          status.className = "status-banner";
+        } catch (err) {
+          status.textContent = `Import failed: ${err instanceof Error ? err.message : "Invalid JSON"}`;
+          status.className = "status-banner is-error";
+        }
+      };
+      reader.onerror = () => {
+        status.textContent = "Unable to read selected file.";
+        status.className = "status-banner is-error";
+      };
+      reader.readAsText(file);
+    });
 
-  document.getElementById("btn-version")?.addEventListener("click", openChangelogModal);
-  document.getElementById("btn-config")?.addEventListener("click", openConfigModal);
+    importLabel.appendChild(fileInput);
+    actions.append(pinBtn, crtBtn, exportBtn, importLabel);
+    body.append(desc, actions, status);
+  });
+}
+
+function bindGlobalEvents() {
   document.getElementById("modal-close")?.addEventListener("click", closeModal);
-
   document.getElementById("modal-backdrop")?.addEventListener("click", (event) => {
     if (event.target === event.currentTarget) closeModal();
   });
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeModal();
-    if (event.key === "/" && document.activeElement !== input) {
+    const activeTag = document.activeElement?.tagName;
+    const typing = activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT";
+    if (event.key === "/" && !typing) {
       const backdrop = document.getElementById("modal-backdrop");
       if (backdrop?.hidden) {
         event.preventDefault();
-        input?.focus();
+        document.getElementById("terminal-input")?.focus();
+      }
+    }
+    if (!typing && state.activeUi === "slides") {
+      if (event.key === "ArrowRight") {
+        state.slideIndex = Math.min(4, state.slideIndex + 1);
+        renderApp();
+      } else if (event.key === "ArrowLeft") {
+        state.slideIndex = Math.max(0, state.slideIndex - 1);
+        renderApp();
       }
     }
   });
@@ -2929,14 +3458,9 @@ function bindEvents() {
 function init() {
   loadPreferences();
   initializeUiSelection();
-  populateUiSelect();
-  applyAppearance();
-  hydrateDynamicMetadata();
-  renderFilters();
-  renderProjects();
-  renderSkills();
-  printWelcomeBanner();
-  bindEvents();
+  seedWelcomeBanner();
+  bindGlobalEvents();
+  renderApp();
 }
 
 init();

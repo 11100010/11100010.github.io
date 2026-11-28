@@ -1,9 +1,37 @@
 /* GENERATED_META_START */
 export const APP_META = {
   "name": "11100010.github.io",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "repository": "https://github.com/11100010/11100010.github.io",
   "releases": [
+    {
+      "version": "1.2.0",
+      "date": "2026-11-28",
+      "sections": [
+        {
+          "heading": "Changed",
+          "items": [
+            "**10 Structurally Distinct Website Designs**: Replaced CSS-only color skins with 10 completely different page architectures, layouts, and interactive paradigms (`terminal`, `newspaper`, `os_desktop`, `bento`, `ide`, `slides`, `kanban`, `cyberhud`, `timeline`, `zine`), randomly served on every visit.",
+            "`terminal` — Full-screen interactive Zsh workstation & project drawer",
+            "`newspaper` — Multi-column print broadsheet front page (*The 11100010 Chronicle*)",
+            "`os_desktop` — Windowed 1995 desktop OS with desktop icons, taskbar, Start menu, and switchable windows",
+            "`bento` — Sticky sidebar + 12-column asymmetric SaaS bento dashboard",
+            "`ide` — 3-pane VS Code-style workbench with file explorer, line-numbered code viewer, and terminal panel",
+            "`slides` — Full-viewport interactive presentation slide deck (`←`/`→` and dot navigation)",
+            "`kanban` — 4-column horizontal Kanban project board with live search & shell drawer",
+            "`cyberhud` — 3-column tactical HUD cockpit with system vitals, live target schematic, and roster",
+            "`timeline` — Swiss split-pane index with sticky live reader",
+            "`zine` — Neo-brutalist poster wall with chunky stamps and floating bottom command dock"
+          ]
+        },
+        {
+          "heading": "Added",
+          "items": [
+            "Dedicated layout engine (`src/designs.js`) and updated monolith bundler (`scripts/sync.mjs`) to keep `11100010.github.io_monolith.html` in full parity."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.1.0",
       "date": "2026-11-28",
@@ -11,10 +39,8 @@ export const APP_META = {
         {
           "heading": "Added",
           "items": [
-            "**10 Randomly Served UIs Engine**: Every fresh visit now randomly selects one of 10 distinct UI designs (`terminal`, `bento`, `editorial`, `cyberpunk`, `retro95`, `brutalist`, `minimal`, `amber`, `glass`, `blueprint`), avoiding repeating the previous skin across refreshes.",
-            "**UI Switcher & Shuffle Controls**: Added a live UI selector and `Shuffle UI` button in the top navigation bar, plus `?ui=<id>` URL query parameter support for sharing or previewing any specific design.",
-            "**New `ui` Terminal Command**: Added `ui [id|1-10|list|random|pin|unpin]` (aliases: `style`, `layout`, `skin`) to inspect, shuffle, switch, or pin UI styles directly from the shell.",
-            "**Full Light/Dark Parity & Config Backup**: Updated all 10 UIs to support Light and Dark modes and added optional `pinnedUi` persistence in JSON config export/import."
+            "**10 Randomly Served UIs Engine**: Every fresh visit randomly selected one of 10 UI styles, avoiding repeating the previous style across refreshes.",
+            "**UI Switcher & Shuffle Controls**: Added live UI selector, `Shuffle UI` button, `?ui=<id>` query parameter support, and the `ui` terminal command."
           ]
         }
       ]
@@ -26,12 +52,7 @@ export const APP_META = {
         {
           "heading": "Added",
           "items": [
-            "Initial release of the interactive terminal & hacker-aesthetic personal website for `https://11100010.github.io`.",
-            "Interactive command shell supporting `help` (`?`), `whoami`, `ls`, `cat`, `projects`, `filter`, `skills`, `contact`, `theme`, `scanlines`, `changelog`, `export`, `open`, and `clear`, with command history (`↑`/`↓`) and `Tab` autocompletion.",
-            "Filterable showcase featuring curated GitHub repositories (`lrcdl`, `clunarc`, `Braille-ASCII-Art`, `kawa`, `dotfiles`) and local engineering projects (`xiangqi_terminal`, `multicoin_charts`, `trex3_football_miniapp`, `shsat_exam_tui`, `binance_live_volume`, `coinglass_liquidation_map`).",
-            "Light/Dark phosphor terminal themes, optional subtle CRT scanline toggle, project inspection modal, in-app Changelog / What's New dialog, and JSON configuration backup/restore.",
-            "Standalone single-file monolith (`11100010.github.io_monolith.html`) synced with the modular codebase via `scripts/sync.mjs`.",
-            "Automated Node.js unit test suite (`tests/terminal.test.mjs`)."
+            "Initial release of the interactive terminal & hacker-aesthetic personal website for `https://11100010.github.io`."
           ]
         }
       ]
@@ -55,72 +76,72 @@ export const UI_SKINS = [
   {
     id: "terminal",
     number: 1,
-    name: "Phosphor Terminal",
-    tagline: "Classic emerald monospace shell & tmux chrome",
+    name: "Zsh Workstation",
+    tagline: "Full-screen interactive command shell & compact project drawer",
     chromeTitle: "zsh — 11100010.github.io"
   },
   {
-    id: "bento",
+    id: "newspaper",
     number: 2,
-    name: "Bento Grid Studio",
-    tagline: "Asymmetric bento dashboard with split hero & console",
-    chromeTitle: "studio.console — bento"
+    name: "Print Broadsheet",
+    tagline: "Multi-column daily chronicle front page with dispatches & briefs",
+    chromeTitle: "TELEGRAPH WIRE // DISPATCH"
   },
   {
-    id: "editorial",
+    id: "os_desktop",
     number: 3,
-    name: "Swiss Editorial",
-    tagline: "High-contrast serif print layout & sharp rules",
-    chromeTitle: "Edition 11100010 // Archive"
+    name: "Desktop OS 95",
+    tagline: "Windowed desktop with icons, Start menu, taskbar & multi-windows",
+    chromeTitle: "C:\\11100010\\COMMAND.COM"
   },
   {
-    id: "cyberpunk",
+    id: "bento",
     number: 4,
-    name: "Neon Cyberdeck",
-    tagline: "Chamfered HUD frames, cyan-magenta glow & grid",
-    chromeTitle: "CYBERDECK://11100010.IO"
+    name: "Bento Studio",
+    tagline: "Sticky left sidebar + 12-column asymmetric SaaS bento dashboard",
+    chromeTitle: "bento.console"
   },
   {
-    id: "retro95",
+    id: "ide",
     number: 5,
-    name: "Retro OS 95",
-    tagline: "Beveled 1995 desktop windows & classic titlebars",
-    chromeTitle: "C:\\USERS\\11100010\\COMMAND.COM"
+    name: "Code Workbench",
+    tagline: "3-pane IDE with file explorer tree, line-numbered code & bottom shell",
+    chromeTitle: "TERMINAL — zsh"
   },
   {
-    id: "brutalist",
+    id: "slides",
     number: 6,
-    name: "Neo-Brutalist Zine",
-    tagline: "Thick ink borders, hard offset shadows & high contrast",
-    chromeTitle: "ZINE_SHELL_V1.1"
+    name: "Slide Deck",
+    tagline: "Full-viewport interactive presentation deck with step navigation",
+    chromeTitle: "SLIDE SHELL"
   },
   {
-    id: "minimal",
+    id: "kanban",
     number: 7,
-    name: "Zen Monochrome",
-    tagline: "Whisper-quiet architectural column & hairline grid",
-    chromeTitle: "11100010 — shell"
+    name: "Kanban Board",
+    tagline: "4-column horizontal project board with live search & shell drawer",
+    chromeTitle: "BOARD SHELL"
   },
   {
-    id: "amber",
+    id: "cyberhud",
     number: 8,
-    name: "Amber Mainframe",
-    tagline: "1982 phosphor-amber CRT bloom & double-line frames",
-    chromeTitle: "VT220 // 11100010.GITHUB.IO"
+    name: "Tactical HUD",
+    tagline: "3-column cockpit with system gauges, live schematic & target roster",
+    chromeTitle: "UPLINK://11100010.HUD"
   },
   {
-    id: "glass",
+    id: "timeline",
     number: 9,
-    name: "Aurora Glass",
-    tagline: "Frosted translucent panels over ambient aurora mesh",
-    chromeTitle: "aurora-session — zsh"
+    name: "Swiss Split Reader",
+    tagline: "Numbered 01–12 architectural index paired with sticky detail reader",
+    chromeTitle: "INDEX SHELL"
   },
   {
-    id: "blueprint",
+    id: "zine",
     number: 10,
-    name: "CAD Blueprint",
-    tagline: "Technical drafting grid, dashed specs & cyan ink",
-    chromeTitle: "SPEC SHEET // 11100010-GH-IO"
+    name: "Brutalist Poster",
+    tagline: "Oversized poster typography, ink stamps & floating command dock",
+    chromeTitle: "ZINE_DOCK"
   }
 ];
 

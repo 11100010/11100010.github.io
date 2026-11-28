@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
 import { APP_META, PROFILE, UI_SKINS, CATEGORIES, PROJECTS, SKILL_GROUPS } from "../src/data.js";
@@ -46,17 +47,19 @@ function makeContext(overrides = {}) {
 test("APP_META version matches package.json and CHANGELOG.md", () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
   assert.equal(APP_META.version, pkg.version);
-  assert.ok(APP_META.releases.length >= 2);
+  assert.ok(APP_META.releases.length >= 3);
   assert.equal(APP_META.releases[0].version, pkg.version);
 });
 
-test("UI_SKINS defines 10 distinct UIs with sequential numbers 1..10", () => {
+test("UI_SKINS defines 10 distinct designs with sequential numbers 1..10", () => {
   assert.equal(UI_SKINS.length, 10);
   const ids = new Set(UI_SKINS.map((s) => s.id));
   assert.equal(ids.size, 10);
+  const designsSrc = fs.readFileSync(path.join(ROOT, "src", "designs.js"), "utf8");
   UI_SKINS.forEach((skin, idx) => {
     assert.equal(skin.number, idx + 1);
     assert.ok(skin.name && skin.tagline && skin.chromeTitle);
+    assert.ok(designsSrc.includes(`case "${skin.id}":`), `designs.js missing layout case for ${skin.id}`);
   });
 });
 
@@ -69,32 +72,32 @@ test("random UI selection avoids immediate repeats and respects query/pin preced
 
   const fromQuery = resolveInitialUi({
     skins: UI_SKINS,
-    queryUi: "blueprint",
+    queryUi: "newspaper",
     pinnedUi: "bento",
     lastUi: "terminal"
   });
-  assert.equal(fromQuery.skin.id, "blueprint");
+  assert.equal(fromQuery.skin.id, "newspaper");
   assert.equal(fromQuery.reason, "query");
 
   const fromPin = resolveInitialUi({
     skins: UI_SKINS,
     queryUi: "nonexistent",
-    pinnedUi: "bento",
+    pinnedUi: "ide",
     lastUi: "terminal"
   });
-  assert.equal(fromPin.skin.id, "bento");
+  assert.equal(fromPin.skin.id, "ide");
   assert.equal(fromPin.reason, "pinned");
 
   const fromRandom = resolveInitialUi({
     skins: UI_SKINS,
     queryUi: null,
     pinnedUi: null,
-    lastUi: "amber",
+    lastUi: "kanban",
     rng: () => 0.45
   });
   assert.equal(fromRandom.reason, "random");
-  assert.notEqual(fromRandom.skin.id, "amber");
-  assert.equal(findUiSkin(UI_SKINS, "6").id, "brutalist");
+  assert.notEqual(fromRandom.skin.id, "kanban");
+  assert.equal(findUiSkin(UI_SKINS, "6").id, "slides");
 });
 
 test("ui command handles list, random, id/number switching, pin, unpin, and errors", () => {
@@ -111,11 +114,11 @@ test("ui command handles list, random, id/number switching, pin, unpin, and erro
   assert.equal(randRes.effects[0].type, "ui");
   assert.notEqual(randRes.effects[0].value, "terminal");
 
-  const byId = executeCommand("ui cyberpunk", makeContext());
-  assert.deepEqual(byId.effects, [{ type: "ui", value: "cyberpunk" }]);
+  const byId = executeCommand("ui newspaper", makeContext());
+  assert.deepEqual(byId.effects, [{ type: "ui", value: "newspaper" }]);
 
   const byNum = executeCommand("style 10", makeContext());
-  assert.deepEqual(byNum.effects, [{ type: "ui", value: "blueprint" }]);
+  assert.deepEqual(byNum.effects, [{ type: "ui", value: "zine" }]);
 
   const pinRes = executeCommand("ui pin bento", makeContext());
   assert.deepEqual(pinRes.effects, [
@@ -195,9 +198,9 @@ test("projects, filter, theme, scanlines, changelog, open, export, and clear pro
   assert.deepEqual(clearRes.effects, [{ type: "clear" }]);
 });
 
-test("Tab autocompletion completes commands, UI skins, paths, and project slugs", () => {
+test("Tab autocompletion completes commands, UI designs, paths, and project slugs", () => {
   assert.deepEqual(getCompletions("who", testData), ["whoami"]);
-  assert.deepEqual(getCompletions("ui cyb", testData), ["cyberpunk"]);
+  assert.deepEqual(getCompletions("ui news", testData), ["newspaper"]);
   assert.deepEqual(getCompletions("cat projects/xiang", testData), ["projects/xiangqi_terminal.md"]);
   assert.deepEqual(getCompletions("open lrc", testData), ["lrcdl"]);
 });
@@ -208,14 +211,14 @@ test("validateConfig sanitizes valid configs including pinnedUi and rejects inva
     theme: "light",
     scanlines: "off",
     activeCategory: "crypto",
-    pinnedUi: "glass",
+    pinnedUi: "cyberhud",
     history: ["help", 123, "ls"]
   }, validUiIds);
   assert.deepEqual(valid, {
     theme: "light",
     scanlines: "off",
     activeCategory: "crypto",
-    pinnedUi: "glass",
+    pinnedUi: "cyberhud",
     history: ["help", "ls"]
   });
 
@@ -226,13 +229,13 @@ test("validateConfig sanitizes valid configs including pinnedUi and rejects inva
   assert.throws(() => validateConfig([]));
 });
 
-test("README documents every command and all 10 UIs, and monolith is completely in sync", () => {
+test("README documents every command and all 10 designs, and monolith is completely in sync", () => {
   const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
   for (const cmd of COMMANDS) {
     assert.ok(readme.includes(`\`${cmd.name}\``), `README missing command: ${cmd.name}`);
   }
   for (const skin of UI_SKINS) {
-    assert.ok(readme.includes(`\`${skin.id}\``), `README missing UI skin: ${skin.id}`);
+    assert.ok(readme.includes(`\`${skin.id}\``), `README missing UI design: ${skin.id}`);
   }
 
   const syncState = buildArtifacts({ write: false });
@@ -242,6 +245,10 @@ test("README documents every command and all 10 UIs, and monolith is completely 
   const monolithContent = fs.readFileSync(syncState.monolithPath, "utf8");
   assert.ok(!monolithContent.includes('href="src/styles.css"'));
   assert.ok(!monolithContent.includes('src="src/app.js"'));
-  assert.ok(monolithContent.includes("UI_SKINS"));
+  assert.ok(monolithContent.includes("renderDesignLayout"));
   assert.ok(monolithContent.includes("resolveInitialUi"));
+
+  const scriptMatch = monolithContent.match(/<script>([\s\S]*)<\/script>/);
+  assert.ok(scriptMatch, "monolith missing inline <script>");
+  assert.doesNotThrow(() => new vm.Script(scriptMatch[1]), "monolith inline JS failed syntax check");
 });

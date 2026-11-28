@@ -83,14 +83,16 @@ export function buildArtifacts({ write = true } = {}) {
   const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   const stylesCss = fs.readFileSync(path.join(ROOT, "src", "styles.css"), "utf8");
   const terminalJs = fs.readFileSync(path.join(ROOT, "src", "terminal.js"), "utf8");
+  const designsJs = fs.readFileSync(path.join(ROOT, "src", "designs.js"), "utf8");
   const appJs = fs.readFileSync(path.join(ROOT, "src", "app.js"), "utf8");
 
   const bundledScript = [
-    "// Single-file monolith bundle generated from src/data.js, src/terminal.js, src/app.js",
+    "// Single-file monolith bundle generated from src/data.js, src/terminal.js, src/designs.js, src/app.js",
     "(() => {",
     '"use strict";',
     stripModuleSyntax(updatedData),
     stripModuleSyntax(terminalJs),
+    stripModuleSyntax(designsJs),
     stripModuleSyntax(appJs),
     "})();"
   ].join("\n\n");
@@ -98,11 +100,11 @@ export function buildArtifacts({ write = true } = {}) {
   const monolithHtml = indexHtml
     .replace(
       /\s*<!-- STYLES_PLACEHOLDER -->\s*<link rel="stylesheet" href="src\/styles\.css">/,
-      `\n  <style>\n${stylesCss.trimEnd()}\n  </style>`
+      () => `\n  <style>\n${stylesCss.trimEnd()}\n  </style>`
     )
     .replace(
       /\s*<!-- SCRIPTS_PLACEHOLDER -->\s*<script type="module" src="src\/app\.js"><\/script>/,
-      `\n  <script>\n${bundledScript}\n  </script>`
+      () => `\n  <script>\n${bundledScript}\n  </script>`
     );
 
   const monolithPath = path.join(ROOT, "11100010.github.io_monolith.html");

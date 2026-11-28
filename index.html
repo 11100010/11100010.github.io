@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>11100010 — aLaunf | Personal Terminal &amp; Portfolio</title>
-  <meta name="description" content="Personal developer site and interactive terminal portfolio with 10 randomly served UI skins for aLaunf (11100010) on GitHub Pages.">
-  <meta property="og:title" content="11100010 — aLaunf | Personal Terminal">
-  <meta property="og:description" content="Systems, CLI tools, crypto market dashboards, and wearable mini apps — featuring 10 randomly served UIs.">
+  <title>11100010 — aLaunf | 10 Randomly Served Website Designs</title>
+  <meta name="description" content="Personal developer website featuring 10 structurally distinct randomly served designs for aLaunf (11100010) on GitHub Pages.">
+  <meta property="og:title" content="11100010 — aLaunf">
+  <meta property="og:description" content="10 distinct website architectures randomly served on visit.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://11100010.github.io/">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23070b09'/%3E%3Ctext x='12' y='42' font-family='monospace' font-size='28' font-weight='bold' fill='%2338f28c'%3E%3E_%3C/text%3E%3C/svg%3E">
@@ -14,112 +14,13 @@
   <link rel="stylesheet" href="src/styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="brand">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>11100010@github.io:~</span>
-        <span id="ui-badge" class="ui-badge-pill">1/10 Phosphor Terminal</span>
-      </div>
-      <nav class="nav-actions" aria-label="Site Controls">
-        <a class="btn-pill" href="#projects">Projects</a>
-        <a class="btn-pill" href="#skills">Stack</a>
-        <a class="btn-pill" href="https://github.com/11100010" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <div class="ui-switcher-group">
-          <select id="ui-select" class="ui-select" aria-label="Select UI skin"></select>
-          <button id="btn-shuffle-ui" class="btn-pill" type="button" title="Serve another random UI">Shuffle UI</button>
-        </div>
-        <button id="btn-version" class="btn-pill btn-version" type="button" title="View release changelog">v...</button>
-        <button id="btn-theme" class="btn-pill" type="button" aria-pressed="false">Theme: Dark</button>
-        <button id="btn-scanlines" class="btn-pill" type="button" aria-pressed="true">CRT: On</button>
-        <button id="btn-config" class="btn-pill" type="button">Backup</button>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="hero-header" aria-label="Introduction">
-      <span class="hero-kicker">$ whoami &amp;&amp; uptime --domain 11100010.github.io</span>
-      <h1 class="hero-title">aLaunf (11100010)</h1>
-      <p class="hero-sub">
-        Building terminal applications, low-latency crypto dashboards, macOS utilities, and Amazfit wearable mini apps. Explore via the interactive shell below or browse the project matrix.
-      </p>
-      <p id="hero-ui-note" class="hero-ui-note"></p>
-    </section>
-
-    <section class="terminal-window" aria-label="Interactive Terminal">
-      <div class="terminal-chrome">
-        <div class="chrome-dots" aria-hidden="true">
-          <span class="dot dot-red"></span>
-          <span class="dot dot-yellow"></span>
-          <span class="dot dot-green"></span>
-        </div>
-        <span id="terminal-chrome-title">zsh — 11100010.github.io</span>
-        <span>Press / to focus • Tab to complete</span>
-      </div>
-
-      <div class="quick-bar" aria-label="Quick Commands">
-        <span class="quick-label">Quick run:</span>
-        <button class="chip-cmd" type="button" data-quick-cmd="help">help</button>
-        <button class="chip-cmd" type="button" data-quick-cmd="ui list">ui list</button>
-        <button class="chip-cmd" type="button" data-quick-cmd="ui random">ui random</button>
-        <button class="chip-cmd" type="button" data-quick-cmd="whoami">whoami</button>
-        <button class="chip-cmd" type="button" data-quick-cmd="projects">projects</button>
-        <button class="chip-cmd" type="button" data-quick-cmd="skills">skills</button>
-        <button class="chip-cmd" type="button" data-quick-cmd="changelog">changelog</button>
-        <button class="chip-cmd" type="button" data-quick-cmd="clear">clear</button>
-      </div>
-
-      <div id="terminal-body" class="terminal-body">
-        <div id="terminal-output" aria-live="polite"></div>
-      </div>
-
-      <div class="terminal-input-row">
-        <label for="terminal-input" class="prompt-label">11100010@github.io:~$</label>
-        <input
-          id="terminal-input"
-          class="terminal-input"
-          type="text"
-          autocomplete="off"
-          autocapitalize="off"
-          spellcheck="false"
-          placeholder="Type 'ui random', 'ui cyberpunk', 'help', or 'open xiangqi_terminal'..."
-        >
-      </div>
-    </section>
-
-    <section id="projects" aria-labelledby="projects-heading">
-      <div class="section-head">
-        <h2 id="projects-heading" class="section-title">
-          <span class="section-prefix">#</span> Projects &amp; Repositories
-        </h2>
-        <div id="filter-tabs" class="filter-tabs" role="group" aria-label="Project category filters"></div>
-      </div>
-      <div id="projects-grid" class="projects-grid"></div>
-    </section>
-
-    <section id="skills" aria-labelledby="skills-heading">
-      <div class="section-head">
-        <h2 id="skills-heading" class="section-title">
-          <span class="section-prefix">#</span> Stack &amp; Platforms
-        </h2>
-      </div>
-      <div id="skills-grid" class="skills-grid"></div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span id="footer-meta">aLaunf (11100010) • 11100010.github.io</span>
-      <span>Hosted free on <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages</a></span>
-    </div>
-  </footer>
+  <div id="app-root"></div>
 
   <div id="modal-backdrop" class="modal-backdrop" hidden>
     <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-head">
         <h2 id="modal-title">Details</h2>
-        <button id="modal-close" class="btn-pill" type="button">Close (Esc)</button>
+        <button id="modal-close" class="ctrl-btn" type="button">Close (Esc)</button>
       </div>
       <div id="modal-body" class="modal-body"></div>
     </div>
