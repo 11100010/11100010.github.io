@@ -1,67 +1,69 @@
-# 11100010.github.io
+# 11100010.github.io — Hacker Chat (1-on-1 Key-Gated Inbox)
 
-Personal developer website for **aLaunf (`11100010`)**, hosted on GitHub Pages at [https://11100010.github.io](https://11100010.github.io).
+A hacker-terminal chat frontend hosted on **https://11100010.github.io/** paired with a self-hosted **Node.js relay server** (`server/`) on your Mac. Anyone with an invite key you issue can message you in a private 1-on-1 thread, and you can check and reply anytime from your browser or terminal—just like an email server.
 
-Every fresh visit randomly serves one of **10 completely different website designs and layouts** (avoiding consecutive repeats across refreshes).
+## Quick Start (Backend Server on Your Mac)
 
-## The 10 Website Designs
+```bash
+# 1. Start the local inbox server (auto-generates ADMIN_SECRET in server/.env.local)
+npm run server
+```
 
-1. `terminal` — **Zsh Workstation** (full-screen interactive terminal shell + compact matrix)
-2. `newspaper` — **Print Broadsheet** (multi-column newspaper front page, masthead, dispatches & briefs)
-3. `os_desktop` — **Desktop OS 95** (desktop icons, switchable windows, bottom taskbar & Start menu)
-4. `bento` — **Bento Studio** (sticky sidebar navigation + 12-column asymmetric bento dashboard)
-5. `ide` — **Code Workbench** (3-pane IDE with file tree, line-numbered buffer & bottom terminal)
-6. `slides` — **Slide Deck** (full-viewport interactive pitch deck with keyboard `←`/`→` navigation)
-7. `kanban` — **Kanban Board** (4-column horizontal project board with live search & shell drawer)
-8. `cyberhud` — **Tactical HUD** (3-column cockpit with system gauges, live schematic & target roster)
-9. `timeline` — **Swiss Split Reader** (numbered 01–12 index left + live sticky reader right)
-10. `zine` — **Brutalist Poster** (oversized poster layout, chunky index rows & floating bottom command dock)
+On first launch, the server prints your `ADMIN_SECRET` (saved in `server/.env.local`, which is gitignored) and listens on `http://127.0.0.1:8787`.
 
-## Interactive Terminal Commands
+### Expose to `https://11100010.github.io/` via Cloudflare Tunnel
+
+```bash
+# Install cloudflared once
+brew install cloudflared
+
+# Create a free HTTPS tunnel to your local server
+cloudflared tunnel --url http://127.0.0.1:8787
+```
+
+Copy the `https://*.trycloudflare.com` URL printed by `cloudflared`, open `https://11100010.github.io/`, and set it in the **Relay URL** field (or run `/relay https://your-tunnel.trycloudflare.com`).
+
+### Manage Inbox from Your Mac Terminal
+
+```bash
+npm run server:cli -- help
+npm run server:cli -- newkey "Friend"
+npm run server:cli -- list
+npm run server:cli -- read <threadId>
+npm run server:cli -- reply <threadId> "Got your message!"
+npm run server:cli -- revoke <keyId>
+```
+
+## Browser Chat Slash Commands
 
 | Command | Aliases | Arguments | Description |
 | :--- | :--- | :--- | :--- |
-| `help` | `?`, `man` | `[command]` | Show available commands or detailed usage for a specific command. |
-| `ui` | `style`, `layout`, `skin` | `[id\|1-10\|list\|random\|pin\|unpin]` | List all 10 designs, shuffle randomly, switch live, or pin/unpin a default design. |
-| `whoami` | `id`, `about` | — | Display profile identity, bio, and active domain. |
-| `ls` | `dir` | `[path]` | List files and directories in the virtual filesystem (`~`, `projects`). |
-| `cat` | `read`, `less` | `<file>` | Print contents of a virtual file (e.g. `cat about.txt`, `cat projects/xiangqi_terminal.md`). |
-| `projects` | `ls-projects`, `work` | `[category]` | List featured projects, optionally filtered (`all`, `github`, `terminal`, `crypto`, `wearables`). |
-| `filter` | `tag` | `<category>` | Update the active project category filter (`all`, `github`, `terminal`, `crypto`, `wearables`). |
-| `skills` | `stack` | — | Display languages, frameworks, and hardware/OS platforms. |
-| `contact` | `links`, `social` | — | Display GitHub and site links. |
-| `theme` | `mode` | `[dark\|light\|toggle]` | Switch or toggle between Dark and Light modes across any design. |
-| `scanlines` | `crt` | `[on\|off\|toggle]` | Toggle the subtle CRT scanline overlay. |
-| `changelog` | `version`, `whatsnew` | — | Open or print release version and changelog notes. |
-| `open` | `visit`, `inspect` | `<target>` | Open a project modal by slug or open `github`. |
-| `export` | `backup` | — | Download current preferences as a JSON config file. |
-| `clear` | `cls` | — | Clear the terminal output buffer. |
+| `/help` | `/?`, `/man` | `[command]` | Show all commands or usage for one command. |
+| `/connect` | `/login`, `/key` | `<key> [handle]` | Connect to your private 1-on-1 thread using an invite key. |
+| `/relay` | `/server`, `/api` | `<url>` | Set the backend relay server URL. |
+| `/sync` | `/refresh`, `/pull` | — | Fetch the latest messages from the server. |
+| `/admin` | `/inbox` | `<secret>` | Authenticate as owner (`11100010`) to view all threads and reply. |
+| `/newkey` | `/mint` | `<label>` | *(Admin)* Create a new 1-on-1 invite key. |
+| `/revoke` | `/ban` | `<keyId>` | *(Admin)* Revoke an invite key. |
+| `/theme` | `/mode` | `[dark\|light\|toggle]` | Switch between Dark phosphor and Light terminal themes. |
+| `/scanlines` | `/crt` | `[on\|off\|toggle]` | Toggle the subtle CRT scanline overlay. |
+| `/changelog` | `/version`, `/whatsnew` | — | Open the What's New / Changelog dialog. |
+| `/export` | `/backup` | — | Download non-secret client preferences as JSON. |
+| `/clear` | `/cls` | — | Clear the local terminal log view. |
 
 ### Examples
 
 ```text
-ui list
-ui random
-ui newspaper
-ui ide
-ui 3
-ui pin bento
-ui unpin
-help cat
-cat projects/xiangqi_terminal.md
-filter crypto
-theme light
+/relay https://example.trycloudflare.com
+/connect KEY-ABCD-1234 alice
+/sync
+/admin your-admin-secret
+/newkey Alice
 ```
 
 ## Development & Verification
 
 ```bash
-# Sync version metadata from package.json / CHANGELOG.md and regenerate the monolith
 npm run sync
-
-# Run unit tests
 npm test
-
-# Local static preview
-python3 -m http.server 8080
 ```

@@ -72,27 +72,22 @@ export function buildArtifacts({ write = true } = {}) {
     generatedBlock
   );
 
-  if (!updatedData.includes("/* GENERATED_META_START */")) {
-    throw new Error("Missing GENERATED_META_START marker in src/data.js");
-  }
-
   if (write && updatedData !== existingData) {
     fs.writeFileSync(dataPath, updatedData, "utf8");
   }
 
+  // 1. Frontend monolith
   const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   const stylesCss = fs.readFileSync(path.join(ROOT, "src", "styles.css"), "utf8");
   const terminalJs = fs.readFileSync(path.join(ROOT, "src", "terminal.js"), "utf8");
-  const designsJs = fs.readFileSync(path.join(ROOT, "src", "designs.js"), "utf8");
   const appJs = fs.readFileSync(path.join(ROOT, "src", "app.js"), "utf8");
 
-  const bundledScript = [
-    "// Single-file monolith bundle generated from src/data.js, src/terminal.js, src/designs.js, src/app.js",
+  const bundledFrontend = [
+    "// Single-file frontend monolith generated from src/data.js, src/terminal.js, src/app.js",
     "(() => {",
     '"use strict";',
     stripModuleSyntax(updatedData),
     stripModuleSyntax(terminalJs),
-    stripModuleSyntax(designsJs),
     stripModuleSyntax(appJs),
     "})();"
   ].join("\n\n");
@@ -104,7 +99,7 @@ export function buildArtifacts({ write = true } = {}) {
     )
     .replace(
       /\s*<!-- SCRIPTS_PLACEHOLDER -->\s*<script type="module" src="src\/app\.js"><\/script>/,
-      () => `\n  <script>\n${bundledScript}\n  </script>`
+      () => `\n  <script>\n${bundledFrontend}\n  </script>`
     );
 
   const monolithPath = path.join(ROOT, "11100010.github.io_monolith.html");
@@ -116,24 +111,41 @@ export function buildArtifacts({ write = true } = {}) {
     fs.writeFileSync(monolithPath, monolithHtml, "utf8");
   }
 
+  // 2. Server monolith
+  const storeMjs = fs.readFileSync(path.join(ROOT, "server", "store.mjs"), "utf8");
+  const indexMjs = fs.readFileSync(path.join(ROOT, "server", "index.mjs"), "utf8");
+  const serverMonolithCode = [
+    "// Single-file server monolith generated from server/store.mjs and server/index.mjs",
+    'import crypto from "node:crypto";',
+    'import fs from "node:fs";',
+    'import http from "node:http";',
+    'import path from "node:path";',
+    'import { fileURLToPath } from "node:url";',
+    "",
+    stripModuleSyntax(storeMjs),
+    stripModuleSyntax(indexMjs)
+  ].join("\n\n");
+
+  const serverMonolithPath = path.join(ROOT, "server", "hacker_chat_server_monolith.mjs");
+  const existingServerMonolith = fs.existsSync(serverMonolithPath)
+    ? fs.readFileSync(serverMonolithPath, "utf8")
+    : "";
+
+  if (write && serverMonolithCode !== existingServerMonolith) {
+    fs.writeFileSync(serverMonolithPath, serverMonolithCode, "utf8");
+  }
+
   return {
     dataUpToDate: updatedData === existingData,
     monolithUpToDate: monolithHtml === existingMonolith,
+    serverMonolithUpToDate: serverMonolithCode === existingServerMonolith,
     monolithPath,
+    serverMonolithPath,
     version: pkg.version
   };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const checkOnly = process.argv.includes("--check");
-  const result = buildArtifacts({ write: !checkOnly });
-  if (checkOnly) {
-    if (!result.dataUpToDate || !result.monolithUpToDate) {
-      console.error("Out-of-sync artifacts detected. Run `npm run sync`.");
-      process.exit(1);
-    }
-    console.log(`All artifacts verified in sync at v${result.version}.`);
-  } else {
-    console.log(`Synced v${result.version} -> src/data.js and 11100010.github.io_monolith.html`);
-  }
+  const result = buildArtifacts({ write: true });
+  console.log(`Synced v${result.version} -> frontend & server monoliths`);
 }

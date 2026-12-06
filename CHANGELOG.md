@@ -2,31 +2,18 @@
 
 All notable changes to `11100010.github.io` are documented in this file.
 
-## [1.2.0] - 2026-11-28
+## [2.0.0] - 2026-12-06
 
 ### Changed
-- **10 Structurally Distinct Website Designs**: Replaced CSS-only color skins with 10 completely different page architectures, layouts, and interactive paradigms (`terminal`, `newspaper`, `os_desktop`, `bento`, `ide`, `slides`, `kanban`, `cyberhud`, `timeline`, `zine`), randomly served on every visit.
-  - `terminal` — Full-screen interactive Zsh workstation & project drawer
-  - `newspaper` — Multi-column print broadsheet front page (*The 11100010 Chronicle*)
-  - `os_desktop` — Windowed 1995 desktop OS with desktop icons, taskbar, Start menu, and switchable windows
-  - `bento` — Sticky sidebar + 12-column asymmetric SaaS bento dashboard
-  - `ide` — 3-pane VS Code-style workbench with file explorer, line-numbered code viewer, and terminal panel
-  - `slides` — Full-viewport interactive presentation slide deck (`←`/`→` and dot navigation)
-  - `kanban` — 4-column horizontal Kanban project board with live search & shell drawer
-  - `cyberhud` — 3-column tactical HUD cockpit with system vitals, live target schematic, and roster
-  - `timeline` — Swiss split-pane index with sticky live reader
-  - `zine` — Neo-brutalist poster wall with chunky stamps and floating bottom command dock
+- **Hacker Chat & 1-on-1 Key-Gated Async Inbox**: Replaced the portfolio homepage with a terminal-style encrypted-look hacker chat where anyone holding a valid invite key can send messages to a private 1-on-1 thread with `11100010` and receive replies asynchronously (like an email server).
 
 ### Added
-- Dedicated layout engine (`src/designs.js`) and updated monolith bundler (`scripts/sync.mjs`) to keep `11100010.github.io_monolith.html` in full parity.
+- **Local Node.js Relay Server (`server/index.mjs`, `server/store.mjs`)**: Zero-dependency persistent JSON store (`server/data/inbox.json`, gitignored) with SHA-256 key hashing, timing-safe admin auth, per-IP rate limiting, CORS support for `https://11100010.github.io`, and Cloudflare Tunnel (`cloudflared`) compatibility.
+- **Terminal Inbox CLI (`server/cli.mjs`)**: Check threads, reply to senders, mint new 1-on-1 keys, and revoke keys directly from your Mac terminal.
+- **Admin Inbox & Key Manager UI**: Log in from the browser with your `ADMIN_SECRET` (or `/admin <secret>`) to inspect all 1-on-1 threads, reply in real time, mint invite links (`?key=...&api=...`), and revoke/reactivate keys.
+- **Slash Commands & Monolith Parity**: Added `/help`, `/connect`, `/relay`, `/sync`, `/admin`, `/newkey`, `/revoke`, `/theme`, `/scanlines`, `/changelog`, `/export`, and `/clear`, synced across [11100010.github.io_monolith.html](11100010.github.io_monolith.html) and [server/hacker_chat_server_monolith.mjs](server/hacker_chat_server_monolith.mjs).
 
-## [1.1.0] - 2026-11-28
+## [1.2.0] - 2026-12-06
 
-### Added
-- **10 Randomly Served UIs Engine**: Every fresh visit randomly selected one of 10 UI styles, avoiding repeating the previous style across refreshes.
-- **UI Switcher & Shuffle Controls**: Added live UI selector, `Shuffle UI` button, `?ui=<id>` query parameter support, and the `ui` terminal command.
-
-## [1.0.0] - 2026-11-27
-
-### Added
-- Initial release of the interactive terminal & hacker-aesthetic personal website for `https://11100010.github.io`.
+### Changed
+- Previous 10-design portfolio release.
